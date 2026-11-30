@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SuomiFlash" />
+  <meta name="theme-color" content="#003580" />
+  <link id="apple-icon" rel="apple-touch-icon" href="" />
+  <title>SuomiFlash · Suomen mestari 1 单词卡</title>
+  <style>
+    :root {
+      --fin-blue: #003580;
+      --fin-blue-light: #eef4fc;
+      --fin-accent: #1d63dc;
+      --bg: #f5f7fb;
+      --card-bg: #ffffff;
+      --text-main: #131c2e;
+      --text-sub: #5b677d;
+      --border: #e2e8f2;
+      --again: #e11d48;
+      --hard: #d97706;
+      --good: #059669;
+      --easy: #2563eb;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--fin-blue);
+    }
+
+    .flag-badge {
+      width: 24px;
+      height: 16px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden;
+    }
+    .flag-badge::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--fin-blue);
+    }
+    .flag-badge::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 100%;
+      height: 4px;
+      background: var(--fin-blue);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: var(--fin-blue-light);
+      color: var(--fin-blue);
+      border-color: #bfd5f7;
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .page.active {
+      display: flex;
+    }
+
+    /* Study Page */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 14px 6px;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .pill {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--card-bg);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--fin-blue);
+      color: #fff;
+      border-color: var(--fin-blue);
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 16px 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+
+    .card-stage {
+      flex: 1;
+      padding: 4px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      perspective: 1000px;
+      min-height: 0;
+    }
+
+    .flashcard {
+      width: 100%;
+      height: 100%;
+      max-height: 410px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 20px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .flashcard:active {
+      transform: scale(0.99);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .tag-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--fin-blue);
+      background: var(--fin-blue-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .speak-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--fin-blue);
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .speak-btn:active {
+      background: var(--fin-blue);
+      color: #fff;
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow-y: auto;
+      padding: 6px 0;
+    }
+
+    .word-primary {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .word-secondary {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 10px 0 14px;
+    }
+
+    .answer-box {
+      width: 100%;
+      text-align: left;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .meaning-cn {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--fin-blue);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .meaning-en {
+      font-size: 13px;
+      color: var(--text-sub);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .example-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .ex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .ex-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-transform: uppercase;
+    }
+
+    .ex-speak {
+      border: none;
+      background: none;
+      color: var(--fin-blue);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .ex-fi {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+      margin-bottom: 3px;
+    }
+
+    .ex-cn {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.35;
+    }
+
+    .tap-hint {
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+
+    /* Rating Buttons */
+    .controls-area {
+      padding: 0 16px 12px;
+      flex-shrink: 0;
+    }
+
+    .reveal-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--fin-blue);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 53, 128, 0.2);
+    }
+
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .rate-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 4px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .rate-btn span:first-child {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .rate-btn span:last-child {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+    .rate-again { background: var(--again); }
+    .rate-hard { background: var(--hard); }
+    .rate-good { background: var(--good); }
+    .rate-easy { background: var(--easy); }
+
+    /* Done State */
+    .done-box {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .done-box h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: var(--fin-blue);
+    }
+    .done-box p {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    /* Browse / Search Page */
+    .search-header {
+      padding: 10px 14px 6px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--fin-blue);
+      background: #fff;
+    }
+
+    .add-btn {
+      padding: 0 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--fin-blue);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .word-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .word-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .word-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .wi-fi {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .wi-cn {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .wi-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .wi-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--fin-blue);
+      background: var(--fin-blue-light);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .wi-ex {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--text-sub);
+      display: none;
+    }
+    .word-item.open .wi-ex {
+      display: block;
+    }
+
+    /* Data / Import Page */
+    .manage-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .panel h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--fin-blue);
+    }
+
+    .panel p {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 105px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 10px;
+      font-size: 12px;
+      font-family: monospace;
+      margin-bottom: 10px;
+      resize: none;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--fin-blue);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Bottom Nav */
+    nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      padding: 6px 0;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      padding: 4px 0;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      color: var(--fin-blue);
+    }
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: calc(14px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 999;
+      transition: transform 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      white-space: nowrap;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .modal-card h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+      color: var(--fin-blue);
+    }
+    .field {
+      margin-bottom: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast"></div>
+
+  <div id="app">
+    <header>
+      <div class="brand">
+        <div class="flag-badge"></div>
+        <span>SuomiFlash · SM1</span>
+      </div>
+      <div class="header-actions">
+        <button id="dir-btn" class="chip-btn" onclick="toggleDirection()">芬 → 中</button>
+        <button id="rate-btn" class="chip-btn" onclick="toggleRate()">1.0x</button>
+        <button id="auto-btn" class="chip-btn active" onclick="toggleAutoSpeak()">自动读</button>
+      </div>
+    </header>
+
+    <!-- PAGE 1: STUDY -->
+    <section id="page-study" class="page active">
+      <div id="study-pills" class="filter-bar"></div>
+      <div class="stats-row">
+        <span id="due-counter">待复习: 0</span>
+        <span id="mastered-counter">已掌握: 0 / 0</span>
+      </div>
+      <div id="card-stage" class="card-stage"></div>
+      <div id="controls-area" class="controls-area"></div>
+    </section>
+
+    <!-- PAGE 2: BROWSE & SEARCH -->
+    <section id="page-browse" class="page">
+      <div class="search-header">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="搜索芬兰语、中文、英文或例句..." oninput="renderBrowse()" />
+          <button class="add-btn" onclick="openAddModal()">+ 新词</button>
+        </div>
+        <div id="browse-pills" class="filter-bar" style="padding: 2px 0 4px;"></div>
+      </div>
+      <div id="word-list" class="word-list"></div>
+    </section>
+
+    <!-- PAGE 3: IMPORT & BACKUP -->
+    <section id="page-manage" class="page">
+      <div class="manage-scroll">
+        <div class="panel">
+          <h3>📱 添加到 iPhone 主屏幕提示</h3>
+          <p>在 Safari 浏览器中打开本网页后，点击底部工具栏的 <strong>分享图标 (⍐)</strong> → 选择 <strong>「添加到主屏幕」</strong>，即可像独立 App 一样全屏随时背诵，所有学习进度自动保存在本机。</p>
+        </div>
+
+        <div class="panel">
+          <h3>📥 批量导入 CSV 词表</h3>
+          <p>支持表头 <code>finnish,chinese,english,example,example_cn,tag</code>，自动跳过重复单词。</p>
+          <textarea id="csv-paste" placeholder="finnish,chinese,english,example,example_cn,tag&#10;kissa,猫,cat,Kissa nukkuu sohvalla.,猫睡在沙发上。,Kappale 4"></textarea>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="importFromTextarea()">导入粘贴文本</button>
+            <label class="btn-secondary" style="display:inline-flex;align-items:center;">
+              选择 CSV 文件
+              <input type="file" accept=".csv,text/csv" style="display:none;" onchange="importFromFile(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>💾 学习进度备份与导出</h3>
+          <p>已内置《Suomen mestari 1》全书 Kappale 1–9 核心词库。你可以导出 CSV 词表或 JSON 记忆进度备份。</p>
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="exportCSV()">导出 CSV 词表</button>
+            <button class="btn-secondary" onclick="exportJSON()">备份进度 (JSON)</button>
+            <button class="btn-secondary" style="color:#e11d48;" onclick="resetProgress()">重置复习进度</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav>
+      <button class="nav-btn active" data-tab="study" onclick="switchTab('study')">
+        <span class="nav-icon">🗂️</span>
+        <span>间隔复习</span>
+      </button>
+      <button class="nav-btn" data-tab="browse" onclick="switchTab('browse')">
+        <span class="nav-icon">🔍</span>
+        <span>词库搜索</span>
+      </button>
+      <button class="nav-btn" data-tab="manage" onclick="switchTab('manage')">
+        <span class="nav-icon">⚙️</span>
+        <span>导入/备份</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add Word Modal -->
+  <div id="add-modal" class="modal-backdrop" onclick="if(event.target===this) closeAddModal()">
+    <div class="modal-card">
+      <h3>添加自定义单词</h3>
+      <div class="field"><label>芬兰语 *</label><input id="new-fi" placeholder="例如: päiväkoti" /></div>
+      <div class="field"><label>中文释义 *</label><input id="new-cn" placeholder="例如: 幼儿园" /></div>
+      <div class="field"><label>英文对照</label><input id="new-en" placeholder="例如: daycare" /></div>
+      <div class="field"><label>芬兰语例句</label><input id="new-ex" placeholder="例如: Lapsi menee päiväkotiin." /></div>
+      <div class="field"><label>例句中文</label><input id="new-excn" placeholder="例如: 孩子去幼儿园。" /></div>
+      <div class="field">
+        <label>所属单元</label>
+        <select id="new-tag">
+          <option value="Kappale 1">Kappale 1</option>
+          <option value="Kappale 2">Kappale 2</option>
+          <option value="Kappale 3">Kappale 3</option>
+          <option value="Kappale 4">Kappale 4</option>
+          <option value="Kappale 5">Kappale 5</option>
+          <option value="Kappale 6">Kappale 6</option>
+          <option value="Kappale 7">Kappale 7</option>
+          <option value="Kappale 8">Kappale 8</option>
+          <option value="Kappale 9">Kappale 9</option>
+          <option value="自定义" selected>自定义</option>
+        </select>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
+        <button class="btn-secondary" onclick="closeAddModal()">取消</button>
+        <button class="btn-primary" onclick="saveNewWord()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BUILTIN_DECK = [{"finnish": "Hei! / Moi! / Terve!", "chinese": "你好！/ 嗨！", "english": "Hi! / Hello!", "example": "Hei! Minä olen Alex. Kuka sinä olet?", "example_cn": "你好！我是亚历克斯。你是谁？", "tag": "Kappale 1"}, {"finnish": "Tervetuloa!", "chinese": "欢迎！", "english": "Welcome!", "example": "Hei ja tervetuloa suomen kurssille!", "example_cn": "你好，欢迎来到芬兰语课！", "tag": "Kappale 1"}, {"finnish": "Anteeksi!", "chinese": "对不起 / 请问", "english": "Excuse me / Sorry", "example": "Anteeksi, onko täällä suomen kurssi?", "example_cn": "请问，这里是芬兰语课吗？", "tag": "Kappale 1"}, {"finnish": "olla", "chinese": "是 / 在 / 有", "english": "to be", "example": "Minä olen opiskelija ja hän on opettaja.", "example_cn": "我是学生，他是老师。", "tag": "Kappale 1"}, {"finnish": "tämä", "chinese": "这个", "english": "this", "example": "Onko tämä paikka vapaa?", "example_cn": "这个座位空着吗？", "tag": "Kappale 1"}, {"finnish": "paikka", "chinese": "地方 / 座位", "english": "place / seat", "example": "Tämä paikka on vapaa.", "example_cn": "这个座位是空的。", "tag": "Kappale 1"}, {"finnish": "vapaa", "chinese": "空闲的 / 自由的", "english": "free / vacant", "example": "Olen huomenna vapaa.", "example_cn": "我明天有空。", "tag": "Kappale 1"}, {"finnish": "kiva", "chinese": "好的 / 愉快的 / 很棒的", "english": "nice / fun", "example": "Kiva! Hauska tutustua.", "example_cn": "太好了！很高兴认识你。", "tag": "Kappale 1"}, {"finnish": "Hauska tutustua!", "chinese": "很高兴认识你！", "english": "Nice to meet you!", "example": "Minä olen Olga. Hauska tutustua!", "example_cn": "我是奥尔加。很高兴认识你！", "tag": "Kappale 1"}, {"finnish": "Kiitos samoin!", "chinese": "谢谢，我也是！", "english": "Thank you likewise!", "example": "Hauska tutustua! – Kiitos samoin!", "example_cn": "很高兴认识你！——谢谢，我也是！", "tag": "Kappale 1"}, {"finnish": "Mitä kuuluu?", "chinese": "近来怎么样？", "english": "How are you?", "example": "Moi Olga! Mitä kuuluu?", "example_cn": "嗨奥尔加！最近怎么样？", "tag": "Kappale 1"}, {"finnish": "Minulle kuuluu hyvää.", "chinese": "我很好。", "english": "I am doing well.", "example": "Kiitos, minulle kuuluu hyvää. Entä sinulle?", "example_cn": "谢谢，我很好。那你呢？", "tag": "Kappale 1"}, {"finnish": "Ihan hyvää, kiitos.", "chinese": "挺好的，谢谢。", "english": "Quite good, thanks.", "example": "Mitä kuuluu? – Ihan hyvää, kiitos.", "example_cn": "怎么样？——挺好的，谢谢。", "tag": "Kappale 1"}, {"finnish": "nimi", "chinese": "名字", "english": "name", "example": "Mikä sinun nimi on?", "example_cn": "你叫什么名字？", "tag": "Kappale 1"}, {"finnish": "etunimi", "chinese": "名（名字）", "english": "first name", "example": "Minun etunimi on Päivi.", "example_cn": "我的名是派薇。", "tag": "Kappale 1"}, {"finnish": "sukunimi", "chinese": "姓氏", "english": "last name", "example": "Minun sukunimi on Koskela.", "example_cn": "我的姓是科斯克拉。", "tag": "Kappale 1"}, {"finnish": "opettaja", "chinese": "老师", "english": "teacher", "example": "Minä olen suomen opettaja.", "example_cn": "我是芬兰语老师。", "tag": "Kappale 1"}, {"finnish": "Miten se kirjoitetaan?", "chinese": "那个怎么拼写？", "english": "How is it spelled?", "example": "Anteeksi, miten sinun nimi kirjoitetaan?", "example_cn": "请问，你的名字怎么拼写？", "tag": "Kappale 1"}, {"finnish": "Hyvää huomenta!", "chinese": "早上好！", "english": "Good morning!", "example": "Hyvää huomenta! Nukuiks sä hyvin?", "example_cn": "早上好！你睡得好吗？", "tag": "Kappale 1"}, {"finnish": "Hyvää päivää!", "chinese": "日安！ / 您好！", "english": "Good day!", "example": "Hyvää päivää ja tervetuloa!", "example_cn": "您好，欢迎光临！", "tag": "Kappale 1"}, {"finnish": "Hyvää iltaa!", "chinese": "晚上好！", "english": "Good evening!", "example": "Hyvää iltaa! Kiva nähdä.", "example_cn": "晚上好！很高兴见到你。", "tag": "Kappale 1"}, {"finnish": "Hyvää yötä! Nuku hyvin!", "chinese": "晚安！睡个好觉！", "english": "Good night! Sleep well!", "example": "Hyvää yötä! Nuku hyvin!", "example_cn": "晚安！睡个好觉！", "tag": "Kappale 1"}, {"finnish": "Nähdään huomenna!", "chinese": "明天见！", "english": "See you tomorrow!", "example": "Moi moi, nähdään huomenna kurssilla!", "example_cn": "拜拜，明天课上见！", "tag": "Kappale 1"}, {"finnish": "Näkemiin!", "chinese": "再见！（正式）", "english": "Goodbye!", "example": "Kiitos ja näkemiin!", "example_cn": "谢谢，再见！", "tag": "Kappale 1"}, {"finnish": "Ole hyvä!", "chinese": "给你 / 请用 / 不客气", "english": "Here you are / You're welcome", "example": "Tässä on kahvi, ole hyvä!", "example_cn": "这是你的咖啡，请用！", "tag": "Kappale 1"}, {"finnish": "Ei kestä! / Ei se mitään!", "chinese": "不客气！/ 没关系！", "english": "You're welcome! / No problem!", "example": "Anteeksi! – Ei se mitään!", "example_cn": "对不起！——没关系！", "tag": "Kappale 1"}, {"finnish": "Hyvää ruokahalua!", "chinese": "祝你好胃口！", "english": "Enjoy your meal!", "example": "Ruoka on valmista. Hyvää ruokahalua!", "example_cn": "饭做好了，祝你好胃口！", "tag": "Kappale 1"}, {"finnish": "Kiitos ruoasta!", "chinese": "谢谢款待！", "english": "Thank you for the meal!", "example": "Kiitos ruoasta, oli tosi hyvää!", "example_cn": "谢谢款待，非常好吃！", "tag": "Kappale 1"}, {"finnish": "maanantai", "chinese": "星期一", "english": "Monday", "example": "Kurssi alkaa maanantaina.", "example_cn": "课程星期一开始。", "tag": "Kappale 1"}, {"finnish": "tiistai", "chinese": "星期二", "english": "Tuesday", "example": "Tänään on tiistai.", "example_cn": "今天是星期二。", "tag": "Kappale 1"}, {"finnish": "keskiviikko", "chinese": "星期三", "english": "Wednesday", "example": "Nähdään keskiviikkona!", "example_cn": "星期三见！", "tag": "Kappale 1"}, {"finnish": "torstai", "chinese": "星期四", "english": "Thursday", "example": "Torstaina olen kurssilla.", "example_cn": "星期四我去上课。", "tag": "Kappale 1"}, {"finnish": "perjantai", "chinese": "星期五", "english": "Friday", "example": "Perjantaina menen saunaan.", "example_cn": "星期五我去蒸桑拿。", "tag": "Kappale 1"}, {"finnish": "lauantai", "chinese": "星期六", "english": "Saturday", "example": "Lauantaina käyn torilla.", "example_cn": "星期六我去集市。", "tag": "Kappale 1"}, {"finnish": "sunnuntai", "chinese": "星期日", "english": "Sunday", "example": "Sunnuntaina lepään kotona.", "example_cn": "星期日我在家休息。", "tag": "Kappale 1"}, {"finnish": "viikonloppu", "chinese": "周末", "english": "weekend", "example": "Hauskaa viikonloppua!", "example_cn": "周末愉快！", "tag": "Kappale 1"}, {"finnish": "eilen / tänään / huomenna", "chinese": "昨天 / 今天 / 明天", "english": "yesterday / today / tomorrow", "example": "Tänään on maanantai ja huomenna on tiistai.", "example_cn": "今天是周一，明天是周二。", "tag": "Kappale 1"}, {"finnish": "toissapäivänä / ylihuomenna", "chinese": "前天 / 后天", "english": "day before yesterday / day after tomorrow", "example": "Ylihuomenna on keskiviikko.", "example_cn": "后天是星期三。", "tag": "Kappale 1"}, {"finnish": "Kuinka vanha sinä olet?", "chinese": "你多大了？", "english": "How old are you?", "example": "Kuinka vanha sinä olet? – Olen 31 vuotta.", "example_cn": "你多大了？——我31岁。", "tag": "Kappale 1"}, {"finnish": "minkämaalainen", "chinese": "哪国人", "english": "what nationality", "example": "Pedro, minkämaalainen sinä olet?", "example_cn": "佩德罗，你是哪国人？", "tag": "Kappale 2"}, {"finnish": "loppua", "chinese": "结束", "english": "to end / finish", "example": "Kurssi loppuu kello 20.", "example_cn": "课程晚上8点结束。", "tag": "Kappale 2"}, {"finnish": "opiskelija", "chinese": "学生", "english": "student", "example": "Pedro on brasilialainen opiskelija.", "example_cn": "佩德罗是巴西学生。", "tag": "Kappale 2"}, {"finnish": "mennä", "chinese": "去", "english": "to go", "example": "Muut opiskelijat menevät kotiin.", "example_cn": "其他学生回家了。", "tag": "Kappale 2"}, {"finnish": "koti", "chinese": "家", "english": "home", "example": "Menen kotiin bussilla.", "example_cn": "我坐公交车回家。", "tag": "Kappale 2"}, {"finnish": "ostaa", "chinese": "买", "english": "to buy", "example": "Alex ja Pedro ostavat jäätelöä.", "example_cn": "亚历克斯和佩德罗买冰淇淋。", "tag": "Kappale 2"}, {"finnish": "jäätelö", "chinese": "冰淇淋", "english": "ice cream", "example": "Jäätelö maksaa 3 euroa.", "example_cn": "冰淇淋3欧元。", "tag": "Kappale 2"}, {"finnish": "maksaa", "chinese": "花费 / 支付", "english": "to cost / to pay", "example": "Mitä tämä maksaa? – Se maksaa 3,50 €.", "example_cn": "这个多少钱？——3欧元50分。", "tag": "Kappale 2"}, {"finnish": "koska", "chinese": "因为", "english": "because", "example": "Olga ei osta jäätelöä, koska hän säästää rahaa.", "example_cn": "奥尔加不买冰淇淋，因为她在攒钱。", "tag": "Kappale 2"}, {"finnish": "säästää", "chinese": "存钱 / 节省", "english": "to save", "example": "Hän säästää rahaa lomaa varten.", "example_cn": "她为度假攒钱。", "tag": "Kappale 2"}, {"finnish": "raha", "chinese": "钱", "english": "money", "example": "Minulla ei ole käteistä rahaa.", "example_cn": "我没有现金。", "tag": "Kappale 2"}, {"finnish": "istua", "chinese": "坐", "english": "to sit", "example": "He istuvat puistossa ja puhuvat.", "example_cn": "他们坐在公园里聊天。", "tag": "Kappale 2"}, {"finnish": "puisto", "chinese": "公园", "english": "park", "example": "Puisto on kaunis ja rauhallinen.", "example_cn": "公园既美丽又安静。", "tag": "Kappale 2"}, {"finnish": "puhua", "chinese": "说 / 讲", "english": "to speak", "example": "Mitä kieltä sinä puhut? – Puhun suomea.", "example_cn": "你说什么语言？——我说芬兰语。", "tag": "Kappale 2"}, {"finnish": "nauraa", "chinese": "笑", "english": "to laugh", "example": "He puhuvat ja nauravat yhdessä.", "example_cn": "他们一边聊一边笑。", "tag": "Kappale 2"}, {"finnish": "olla kotoisin + sta/stä", "chinese": "来自（某地）", "english": "to be from", "example": "Mistä sinä olet kotoisin? – Olen kotoisin Kiinasta.", "example_cn": "你来自哪里？——我来自中国。", "tag": "Kappale 2"}, {"finnish": "kieli / äidinkieli", "chinese": "语言 / 母语", "english": "language / mother tongue", "example": "Minun äidinkieli on kiina.", "example_cn": "我的母语是中文。", "tag": "Kappale 2"}, {"finnish": "myös / vähän", "chinese": "也 / 一点儿", "english": "also / a little", "example": "Puhun myös vähän englantia.", "example_cn": "我也说一点儿英语。", "tag": "Kappale 2"}, {"finnish": "ajaa", "chinese": "驾驶 / 骑行", "english": "to drive / to ride", "example": "Alex ajaa autolla kotiin.", "example_cn": "亚历克斯开车回家。", "tag": "Kappale 2"}, {"finnish": "asua", "chinese": "居住", "english": "to live / reside", "example": "Missä sinä asut? – Asun Porissa.", "example_cn": "你住在哪里？——我住在波里。", "tag": "Kappale 2"}, {"finnish": "bussipysäkki", "chinese": "公交车站", "english": "bus stop", "example": "Odotan bussia bussipysäkillä.", "example_cn": "我在公交车站等车。", "tag": "Kappale 2"}, {"finnish": "ei ... vaan", "chinese": "不是……而是……", "english": "not ... but", "example": "Minä en asu Helsingissä vaan Espoossa.", "example_cn": "我不住在赫尔辛基，而是住在埃斯波。", "tag": "Kappale 2"}, {"finnish": "ensin / sitten", "chinese": "首先 / 然后", "english": "first / then", "example": "Menen kotiin ensin bussilla ja sitten metrolla.", "example_cn": "我先坐公交车，然后坐地铁回家。", "tag": "Kappale 2"}, {"finnish": "Suomi / suomalainen", "chinese": "芬兰 / 芬兰人（的）", "english": "Finland / Finnish", "example": "Suomi on pohjoismainen maa.", "example_cn": "芬兰是一个北欧国家。", "tag": "Kappale 2"}, {"finnish": "Ruotsi / Venäjä / Viro", "chinese": "瑞典 / 俄罗斯 / 爱沙尼亚", "english": "Sweden / Russia / Estonia", "example": "Ruotsi, Venäjä ja Viro ovat Suomen naapurimaat.", "example_cn": "瑞典、俄罗斯和爱沙尼亚是芬兰的邻国。", "tag": "Kappale 2"}, {"finnish": "pohjoinen / etelä / itä / länsi", "chinese": "北 / 南 / 东 / 西", "english": "north / south / east / west", "example": "Pori on Länsi-Suomessa.", "example_cn": "波里位于芬兰西部。", "tag": "Kappale 2"}, {"finnish": "ottaa", "chinese": "拿 / 点（餐）/ 要", "english": "to take / order", "example": "Mä otan kaksi palloa suklaata.", "example_cn": "我要两个巧克力冰淇淋球。", "tag": "Kappale 2"}, {"finnish": "yhteensä", "chinese": "总共 / 合计", "english": "in total", "example": "Se on 10 euroa yhteensä.", "example_cn": "总共10欧元。", "tag": "Kappale 2"}, {"finnish": "käteinen / kortti", "chinese": "现金 / 银行卡", "english": "cash / card", "example": "Maksan kortilla, kiitos.", "example_cn": "我刷卡支付，谢谢。", "tag": "Kappale 2"}, {"finnish": "kuitti", "chinese": "小票 / 收据", "english": "receipt", "example": "Tarvitsetko kuittia? – Ei kiitos.", "example_cn": "需要小票吗？——不用了谢谢。", "tag": "Kappale 2"}, {"finnish": "halpa / kallis", "chinese": "便宜的 / 贵的", "english": "cheap / expensive", "example": "Kahvi on halpa, mutta auto on kallis.", "example_cn": "咖啡很便宜，但汽车很贵。", "tag": "Kappale 2"}, {"finnish": "soittaa", "chinese": "打电话 / 演奏", "english": "to call / to play", "example": "Pedro soittaa Mikolle videopuhelun.", "example_cn": "佩德罗给米科打视频电话。", "tag": "Kappale 3"}, {"finnish": "ystävä / kaveri", "chinese": "朋友 / 伙伴", "english": "friend / buddy", "example": "Mikko on Pedron hyvä ystävä.", "example_cn": "米科是佩德罗的好朋友。", "tag": "Kappale 3"}, {"finnish": "olla töissä", "chinese": "在上班 / 工作", "english": "to be at work", "example": "Oletko jo töissä? – En vielä.", "example_cn": "你已经上班了吗？——还没有。", "tag": "Kappale 3"}, {"finnish": "jo / ei vielä / vasta", "chinese": "已经 / 还没有 / 才", "english": "already / not yet / only", "example": "Kello on vasta puoli kahdeksan.", "example_cn": "现在才七点半。", "tag": "Kappale 3"}, {"finnish": "sää / ilma", "chinese": "天气 / 空气", "english": "weather / air", "example": "Millainen sää tänään on?", "example_cn": "今天天气怎么样？", "tag": "Kappale 3"}, {"finnish": "Sataa kaatamalla.", "chinese": "下倾盆大雨。", "english": "It is pouring rain.", "example": "Tänään sataa kaatamalla ja tuulee.", "example_cn": "今天下倾盆大雨还刮风。", "tag": "Kappale 3"}, {"finnish": "Aurinko paistaa.", "chinese": "阳光明媚 / 出太阳了。", "english": "The sun is shining.", "example": "Ihanaa, että aurinko paistaa!", "example_cn": "出太阳了真好！", "tag": "Kappale 3"}, {"finnish": "Sataa lunta / räntää.", "chinese": "下雪 / 下雨夹雪。", "english": "It is snowing / sleeting.", "example": "Talvella sataa lunta, marraskuussa räntää.", "example_cn": "冬天下雪，十一月下雨夹雪。", "tag": "Kappale 3"}, {"finnish": "On pakkasta / helle.", "chinese": "结冰（零下）/ 酷暑高温", "english": "below zero / heatwave", "example": "On -15 astetta, ulkona on pakkasta.", "example_cn": "零下15度，外面天寒地冻。", "tag": "Kappale 3"}, {"finnish": "pilvinen / sumuinen / tuulinen", "chinese": "多云的 / 有雾的 / 刮风的", "english": "cloudy / foggy / windy", "example": "Aamulla on sumuista ja viileää.", "example_cn": "早上有雾而且挺凉爽。", "tag": "Kappale 3"}, {"finnish": "lämmin / viileä / kuuma / kylmä", "chinese": "暖和 / 凉爽 / 炎热 / 寒冷", "english": "warm / cool / hot / cold", "example": "Saunassa on kuuma, mutta järvessä on kylmä.", "example_cn": "桑拿里很热，但湖水里很冷。", "tag": "Kappale 3"}, {"finnish": "valoisa / pimeä", "chinese": "明亮的 / 黑暗的", "english": "bright / dark", "example": "Kesäyö on valoisa, mutta marraskuussa on pimeää.", "example_cn": "夏夜很明亮，但十一月天很黑。", "tag": "Kappale 3"}, {"finnish": "helppo / vaikea", "chinese": "容易的 / 困难的", "english": "easy / difficult", "example": "Tämä harjoitus on helppo.", "example_cn": "这个练习很容易。", "tag": "Kappale 3"}, {"finnish": "uusi / vanha", "chinese": "新的 / 旧的（老的）", "english": "new / old", "example": "Meidän uusi koti on Helsingissä.", "example_cn": "我们的新家在赫尔辛基。", "tag": "Kappale 3"}, {"finnish": "kaunis / ruma", "chinese": "美丽的 / 丑陋的", "english": "beautiful / ugly", "example": "Suomen luonto on tosi kaunis.", "example_cn": "芬兰的自然风光非常美。", "tag": "Kappale 3"}, {"finnish": "pieni / iso (suuri)", "chinese": "小的 / 大的", "english": "small / big (large)", "example": "Helsinki on suuri kaupunki.", "example_cn": "赫尔辛基是一座大城市。", "tag": "Kappale 3"}, {"finnish": "lyhyt / pitkä", "chinese": "短的（矮的）/ 长的（高的）", "english": "short / long (tall)", "example": "Suomen kesä on lyhyt.", "example_cn": "芬兰的夏天很短。", "tag": "Kappale 3"}, {"finnish": "etsiä töitä", "chinese": "找工作", "english": "to look for a job", "example": "Minä etsin töitä, mutta se ei ole helppoa.", "example_cn": "我在找工作，但那并不容易。", "tag": "Kappale 3"}, {"finnish": "mukava", "chinese": "友善的 / 舒适愉快的", "english": "nice / pleasant", "example": "Opettaja on mukava ja kurssi on kiva.", "example_cn": "老师很和蔼，课程也很愉快。", "tag": "Kappale 3"}, {"finnish": "muuttaa", "chinese": "搬家", "english": "to move (house)", "example": "Me muutamme uuteen asuntoon syyskuussa.", "example_cn": "我们九月搬进新公寓。", "tag": "Kappale 3"}, {"finnish": "Kuulostaa hyvältä!", "chinese": "听起来不错！", "english": "Sounds good!", "example": "Me muutamme syyskuussa. – Kuulostaa hyvältä!", "example_cn": "我们九月搬家。——听起来不错！", "tag": "Kappale 3"}, {"finnish": "minun täytyy", "chinese": "我必须", "english": "I have to / must", "example": "Nyt minun täytyy lähteä töihin.", "example_cn": "现在我必须去上班了。", "tag": "Kappale 3"}, {"finnish": "Terveisiä ...lle!", "chinese": "代我向……问好！", "english": "Regards to ...!", "example": "Terveisiä Hannalle! – Minä kerron!", "example_cn": "代我向汉娜问好！——我会转达的！", "tag": "Kappale 3"}, {"finnish": "talvi / kevät / kesä / syksy", "chinese": "冬 / 春 / 夏 / 秋", "english": "winter / spring / summer / autumn", "example": "Talvella hiihdämme ja kesällä uimme.", "example_cn": "冬天我们滑雪，夏天我们游泳。", "tag": "Kappale 3"}, {"finnish": "tammikuu / helmikuu / maaliskuu", "chinese": "一月 / 二月 / 三月", "english": "January / February / March", "example": "Tammikuussa on kylmä.", "example_cn": "一月份很冷。", "tag": "Kappale 3"}, {"finnish": "huhtikuu / toukokuu / kesäkuu", "chinese": "四月 / 五月 / 六月", "english": "April / May / June", "example": "Vappu on 1. toukokuuta.", "example_cn": "五一节在五月一日。", "tag": "Kappale 3"}, {"finnish": "heinäkuu / elokuu / syyskuu", "chinese": "七月 / 八月 / 九月", "english": "July / August / September", "example": "Koulu alkaa elokuussa.", "example_cn": "学校八月开学。", "tag": "Kappale 3"}, {"finnish": "lokakuu / marraskuu / joulukuu", "chinese": "十月 / 十一月 / 十二月", "english": "October / November / December", "example": "Joulu on joulukuussa.", "example_cn": "圣诞节在十二月。", "tag": "Kappale 3"}, {"finnish": "aamu / päivä / ilta / yö", "chinese": "早上 / 白天 / 晚上 / 夜晚", "english": "morning / day / evening / night", "example": "Aamulla juon kahvia ja illalla luen kirjaa.", "example_cn": "早上我喝咖啡，晚上我看书。", "tag": "Kappale 3"}, {"finnish": "ilmoittautua", "chinese": "报名 / 注册", "english": "to enroll / register", "example": "Haluaisin ilmoittautua suomen kurssille.", "example_cn": "我想报名参加芬兰语课。", "tag": "Kappale 3"}, {"finnish": "Se ei käy.", "chinese": "那不行 / 时间不合适。", "english": "That doesn't work.", "example": "Kurssi alkaa huomenna. – Ei, se ei käy.", "example_cn": "课程明天开始。——不行，时间不合适。", "tag": "Kappale 3"}, {"finnish": "olla tilaa", "chinese": "有空位 / 有空间", "english": "to have room / space", "example": "Onko kurssilla vielä tilaa?", "example_cn": "这门课还有名额吗？", "tag": "Kappale 3"}, {"finnish": "hetkinen / tarkistaa", "chinese": "请稍等 / 核查", "english": "just a moment / to check", "example": "Hetkinen, mä tarkistan koneelta.", "example_cn": "稍等，我在电脑上查一下。", "tag": "Kappale 3"}, {"finnish": "henkilötiedot / lomake", "chinese": "个人信息 / 表格", "english": "personal details / form", "example": "Täytä tämä lomake ja kirjoita henkilötiedot.", "example_cn": "请填写这张表格并写下个人信息。", "tag": "Kappale 3"}, {"finnish": "Voitko auttaa minua?", "chinese": "你能帮我一下吗？", "english": "Can you help me?", "example": "Anteeksi, voitko auttaa vähän?", "example_cn": "请问，你能帮我一点忙吗？", "tag": "Kappale 3"}, {"finnish": "Voitko puhua hitaammin?", "chinese": "你能说慢一点吗？", "english": "Could you speak more slowly?", "example": "Anteeksi, en ymmärrä. Voitko puhua hitaammin?", "example_cn": "对不起我没听懂，你能说慢一点吗？", "tag": "Kappale 3"}, {"finnish": "Mitä ... tarkoittaa?", "chinese": "……是什么意思？", "english": "What does ... mean?", "example": "Mitä tarkoittaa postitoimipaikka?", "example_cn": "postitoimipaikka 是什么意思？", "tag": "Kappale 3"}, {"finnish": "olla naimisissa + G kanssa", "chinese": "与……结婚", "english": "to be married to", "example": "Minä olen naimisissa Veijon kanssa.", "example_cn": "我和韦伊约结婚了。", "tag": "Kappale 4"}, {"finnish": "rakastaa + P", "chinese": "爱……", "english": "to love", "example": "Minä rakastan perhettäni.", "example_cn": "我爱我的家人。", "tag": "Kappale 4"}, {"finnish": "lapsi / lapset", "chinese": "孩子 / 孩子们", "english": "child / children", "example": "Meillä on kaksi lasta: poika ja tytär.", "example_cn": "我们有两个孩子：一个儿子和一个女儿。", "tag": "Kappale 4"}, {"finnish": "söpö / suloinen", "chinese": "可爱的 / 甜美的", "english": "cute / sweet", "example": "Julia on söpö 4-vuotias tyttö.", "example_cn": "尤利娅是个可爱的4岁女孩。", "tag": "Kappale 4"}, {"finnish": "pitää + sta/stä (tykätä)", "chinese": "喜欢……", "english": "to like", "example": "Minä pidän urheilusta ja saunasta.", "example_cn": "我喜欢运动和桑拿。", "tag": "Kappale 4"}, {"finnish": "hoikka / tukeva", "chinese": "苗条的 / 健壮微胖的", "english": "slim / sturdy", "example": "Alex on pitkä ja hoikka.", "example_cn": "亚历克斯又高又瘦。", "tag": "Kappale 4"}, {"finnish": "rauhallinen / ujo", "chinese": "安静平和的 / 害羞的", "english": "calm / shy", "example": "Hän on rauhallinen ja ehkä vähän ujo.", "example_cn": "他很沉稳，也许还有点害羞。", "tag": "Kappale 4"}, {"finnish": "iloinen / onnellinen / surullinen", "chinese": "开朗高兴的 / 幸福的 / 难过的", "english": "cheerful / happy / sad", "example": "Pedro on puhelias ja iloinen.", "example_cn": "佩德罗健谈又开朗。", "tag": "Kappale 4"}, {"finnish": "puhelias / hiljainen", "chinese": "健谈的 / 安静的", "english": "talkative / quiet", "example": "Lapsi on joskus puhelias ja joskus hiljainen.", "example_cn": "孩子有时爱说话，有时很安静。", "tag": "Kappale 4"}, {"finnish": "ystävällinen / vihainen", "chinese": "友好的 / 生气的", "english": "friendly / angry", "example": "Naapuri on tosi ystävällinen.", "example_cn": "邻居非常友好。", "tag": "Kappale 4"}, {"finnish": "sinkku / kihloissa / eronnut / leski", "chinese": "单身 / 订婚 / 离异 / 丧偶", "english": "single / engaged / divorced / widowed", "example": "Hän on eronnut ja nyt sinkku.", "example_cn": "他离婚了，现在是单身。", "tag": "Kappale 4"}, {"finnish": "perhe / suku / sukulaiset", "chinese": "小家庭 / 家族 / 亲戚", "english": "family / extended family / relatives", "example": "Minulla on iso suku.", "example_cn": "我有一个大家族。", "tag": "Kappale 4"}, {"finnish": "äiti / isä / vanhemmat", "chinese": "妈妈 / 爸爸 / 父母", "english": "mother / father / parents", "example": "Äiti ja isä ovat töissä.", "example_cn": "爸爸妈妈在上班。", "tag": "Kappale 4"}, {"finnish": "isoäiti (mummi) / isoisä (ukki)", "chinese": "外婆奶奶 / 外公爷爷", "english": "grandmother / grandfather", "example": "Menemme kylään mummille ja ukille.", "example_cn": "我们去外婆外公家做客。", "tag": "Kappale 4"}, {"finnish": "sisko / veli / serkku", "chinese": "姐妹 / 兄弟 / 堂表兄弟姐妹", "english": "sister / brother / cousin", "example": "Minulla on isoveli ja pikkusisko.", "example_cn": "我有一个哥哥和一个妹妹。", "tag": "Kappale 4"}, {"finnish": "vaimo / mies / tyttöystävä / poikaystävä", "chinese": "妻子 / 丈夫 / 女朋友 / 男朋友", "english": "wife / husband / girlfriend / boyfriend", "example": "Hänen vaimonsa on suomalainen.", "example_cn": "他的妻子是芬兰人。", "tag": "Kappale 4"}, {"finnish": "tukka (hiukset) / silmät / silmälasit", "chinese": "头发 / 眼睛 / 眼镜", "english": "hair / eyes / glasses", "example": "Hänellä on pitkä vaalea tukka ja siniset silmät.", "example_cn": "她有一头长金发和蓝眼睛。", "tag": "Kappale 4"}, {"finnish": "parta / viikset / kalju", "chinese": "胡须 / 八字胡 / 光头", "english": "beard / mustache / bald", "example": "Vanhalla isoisällä on parta ja viikset.", "example_cn": "老爷爷留着胡须和八字胡。", "tag": "Kappale 4"}, {"finnish": "valkoinen / musta / harmaa", "chinese": "白色 / 黑色 / 灰色", "english": "white / black / grey", "example": "Lumi on valkoinen ja yö on musta.", "example_cn": "雪是白色的，夜晚是黑色的。", "tag": "Kappale 4"}, {"finnish": "punainen / sininen / keltainen / vihreä", "chinese": "红色 / 蓝色 / 黄色 / 绿色", "english": "red / blue / yellow / green", "example": "Suomen lippu on sininen ja valkoinen.", "example_cn": "芬兰国旗是蓝白相间的。", "tag": "Kappale 4"}, {"finnish": "ruskea / oranssi / vaaleanpunainen / liila", "chinese": "棕色 / 橙色 / 粉红色 / 紫色", "english": "brown / orange / pink / purple", "example": "Syksyn värit ovat keltainen, oranssi ja ruskea.", "example_cn": "秋天的颜色是黄色、橙色和棕色。", "tag": "Kappale 4"}, {"finnish": "Minulla on nälkä / jano / kiire.", "chinese": "我饿了 / 我渴了 / 我赶时间。", "english": "I am hungry / thirsty / in a hurry.", "example": "Anteeksi, minulla on nyt kiire!", "example_cn": "抱歉，我现在赶时间！", "tag": "Kappale 4"}, {"finnish": "vaatekauppa / sovituskoppi", "chinese": "服装店 / 试衣间", "english": "clothing store / fitting room", "example": "Anteeksi, missä sovituskoppi on?", "example_cn": "请问，试衣间在哪里？", "tag": "Kappale 4"}, {"finnish": "Mä vaan katselen.", "chinese": "我只是随便看看。", "english": "I'm just looking.", "example": "Voinko auttaa? – Kiitos, mä vaan katselen.", "example_cn": "需要帮忙吗？——谢谢，我只是随便看看。", "tag": "Kappale 4"}, {"finnish": "alennus / muovipussi / kassi", "chinese": "折扣 / 塑料袋 / 购物袋", "english": "discount / plastic bag / bag", "example": "Ei kiitos muovipussia, mulla on oma kassi.", "example_cn": "不用塑料袋了谢谢，我有自己的袋子。", "tag": "Kappale 4"}, {"finnish": "paita / villapusero / takki", "chinese": "衬衫上衣 / 毛衣 / 外套", "english": "shirt / sweater / jacket", "example": "Pedro etsii sinistä farkkutakkia.", "example_cn": "佩德罗在找一件蓝色牛仔外套。", "tag": "Kappale 4"}, {"finnish": "housut / farkut / hame / mekko", "chinese": "裤子 / 牛仔裤 / 半身裙 / 连衣裙", "english": "trousers / jeans / skirt / dress", "example": "Minulla on päällä farkut ja villapaita.", "example_cn": "我穿着牛仔裤和毛衣。", "tag": "Kappale 4"}, {"finnish": "kengät / saappaat / lenkkarit / sukat", "chinese": "鞋子 / 靴子 / 运动鞋 / 袜子", "english": "shoes / boots / sneakers / socks", "example": "Syksyllä tarvitsen kumisaappaat.", "example_cn": "秋天我需要雨靴。", "tag": "Kappale 4"}, {"finnish": "pipo / huivi / kaulaliina / käsineet", "chinese": "毛线帽 / 头巾丝巾 / 围巾 / 手套", "english": "beanie / scarf / neck scarf / gloves", "example": "Talvella päässä on lämmin pipo.", "example_cn": "冬天头上戴着暖和的毛线帽。", "tag": "Kappale 4"}, {"finnish": "herätä (4)", "chinese": "醒来 / 起床", "english": "to wake up", "example": "Minä herään kello 6, kun herätyskello soi.", "example_cn": "闹钟响时我6点醒来。", "tag": "Kappale 5"}, {"finnish": "käydä (2) suihkussa", "chinese": "洗淋浴", "english": "to take a shower", "example": "Käyn ensin suihkussa ja puen sitten päälle.", "example_cn": "我先洗个澡，然后穿衣服。", "tag": "Kappale 5"}, {"finnish": "pukea (1) päälle", "chinese": "穿衣服", "english": "to get dressed", "example": "Aamulla puen lämpimät vaatteet päälle.", "example_cn": "早上我穿上暖和的衣服。", "tag": "Kappale 5"}, {"finnish": "tehdä (2) ruokaa / aamupalaa", "chinese": "做饭 / 做早餐", "english": "to cook / make breakfast", "example": "Teen keittiössä aamupalaa.", "example_cn": "我在厨房做早餐。", "tag": "Kappale 5"}, {"finnish": "syödä (2) / juoda (2)", "chinese": "吃 / 喝", "english": "to eat / to drink", "example": "Syömme yhdessä aamupalaa ja juomme kahvia.", "example_cn": "我们一起吃早餐喝咖啡。", "tag": "Kappale 5"}, {"finnish": "lukea (1) lehteä / kirjaa", "chinese": "看报纸 / 看书", "english": "to read a newspaper / book", "example": "Aamulla luen lehteä.", "example_cn": "早上我看报纸。", "tag": "Kappale 5"}, {"finnish": "yhdessä / yleensä / usein", "chinese": "一起 / 通常 / 经常", "english": "together / usually / often", "example": "Iltaisin teemme usein jotain yhdessä.", "example_cn": "晚上我们经常一起做点什么。", "tag": "Kappale 5"}, {"finnish": "ei mitään / vain", "chinese": "什么也不 / 仅仅（只）", "english": "nothing / only", "example": "Hän ei syö aamulla mitään, hän juo vain kahvia.", "example_cn": "她早上什么都不吃，只喝咖啡。", "tag": "Kappale 5"}, {"finnish": "kävellä (3)", "chinese": "步行 / 散步", "english": "to walk", "example": "Aamulla Tuula kävelee Emman kanssa päiväkotiin.", "example_cn": "早上图拉和艾玛一起步行去幼儿园。", "tag": "Kappale 5"}, {"finnish": "päiväkoti / koulu", "chinese": "幼儿园 / 学校", "english": "daycare / school", "example": "Emma on päiväkodissa ja Kalle on koulussa.", "example_cn": "艾玛在幼儿园，卡勒在学校。", "tag": "Kappale 5"}, {"finnish": "pelata (4)", "chinese": "玩（球类/游戏）", "english": "to play (sports/games)", "example": "Koulun jälkeen Kalle pelaa jalkapalloa.", "example_cn": "放学后卡勒踢足球。", "tag": "Kappale 5"}, {"finnish": "uimahalli / uida (2)", "chinese": "游泳馆 / 游泳", "english": "swimming hall / to swim", "example": "Menemme uimahalliin ja uimme kaksi tuntia.", "example_cn": "我们去游泳馆游两个小时。", "tag": "Kappale 5"}, {"finnish": "tarvita (5) / valita (5)", "chinese": "需要 / 选择", "english": "to need / to choose", "example": "Emma tarvitsee kesäkengät ja valitsee sandaalit.", "example_cn": "艾玛需要夏天的鞋，她选了凉鞋。", "tag": "Kappale 5"}, {"finnish": "väsynyt", "chinese": "疲倦的 / 累的", "english": "tired", "example": "Illalla olen jo väsynyt.", "example_cn": "晚上我已经累了。", "tag": "Kappale 5"}, {"finnish": "pestä (3) hampaat", "chinese": "刷牙", "english": "to brush teeth", "example": "Yhdeksältä lapset pesevät hampaat.", "example_cn": "九点钟孩子们刷牙。", "tag": "Kappale 5"}, {"finnish": "mennä (3) nukkumaan", "chinese": "去睡觉", "english": "to go to sleep / bed", "example": "Lapset menevät nukkumaan kello 21.", "example_cn": "孩子们21点去睡觉。", "tag": "Kappale 5"}, {"finnish": "avata (4) / siivota (4) / korjata (4)", "chinese": "打开 / 打扫 / 修理", "english": "to open / to clean / to repair", "example": "Viikonloppuna siivoamme kodin.", "example_cn": "周末我们打扫房间。", "tag": "Kappale 5"}, {"finnish": "imuroida (2) / myydä (2) / nähdä (2)", "chinese": "吸尘 / 卖 / 看见", "english": "to vacuum / to sell / to see", "example": "Minä imuroin olohuoneen.", "example_cn": "我用吸尘器打扫客厅。", "tag": "Kappale 5"}, {"finnish": "nousta (3) / juosta (3) / keskustella (3)", "chinese": "起床上升 / 跑步 / 交谈讨论", "english": "to get up / to run / to discuss", "example": "Nousen sängystä kello seitsemän.", "example_cn": "我七点钟起床。", "tag": "Kappale 5"}, {"finnish": "häiritä (5)", "chinese": "打扰", "english": "to disturb", "example": "Anteeksi, voinko häiritä sinua?", "example_cn": "对不起，我能打扰你一下吗？", "tag": "Kappale 5"}, {"finnish": "Mitä kello on?", "chinese": "几点了？", "english": "What time is it?", "example": "Kello on varttia yli neljä.", "example_cn": "现在是四点一刻。", "tag": "Kappale 5"}, {"finnish": "Mihin aikaan? / Monelta?", "chinese": "在几点？", "english": "At what time?", "example": "Mihin aikaan tulet? – Ehkä kuudelta.", "example_cn": "你几点来？——大概六点。", "tag": "Kappale 5"}, {"finnish": "ehtiä (1)", "chinese": "来得及 / 赶得上", "english": "to have time / make it in time", "example": "Sori, mut mä en ehdi puol viideks.", "example_cn": "抱歉，我四点半赶不过去。", "tag": "Kappale 5"}, {"finnish": "Käyks / sopiiks sulle?", "chinese": "对你来说方便/合适吗？（口语）", "english": "Does it work for you?", "example": "Sopiiks viideltä? – Joo, sopii!", "example_cn": "五点行吗？——行，合适！", "tag": "Kappale 5"}, {"finnish": "asunto / asuntoilmoitus", "chinese": "公寓住房 / 租房广告", "english": "apartment / housing ad", "example": "Pedro ja Hanna etsivät uutta asuntoa.", "example_cn": "佩德罗和汉娜在找新公寓。", "tag": "Kappale 6"}, {"finnish": "vuokra / vuokralle annetaan", "chinese": "租金 / 出租", "english": "rent / for rent", "example": "Asunnon vuokra on 870 euroa kuukaudessa.", "example_cn": "公寓租金每月870欧元。", "tag": "Kappale 6"}, {"finnish": "vuokratakuu (takuuvuokra)", "chinese": "租房押金", "english": "rental deposit", "example": "Vuokratakuu on kahden kuukauden vuokra.", "example_cn": "押金是两个月的房租。", "tag": "Kappale 6"}, {"finnish": "vuokranantaja / vuokralainen", "chinese": "房东 / 租客", "english": "landlord / tenant", "example": "Vuokralainen maksaa vuokran vuokranantajalle.", "example_cn": "租客向房东支付房租。", "tag": "Kappale 6"}, {"finnish": "yksiö / kaksio / kolmio", "chinese": "一居室 / 两居室 / 三居室", "english": "studio / 1-bedroom / 2-bedroom apt", "example": "Kaksiossa on kaksi huonetta ja keittiö.", "example_cn": "两居室有两个房间和厨房。", "tag": "Kappale 6"}, {"finnish": "kerrostalo / rivitalo / omakotitalo", "chinese": "公寓楼 / 联排别墅 / 独栋住宅", "english": "apartment building / row house / detached house", "example": "Asumme kerrostalon kolmannessa kerroksessa.", "example_cn": "我们住在公寓楼的三楼。", "tag": "Kappale 6"}, {"finnish": "hissi / portaat / rappukäytävä", "chinese": "电梯 / 楼梯 / 楼道单元", "english": "elevator / stairs / stairwell", "example": "Talossa ei ole hissiä, menemme portaita ylös.", "example_cn": "楼里没有电梯，我们走楼梯上去。", "tag": "Kappale 6"}, {"finnish": "parveke / sauna / pesutupa / kellari", "chinese": "阳台 / 桑拿房 / 洗衣房 / 地下室", "english": "balcony / sauna / laundry room / basement", "example": "Sauna ja pesutupa ovat kellarissa.", "example_cn": "桑拿房和洗衣房在地下室。", "tag": "Kappale 6"}, {"finnish": "hyväkuntoinen / viihtyisä / siisti", "chinese": "状况良好的 / 舒适宜人的 / 整洁的", "english": "in good condition / cozy / tidy", "example": "Kaksio on valoisa ja viihtyisä.", "example_cn": "这套两居室明亮又舒适。", "tag": "Kappale 6"}, {"finnish": "puhdas / likainen", "chinese": "干净的 / 脏的", "english": "clean / dirty", "example": "Lattia on nyt puhdas.", "example_cn": "地板现在干净了。", "tag": "Kappale 6"}, {"finnish": "muutto / laatikko / kantaa (1)", "chinese": "搬家 / 箱子 / 搬运扛", "english": "moving / box / to carry", "example": "Pedro kantaa suuret laatikot sisään taloon.", "example_cn": "佩德罗把大箱子搬进楼里。", "tag": "Kappale 6"}, {"finnish": "naapuri", "chinese": "邻居", "english": "neighbor", "example": "Sinä olet meidän uusi naapuri!", "example_cn": "你是我们的新邻居！", "tag": "Kappale 6"}, {"finnish": "ylös / alas", "chinese": "向上 / 向下", "english": "up / down", "example": "Menemme hissillä ylös neljänteen kerrokseen.", "example_cn": "我们乘电梯上四楼。", "tag": "Kappale 6"}, {"finnish": "auki / kiinni", "chinese": "开着的 / 关着的", "english": "open / closed", "example": "Onko ovi auki? – Ei, se on kiinni.", "example_cn": "门开着吗？——不，关着。", "tag": "Kappale 6"}, {"finnish": "ulos / sisään", "chinese": "向外 / 向内", "english": "out / in", "example": "Tule sisään! Ulkona sataa.", "example_cn": "进来吧！外面在下雨。", "tag": "Kappale 6"}, {"finnish": "olohuone / makuuhuone / keittiö", "chinese": "客厅 / 卧室 / 厨房", "english": "living room / bedroom / kitchen", "example": "Keittiössä on iso ruokapöytä.", "example_cn": "厨房里有一张大餐桌。", "tag": "Kappale 6"}, {"finnish": "kylpyhuone / eteinen / työhuone", "chinese": "浴室 / 玄关门厅 / 书房", "english": "bathroom / hallway / study room", "example": "Eteisessä on naulakko ja matto.", "example_cn": "玄关里有衣帽架和地毯。", "tag": "Kappale 6"}, {"finnish": "sohva / pöytä / tuoli / sänky", "chinese": "沙发 / 桌子 / 椅子 / 床", "english": "sofa / table / chair / bed", "example": "Olohuoneessa on ruskea sohva ja nojatuoli.", "example_cn": "客厅里有棕色沙发和扶手椅。", "tag": "Kappale 6"}, {"finnish": "jääkaappi / pakastin / hella / uuni", "chinese": "冰箱 / 冷冻柜 / 炉灶 / 烤箱", "english": "fridge / freezer / stove / oven", "example": "Maito ja juusto ovat jääkaapissa.", "example_cn": "牛奶和奶酪在冰箱里。", "tag": "Kappale 6"}, {"finnish": "astianpesukone / pesukone", "chinese": "洗碗机 / 洗衣机", "english": "dishwasher / washing machine", "example": "Kylpyhuoneessa on suihku ja pesukone.", "example_cn": "浴室里有淋浴和洗衣机。", "tag": "Kappale 6"}, {"finnish": "huoltoyhtiö / varata (4) saunavuoro", "chinese": "物业维修公司 / 预订桑拿时段", "english": "maintenance company / book sauna turn", "example": "Haluaisin varata saunavuoron perjantaiksi.", "example_cn": "我想预订周五的桑拿时段。", "tag": "Kappale 6"}, {"finnish": "käydä (2) kylässä", "chinese": "做客 / 拜访", "english": "to visit someone's home", "example": "Pedro ja Hanna käyvät kylässä Kyllikki-tädillä.", "example_cn": "佩德罗和汉娜去屈利基姨妈家做客。", "tag": "Kappale 7"}, {"finnish": "pitkästä aikaa", "chinese": "好久不见", "english": "long time no see", "example": "Hei, kiva nähdä pitkästä aikaa!", "example_cn": "嗨，好久不见真高兴！", "tag": "Kappale 7"}, {"finnish": "tuliainen", "chinese": "伴手礼 / 拜访礼物", "english": "small gift brought when visiting", "example": "Tässä kassissa on sinulle pieni tuliainen.", "example_cn": "这个袋子里有给你的小伴手礼。", "tag": "Kappale 7"}, {"finnish": "mielelläni / mielellämme", "chinese": "我很乐意 / 我们很乐意", "english": "gladly / with pleasure", "example": "Otatteko kahvia? – Joo, kiitos mielellämme!", "example_cn": "喝点咖啡吗？——好啊，我们很乐意！", "tag": "Kappale 7"}, {"finnish": "olla myöhässä", "chinese": "迟到 / 晚点", "english": "to be late / delayed", "example": "Juna oli melkein puoli tuntia myöhässä.", "example_cn": "火车晚点了将近半小时。", "tag": "Kappale 7"}, {"finnish": "aikoa (1)", "chinese": "打算 / 计划", "english": "to intend / plan to", "example": "Mitä te aiotte tehdä Tampereella?", "example_cn": "你们打算在坦佩雷做什么？", "tag": "Kappale 7"}, {"finnish": "näyttää (1)", "chinese": "展示 / 给……看；看起来", "english": "to show / to look like", "example": "Hanna haluaa näyttää minulle kaikki tärkeät paikat.", "example_cn": "汉娜想带我看看所有重要的地方。", "tag": "Kappale 7"}, {"finnish": "upea / näköala / herkullinen", "chinese": "壮观极好的 / 风景视野 / 美味的", "english": "gorgeous / view / delicious", "example": "Näkötornista on upeat näköalat.", "example_cn": "从观景塔看出去风景绝美。", "tag": "Kappale 7"}, {"finnish": "jaksaa (1)", "chinese": "有精力 / 撑得住", "english": "to have energy / manage", "example": "Jos jaksamme, käymme myös museossa.", "example_cn": "如果还有精力，我们也去博物馆。", "tag": "Kappale 7"}, {"finnish": "mökki / saari / järvi / vene", "chinese": "度假木屋 / 岛屿 / 湖泊 / 船", "english": "cottage / island / lake / boat", "example": "Heillä on mökki pienessä saaressa Näsijärvellä.", "example_cn": "他们在纳西湖的一座小岛上有度假木屋。", "tag": "Kappale 7"}, {"finnish": "vaikka / ainakin / ehkä", "chinese": "虽然 / 至少 / 也许", "english": "although / at least / maybe", "example": "Käymme ainakin museossa ja ehkä huvipuistossa.", "example_cn": "我们至少去博物馆，也许再去游乐园。", "tag": "Kappale 7"}, {"finnish": "tänne / tuonne / sinne", "chinese": "到这里 / 到那里（可见）/ 到那里（不可见）", "english": "to here / to over there / to there", "example": "Menemme saareen veneellä, sinne on lyhyt matka.", "example_cn": "我们坐船去岛上，去那里路程很短。", "tag": "Kappale 7"}, {"finnish": "kirkko / museo / kirjasto / tori", "chinese": "教堂 / 博物馆 / 图书馆 / 集市广场", "english": "church / museum / library / market square", "example": "Käyn usein kirjastossa ja torilla.", "example_cn": "我经常去图书馆和集市。", "tag": "Kappale 7"}, {"finnish": "sairaala / terveysasema / apteekki", "chinese": "医院 / 社区卫生站 / 药店", "english": "hospital / health center / pharmacy", "example": "Apteekki on kauppakeskuksessa.", "example_cn": "药店在购物中心里。", "tag": "Kappale 7"}, {"finnish": "rautatieasema / lentoasema / satama", "chinese": "火车站 / 飞机场 / 港口码头", "english": "railway station / airport / harbor", "example": "Juna lähtee rautatieasemalta.", "example_cn": "火车从火车站发车。", "tag": "Kappale 7"}, {"finnish": "pääsymaksu / ilmainen / aukioloajat", "chinese": "门票费 / 免费的 / 开放时间", "english": "entrance fee / free of charge / opening hours", "example": "Mitä pääsylippu maksaa? – Lapsille on vapaa pääsy.", "example_cn": "门票多少钱？——儿童免费入场。", "tag": "Kappale 7"}, {"finnish": "juna / lentokone / laiva / raitiovaunu", "chinese": "火车 / 飞机 / 轮船 / 有轨电车", "english": "train / airplane / ship / tram", "example": "Matkustamme Helsingistä Tukholmaan laivalla.", "example_cn": "我们从赫尔辛基乘船去斯德哥尔摩。", "tag": "Kappale 7"}, {"finnish": "polkupyörä / taksi / moottoripyörä", "chinese": "自行车 / 出租车 / 摩托车", "english": "bicycle / taxi / motorcycle", "example": "Ajan kurssille polkupyörällä.", "example_cn": "我骑自行车去上课。", "tag": "Kappale 7"}, {"finnish": "vastaanotto / varaus / avainkortti", "chinese": "酒店前台 / 预订 / 房卡", "english": "reception / reservation / key card", "example": "Meillä on varaus nimellä Lahtinen.", "example_cn": "我们用拉赫蒂宁的名字预订了房间。", "tag": "Kappale 7"}, {"finnish": "kuulua (1) hintaan / luovuttaa (1) huone", "chinese": "包含在价格内 / 退房", "english": "to be included in price / to check out", "example": "Aamiainen kuuluu hintaan ja huone täytyy luovuttaa klo 12.", "example_cn": "早餐包含在房费内，12点前必须退房。", "tag": "Kappale 7"}, {"finnish": "tupaantuliaiset / vieras", "chinese": "乔迁派对 / 客人", "english": "housewarming party / guest", "example": "Illalla on Hannan ja Pedron tupaantuliaiset.", "example_cn": "晚上是汉娜和佩德罗的乔迁派对。", "tag": "Kappale 8"}, {"finnish": "sillä aikaa", "chinese": "在此期间 / 与此同时", "english": "meanwhile / in the meantime", "example": "Sinä käyt kaupassa, minä imuroin sillä aikaa.", "example_cn": "你去逛超市，我趁这会儿吸尘。", "tag": "Kappale 8"}, {"finnish": "ostoslista / leipoa (1)", "chinese": "购物清单 / 烘焙烤制", "english": "shopping list / to bake", "example": "Voitko sinä leipoa sitruunakakkua?", "example_cn": "你能烤那个柠檬蛋糕吗？", "tag": "Kappale 8"}, {"finnish": "G + ääressä / G + vieressä", "chinese": "在……旁边（桌旁）/ 在……紧邻", "english": "at (a table) / next to", "example": "Tässä pöydän ääressä teen aina kotitehtävät.", "example_cn": "我总是在这张桌子旁做作业。", "tag": "Kappale 8"}, {"finnish": "edessä / takana / välissä", "chinese": "在……前面 / 在……后面 / 在……之间", "english": "in front of / behind / between", "example": "Alex istuu Olgan ja Janitan välissä.", "example_cn": "亚历克斯坐在奥尔加和亚妮塔中间。", "tag": "Kappale 8"}, {"finnish": "keskellä / ympärillä / päällä / alla", "chinese": "在……中间 / 在……周围 / 在……上面 / 在……下面", "english": "in the middle / around / on top of / under", "example": "Kynttilät ovat pöydän keskellä ja lasi on pöydän alla.", "example_cn": "蜡烛在桌子中央，杯子在桌子底下。", "tag": "Kappale 8"}, {"finnish": "oikealla puolella / vasemmalla puolella", "chinese": "在右侧 / 在左侧", "english": "on the right side / on the left side", "example": "Meidän talo on vasemmalla puolella.", "example_cn": "我们的房子在左手边。", "tag": "Kappale 8"}, {"finnish": "avara / sopiva / valmis", "chinese": "宽敞通透的 / 合适的 / 准备好的", "english": "spacious / suitable / ready", "example": "Salaatti on juuri sopivaa, ei liian tulista.", "example_cn": "沙拉辣度刚刚好，不会太辣。", "tag": "Kappale 8"}, {"finnish": "maistua (1) + lta/ltä", "chinese": "尝起来……", "english": "to taste like", "example": "Kakku näyttää herkulliselta ja maistuu hyvältä.", "example_cn": "蛋糕看起来很美味，尝起来也很好吃。", "tag": "Kappale 8"}, {"finnish": "toivottavasti / siksi / liian", "chinese": "希望如此 / 因此 / 太（过分）", "english": "hopefully / therefore / too", "example": "Toivottavasti ruoka maistuu teille!", "example_cn": "希望这顿饭合你们胃口！", "tag": "Kappale 8"}, {"finnish": "Paljon onnea! / Onnea uuteen kotiin!", "chinese": "祝贺你！/ 乔迁新居快乐！", "english": "Congratulations! / Congrats on the new home!", "example": "Paljon onnea syntymäpäivänä!", "example_cn": "祝你生日快乐！", "tag": "Kappale 8"}, {"finnish": "omena / banaani / appelsiini / sitruuna", "chinese": "苹果 / 香蕉 / 橙子 / 柠檬", "english": "apple / banana / orange / lemon", "example": "Syön joka päivä hedelmiä, kuten omenaa ja banaania.", "example_cn": "我每天都吃水果，比如苹果和香蕉。", "tag": "Kappale 8"}, {"finnish": "kurkku / tomaatti / paprika / porkkana", "chinese": "黄瓜 / 西红柿 / 甜椒 / 胡萝卜", "english": "cucumber / tomato / bell pepper / carrot", "example": "Salaatissa on kurkkua, tomaattia ja paprikaa.", "example_cn": "沙拉里有黄瓜、西红柿和甜椒。", "tag": "Kappale 8"}, {"finnish": "mustikka / puolukka / vadelma", "chinese": "蓝莓 / 越橘（红莓）/ 树莓", "english": "bilberry / lingonberry / raspberry", "example": "Suomen metsässä on paljon mustikkaa ja puolukkaa.", "example_cn": "芬兰的森林里有很多蓝莓和越橘。", "tag": "Kappale 8"}, {"finnish": "kala / lohi / liha / kana / muna", "chinese": "鱼 / 三文鱼 / 肉 / 鸡肉 / 鸡蛋", "english": "fish / salmon / meat / chicken / egg", "example": "Ostan torilta tuoretta lohta.", "example_cn": "我在集市上买新鲜的三文鱼。", "tag": "Kappale 8"}, {"finnish": "riisi / pasta / peruna / leipä / juusto", "chinese": "米饭 / 意面 / 土豆 / 面包 / 奶酪", "english": "rice / pasta / potato / bread / cheese", "example": "Lautasella on riisiä ja kanakastiketta.", "example_cn": "盘子里有米饭和鸡肉酱。", "tag": "Kappale 8"}, {"finnish": "suola / pippuri / sokeri / öljy / voi", "chinese": "盐 / 胡椒 / 糖 / 油 / 黄油", "english": "salt / pepper / sugar / oil / butter", "example": "Tarvitsemme kaupasta maitoa, voita ja sokeria.", "example_cn": "我们需要从超市买牛奶、黄油和糖。", "tag": "Kappale 8"}, {"finnish": "lautanen / lasi / kuppi / veitsi / haarukka / lusikka", "chinese": "盘子 / 玻璃杯 / 马克杯 / 刀 / 叉 / 勺子", "english": "plate / glass / cup / knife / fork / spoon", "example": "Kahvikupin vieressä on pieni lusikka.", "example_cn": "咖啡杯旁边有一把小勺子。", "tag": "Kappale 8"}, {"finnish": "makea / hapan / suolainen / tulinen / mieto", "chinese": "甜的 / 酸的 / 咸的 / 辣的 / 清淡不辣的", "english": "sweet / sour / salty / spicy / mild", "example": "Sitruuna on hapanta, mutta suklaakakku on makeaa.", "example_cn": "柠檬是酸的，但巧克力蛋糕是甜的。", "tag": "Kappale 8"}, {"finnish": "terveellinen / tuore / kypsä / raaka", "chinese": "健康的 / 新鲜的 / 熟的 / 生的", "english": "healthy / fresh / ripe-cooked / raw", "example": "Puuro ja marjat ovat terveellinen aamupala.", "example_cn": "燕麦粥配浆果是很健康的早餐。", "tag": "Kappale 8"}, {"finnish": "löytää (1) perille / kääntyä (1)", "chinese": "顺利找到目的地 / 转弯", "english": "to find one's way / to turn", "example": "Käänny ekasta risteyksestä oikealle.", "example_cn": "在第一个十字路口向右转。", "tag": "Kappale 8"}, {"finnish": "risteys / liikennevalot / suojatie", "chinese": "十字路口 / 红绿灯 / 斑马线", "english": "intersection / traffic lights / crosswalk", "example": "Jatka suoraan eteenpäin liikennevaloihin.", "example_cn": "一直往前走到红绿灯处。", "tag": "Kappale 8"}, {"finnish": "lähellä / kaukana", "chinese": "在附近（近）/ 遥远（远）", "english": "near / far away", "example": "Onko asemalle pitkä matka? – Ei, se on ihan lähellä.", "example_cn": "去火车站远吗？——不，就在附近。", "tag": "Kappale 8"}, {"finnish": "ensimmäinen / toinen / kolmas / neljäs / viides", "chinese": "第一 / 第二 / 第三 / 第四 / 第五", "english": "first / second / third / fourth / fifth", "example": "Tänään on kolmas syyskuuta.", "example_cn": "今天是九月三日。", "tag": "Kappale 8"}, {"finnish": "työpäivä / työpaikka / yritys", "chinese": "工作日 / 工作地点 / 公司企业", "english": "workday / workplace / company", "example": "Tänään on Alexin ensimmäinen työpäivä.", "example_cn": "今天是亚历克斯的第一天上班。", "tag": "Kappale 9"}, {"finnish": "hermostunut", "chinese": "紧张的", "english": "nervous", "example": "Aamulla hän on vähän hermostunut.", "example_cn": "早上他有点紧张。", "tag": "Kappale 9"}, {"finnish": "pomo (esimies) / työkaveri / tiimi", "chinese": "老板上司 / 同事 / 团队", "english": "boss / coworker / team", "example": "Alexin pomo Jari esittelee tiimin työntekijät.", "example_cn": "亚历克斯的老板亚里介绍了团队员工。", "tag": "Kappale 9"}, {"finnish": "kulkukortti / avain / koodilukko", "chinese": "门禁卡 / 钥匙 / 密码锁", "english": "access card / key / code lock", "example": "Ensin Alex saa työpaikan kulkukortin.", "example_cn": "首先亚历克斯拿到了公司的门禁卡。", "tag": "Kappale 9"}, {"finnish": "esitellä (3) / tavata (4)", "chinese": "介绍 / 见面会面", "english": "to introduce / to meet", "example": "Esittelen sinulle ensin tilat.", "example_cn": "我先带你参观介绍办公场所。", "tag": "Kappale 9"}, {"finnish": "kokous / palaveri / neuvotteluhuone", "chinese": "会议 / 小型工作会 / 会议室", "english": "meeting / briefing / meeting room", "example": "Meidän viikkopalaveri alkaa kymmeneltä.", "example_cn": "我们的周会十点开始。", "tag": "Kappale 9"}, {"finnish": "kysyä neuvoa + lta/ltä", "chinese": "向……请教建议", "english": "to ask for advice from", "example": "Voit aina kysyä heiltä neuvoa.", "example_cn": "你可以随时向他们请教。", "tag": "Kappale 9"}, {"finnish": "käyttäjätunnus / salasana", "chinese": "用户名 / 密码", "english": "username / password", "example": "Saanko myös käyttäjätunnuksen ja salasanan?", "example_cn": "我也能拿到用户名和密码吗？", "tag": "Kappale 9"}, {"finnish": "eväät / lounastauko / ruokala", "chinese": "自带午餐便当 / 午休 / 食堂", "english": "packed lunch / lunch break / cafeteria", "example": "Jos sinulla on omat eväät, laita ne jääkaappiin.", "example_cn": "如果你自己带了午饭，就放进冰箱里。", "tag": "Kappale 9"}, {"finnish": "työsopimus / palkka / verokortti", "chinese": "劳动合同 / 工资薪水 / 税卡", "english": "employment contract / salary / tax card", "example": "Allekirjoitamme työsopimuksen ennen työn alkua.", "example_cn": "我们在工作开始前签署劳动合同。", "tag": "Kappale 9"}, {"finnish": "työaika / työvuoro / ylityö / etätyö", "chinese": "工作时间 / 班次 / 加班 / 远程办公", "english": "working hours / shift / overtime / remote work", "example": "Teen perjantaina etätyötä kotona.", "example_cn": "我周五在家远程办公。", "tag": "Kappale 9"}, {"finnish": "loma / sairausloma", "chinese": "假期 / 病假", "english": "vacation / sick leave", "example": "Hän on tänään sairauslomalla.", "example_cn": "他今天请病假了。", "tag": "Kappale 9"}, {"finnish": "tulostin / tulostaa (1) / skannata (4)", "chinese": "打印机 / 打印 / 扫描", "english": "printer / to print / to scan", "example": "Tulostan sopimuksen toimistossa.", "example_cn": "我在办公室打印合同。", "tag": "Kappale 9"}, {"finnish": "ammatti / kokki / tarjoilija / myyjä", "chinese": "职业 / 厨师 / 服务员 / 售货员", "english": "profession / chef / waiter / salesperson", "example": "Lauri on kokki ja Hanna on myyjä kaupassa.", "example_cn": "劳里是厨师，汉娜是商店售货员。", "tag": "Kappale 9"}, {"finnish": "sairaanhoitaja / lääkäri / poliisi / palomies", "chinese": "护士 / 医生 / 警察 / 消防员", "english": "nurse / doctor / police officer / firefighter", "example": "Saija on sairaanhoitaja sairaalassa.", "example_cn": "赛娅是医院里的护士。", "tag": "Kappale 9"}, {"finnish": "insinööri / rakennusmies / siivooja", "chinese": "工程师 / 建筑工人 / 清洁工", "english": "engineer / construction worker / cleaner", "example": "Insinööri suunnittelee uusia rakennuksia.", "example_cn": "工程师设计新建筑。", "tag": "Kappale 9"}, {"finnish": "kampaaja / toimittaja / valokuvaaja", "chinese": "理发师 / 记者 / 摄影师", "english": "hairdresser / journalist / photographer", "example": "Toimittaja kirjoittaa jutun sanomalehteen.", "example_cn": "记者为报纸写报道。", "tag": "Kappale 9"}, {"finnish": "lounaslista / annos / tilata (4)", "chinese": "午餐菜单 / 一份餐食 / 点餐预订", "english": "lunch menu / portion / to order", "example": "Mitä teillä on tänään lounaslistalla?", "example_cn": "你们今天的午餐菜单有什么？", "tag": "Kappale 9"}, {"finnish": "tulla (3) mukaan / samasta vai erikseen", "chinese": "打包带走 / 一起结还是分开结", "english": "takeaway / together or separately", "example": "Syöttekö täällä vai tuleeko mukaan? – Erikseen, kiitos.", "example_cn": "在这里吃还是打包？——分开结账，谢谢。", "tag": "Kappale 9"}, {"finnish": "alkuruoka / pääruoka / jälkiruoka", "chinese": "前菜 / 主菜 / 甜点", "english": "starter / main course / dessert", "example": "Otatteko alkuruokaa tai jälkiruokaa?", "example_cn": "你们要点前菜或甜点吗？", "tag": "Kappale 9"}, {"finnish": "Saisinko laskun, kiitos!", "chinese": "请给我账单，谢谢！", "english": "Could I have the bill, please!", "example": "Anteeksi, saisinko laskun, kiitos!", "example_cn": "不好意思，请买单，谢谢！", "tag": "Kappale 9"}];
+    const STORAGE_KEY = "suomiflash_sm1_v1";
+
+    let state = {
+      cards: [],
+      studyTag: "全部",
+      browseTag: "全部",
+      direction: "fi-cn",
+      rate: 1.0,
+      autoSpeak: true,
+      flipped: false,
+      practiceAhead: false,
+      currentCardId: null
+    };
+
+    function generateTouchIcon() {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 180;
+        c.height = 180;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#003580";
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 72, 180, 36);
+        ctx.fillRect(54, 0, 36, 180);
+        ctx.fillStyle = "rgba(0, 32, 85, 0.72)";
+        ctx.beginPath();
+        ctx.roundRect(24, 118, 132, 42, 12);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 22px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Suomi SM1", 90, 146);
+        document.getElementById("apple-icon").href = c.toDataURL("image/png");
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      let map = new Map();
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            parsed.forEach(c => map.set(c.finnish.trim().toLowerCase(), c));
+          }
+        } catch (e) {}
+      }
+      let added = 0;
+      BUILTIN_DECK.forEach((item, idx) => {
+        const key = item.finnish.trim().toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, {
+            id: "sm1_" + idx + "_" + Math.random().toString(36).slice(2, 6),
+            finnish: item.finnish,
+            chinese: item.chinese,
+            english: item.english || "",
+            example: item.example || "",
+            example_cn: item.example_cn || "",
+            tag: item.tag || "Kappale 1",
+            reps: 0,
+            interval: 0,
+            ease: 2.5,
+            due: 0
+          });
+          added++;
+        }
+      });
+      state.cards = Array.from(map.values());
+      if (added > 0 || !saved) saveData();
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cards));
+    }
+
+    function speak(text, e) {
+      if (e) e.stopPropagation();
+      if (!text || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const clean = text.replace(/\([0-9]+\)/g, "").replace(/\+ [A-Za-zäöåÄÖÅ\/]+/g, "").split("/")[0].trim();
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = "fi-FI";
+        u.rate = state.rate;
+        const voices = window.speechSynthesis.getVoices();
+        const fiVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("fi"));
+        if (fiVoice) u.voice = fiVoice;
+        window.speechSynthesis.speak(u);
+      } catch (err) {}
+    }
+
+    function toggleDirection() {
+      state.direction = state.direction === "fi-cn" ? "cn-fi" : "fi-cn";
+      document.getElementById("dir-btn").textContent = state.direction === "fi-cn" ? "芬 → 中" : "中 → 芬";
+      state.flipped = false;
+      renderStudy();
+    }
+
+    function toggleRate() {
+      state.rate = state.rate === 1.0 ? 0.75 : 1.0;
+      document.getElementById("rate-btn").textContent = state.rate === 1.0 ? "1.0x" : "0.75x";
+      showToast(state.rate === 0.75 ? "已切换 0.75x 慢速跟读" : "已恢复 1.0x 正常语速");
+    }
+
+    function toggleAutoSpeak() {
+      state.autoSpeak = !state.autoSpeak;
+      document.getElementById("auto-btn").classList.toggle("active", state.autoSpeak);
+      showToast(state.autoSpeak ? "已开启自动朗读" : "已关闭自动朗读");
+    }
+
+    function getTags() {
+      const set = new Set(["全部"]);
+      state.cards.forEach(c => { if (c.tag) set.add(c.tag); });
+      return Array.from(set);
+    }
+
+    function renderPills(containerId, activeTag, onSelect) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = "";
+      getTags().forEach(tag => {
+        const btn = document.createElement("button");
+        btn.className = "pill" + (tag === activeTag ? " active" : "");
+        btn.textContent = tag;
+        btn.onclick = () => onSelect(tag);
+        el.appendChild(btn);
+      });
+    }
+
+    function getStudyPool() {
+      const now = Date.now();
+      const filtered = state.studyTag === "全部"
+        ? state.cards
+        : state.cards.filter(c => c.tag === state.studyTag);
+      const due = filtered.filter(c => c.due <= now);
+      return { filtered, due };
+    }
+
+    function calcNext(card, quality) {
+      let reps = card.reps || 0;
+      let interval = card.interval || 0;
+      let ease = card.ease || 2.5;
+      const DAY = 24 * 60 * 60 * 1000;
+
+      if (quality === 1) {
+        reps = 0;
+        interval = 0;
+        ease = Math.max(1.3, ease - 0.2);
+        return { reps, interval, ease, due: Date.now() + 60 * 1000, label: "1分钟" };
+      }
+      if (quality === 2) {
+        ease = Math.max(1.3, ease - 0.15);
+        interval = reps === 0 ? 0.5 : Math.max(1, interval * 1.2);
+        reps += 1;
+      } else if (quality === 3) {
+        if (reps === 0) interval = 1;
+        else if (reps === 1) interval = 3;
+        else interval = Math.round(interval * ease);
+        reps += 1;
+      } else {
+        ease += 0.15;
+        if (reps === 0) interval = 4;
+        else if (reps === 1) interval = 6;
+        else interval = Math.round(interval * ease * 1.3);
+        reps += 1;
+      }
+      const label = interval < 1 ? "12小时" : interval + "天";
+      return { reps, interval, ease, due: Date.now() + interval * DAY, label };
+    }
+
+    function pickCard() {
+      const { filtered, due } = getStudyPool();
+      if (due.length > 0) {
+        state.practiceAhead = false;
+        const found = due.find(c => c.id === state.currentCardId);
+        return found || due[0];
+      }
+      if (state.practiceAhead && filtered.length > 0) {
+        const sorted = [...filtered].sort((a, b) => a.due - b.due);
+        const found = sorted.find(c => c.id === state.currentCardId);
+        return found || sorted[0];
+      }
+      return null;
+    }
+
+    function renderStudy() {
+      renderPills("study-pills", state.studyTag, tag => {
+        state.studyTag = tag;
+        state.flipped = false;
+        state.currentCardId = null;
+        state.practiceAhead = false;
+        renderStudy();
+      });
+
+      const { filtered, due } = getStudyPool();
+      const mastered = filtered.filter(c => c.reps >= 2).length;
+      document.getElementById("due-counter").textContent = `待复习: ${due.length}`;
+      document.getElementById("mastered-counter").textContent = `已熟悉: ${mastered} / ${filtered.length}`;
+
+      const card = pickCard();
+      const stage = document.getElementById("card-stage");
+      const controls = document.getElementById("controls-area");
+
+      if (!card) {
+        state.currentCardId = null;
+        stage.innerHTML = `
+          <div class="done-box">
+            <h2>🎉 本组今日复习已完成！</h2>
+            <p>「${state.studyTag}」当前到期的卡片已全部学完。<br>你可以切换其他单元，或点击下方按钮继续提前巩固。</p>
+            <button class="btn-primary" onclick="startPracticeAhead()">继续提前练习</button>
+          </div>
+        `;
+        controls.innerHTML = "";
+        return;
+      }
+
+      const isNewCard = state.currentCardId !== card.id;
+      state.currentCardId = card.id;
+
+      if (isNewCard && state.autoSpeak && state.direction === "fi-cn") {
+        setTimeout(() => speak(card.finnish), 120);
+      }
+
+      const frontTitle = state.direction === "fi-cn" ? card.finnish : card.chinese;
+      const frontSub = state.direction === "fi-cn" ? "" : (card.english || "");
+
+      stage.innerHTML = `
+        <div class="flashcard" onclick="flipCard()">
+          <div class="card-top">
+            <span class="tag-badge">${card.tag}</span>
+            <button class="speak-btn" onclick="speak('${card.finnish.replace(/'/g, "\\'")}', event)" title="朗读">🔊</button>
+          </div>
+          <div class="card-body">
+            <div class="word-primary">${frontTitle}</div>
+            ${frontSub ? `<div class="word-secondary">${frontSub}</div>` : ""}
+            ${state.flipped ? `
+              <div class="divider"></div>
+              <div class="answer-box">
+                <div class="meaning-cn">${state.direction === "fi-cn" ? card.chinese : card.finnish}</div>
+                <div class="meaning-en">${card.english}</div>
+                ${card.example ? `
+                  <div class="example-card">
+                    <div class="ex-header">
+                      <span class="ex-label">教材语境例句</span>
+                      <button class="ex-speak" onclick="speak('${card.example.replace(/'/g, "\\'")}', event)">🔊 听例句</button>
+                    </div>
+                    <div class="ex-fi">${card.example}</div>
+                    <div class="ex-cn">${card.example_cn}</div>
+                  </div>
+                ` : ""}
+              </div>
+            ` : `<div class="tap-hint">点击卡片查看释义与例句</div>`}
+          </div>
+        </div>
+      `;
+
+      if (!state.flipped) {
+        controls.innerHTML = `<button class="reveal-btn" onclick="flipCard()">显示答案</button>`;
+      } else {
+        const r1 = calcNext(card, 1).label;
+        const r2 = calcNext(card, 2).label;
+        const r3 = calcNext(card, 3).label;
+        const r4 = calcNext(card, 4).label;
+        controls.innerHTML = `
+          <div class="rating-grid">
+            <button class="rate-btn rate-again" onclick="rateCard(1)"><span>重来</span><span>${r1}</span></button>
+            <button class="rate-btn rate-hard" onclick="rateCard(2)"><span>困难</span><span>${r2}</span></button>
+            <button class="rate-btn rate-good" onclick="rateCard(3)"><span>良好</span><span>${r3}</span></button>
+            <button class="rate-btn rate-easy" onclick="rateCard(4)"><span>简单</span><span>${r4}</span></button>
+          </div>
+        `;
+      }
+    }
+
+    function flipCard() {
+      if (state.flipped) return;
+      state.flipped = true;
+      const card = state.cards.find(c => c.id === state.currentCardId);
+      if (card && state.autoSpeak && state.direction === "cn-fi") {
+        speak(card.finnish);
+      }
+      renderStudy();
+    }
+
+    function rateCard(q) {
+      const idx = state.cards.findIndex(c => c.id === state.currentCardId);
+      if (idx === -1) return;
+      const next = calcNext(state.cards[idx], q);
+      state.cards[idx] = { ...state.cards[idx], reps: next.reps, interval: next.interval, ease: next.ease, due: next.due };
+      saveData();
+      state.flipped = false;
+      state.currentCardId = null;
+      renderStudy();
+    }
+
+    function startPracticeAhead() {
+      state.practiceAhead = true;
+      state.flipped = false;
+      state.currentCardId = null;
+      renderStudy();
+    }
+
+    function renderBrowse() {
+      renderPills("browse-pills", state.browseTag, tag => {
+        state.browseTag = tag;
+        renderBrowse();
+      });
+
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const list = state.cards.filter(c => {
+        const matchTag = state.browseTag === "全部" || c.tag === state.browseTag;
+        if (!matchTag) return false;
+        if (!q) return true;
+        return (
+          c.finnish.toLowerCase().includes(q) ||
+          c.chinese.toLowerCase().includes(q) ||
+          (c.english && c.english.toLowerCase().includes(q)) ||
+          (c.example && c.example.toLowerCase().includes(q))
+        );
+      });
+
+      const container = document.getElementById("word-list");
+      if (list.length === 0) {
+        container.innerHTML = `<div style="text-align:center;color:#94a3b8;padding:30px;">未找到匹配的单词</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(c => `
+        <div class="word-item" onclick="this.classList.toggle('open')">
+          <div class="word-item-top">
+            <div>
+              <div class="wi-fi">${c.finnish}</div>
+              <div class="wi-cn">${c.chinese} ${c.english ? "· " + c.english : ""}</div>
+            </div>
+            <div class="wi-meta">
+              <span class="wi-tag">${c.tag}</span>
+              <button class="speak-btn" style="width:32px;height:32px;font-size:14px;" onclick="speak('${c.finnish.replace(/'/g, "\\'")}', event)">🔊</button>
+            </div>
+          </div>
+          ${c.example ? `
+            <div class="wi-ex">
+              <div style="font-weight:600;color:#1e293b;margin-bottom:2px;">${c.example}</div>
+              <div>${c.example_cn}</div>
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("page-" + tab).classList.add("active");
+      document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add("active");
+      if (tab === "study") renderStudy();
+      if (tab === "browse") renderBrowse();
+    }
+
+    function parseCSV(text) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (!lines.length) return 0;
+      const existing = new Set(state.cards.map(c => c.finnish.trim().toLowerCase()));
+      let count = 0;
+      lines.forEach((line, idx) => {
+        const cols = [];
+        let cur = "", inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') inQ = !inQ;
+          else if (ch === "," && !inQ) { cols.push(cur.trim()); cur = ""; }
+          else cur += ch;
+        }
+        cols.push(cur.trim());
+        if (idx === 0 && cols[0].toLowerCase() === "finnish") return;
+        const fi = cols[0], cn = cols[1];
+        if (!fi || !cn) return;
+        if (existing.has(fi.toLowerCase())) return;
+        existing.add(fi.toLowerCase());
+        state.cards.unshift({
+          id: "imp_" + Date.now() + "_" + idx,
+          finnish: fi,
+          chinese: cn,
+          english: cols[2] || "",
+          example: cols[3] || "",
+          example_cn: cols[4] || "",
+          tag: cols[5] || "导入词表",
+          reps: 0, interval: 0, ease: 2.5, due: 0
+        });
+        count++;
+      });
+      if (count > 0) saveData();
+      return count;
+    }
+
+    function importFromTextarea() {
+      const val = document.getElementById("csv-paste").value;
+      const n = parseCSV(val);
+      showToast(n > 0 ? `成功导入 ${n} 个新词条！` : "未检测到新的有效词条");
+      if (n > 0) document.getElementById("csv-paste").value = "";
+    }
+
+    function importFromFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const n = parseCSV(ev.target.result);
+        showToast(n > 0 ? `已从文件导入 ${n} 个新词条！` : "未检测到新的有效词条");
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    function exportCSV() {
+      const esc = v => `"${(v || "").replace(/"/g, '""')}"`;
+      const rows = ["finnish,chinese,english,example,example_cn,tag"];
+      state.cards.forEach(c => rows.push([c.finnish, c.chinese, c.english, c.example, c.example_cn, c.tag].map(esc).join(",")));
+      downloadBlob(rows.join("\n"), "suomiflash_sm1_vocab.csv", "text/csv;charset=utf-8;");
+    }
+
+    function exportJSON() {
+      downloadBlob(JSON.stringify(state.cards, null, 2), "suomiflash_backup.json", "application/json");
+    }
+
+    function downloadBlob(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetProgress() {
+      if (!confirm("确定要清零所有卡片的复习记忆曲线吗？（词库本身会保留）")) return;
+      state.cards.forEach(c => { c.reps = 0; c.interval = 0; c.ease = 2.5; c.due = 0; });
+      saveData();
+      showToast("复习进度已重置");
+    }
+
+    function openAddModal() { document.getElementById("add-modal").classList.add("open"); }
+    function closeAddModal() { document.getElementById("add-modal").classList.remove("open"); }
+    function saveNewWord() {
+      const fi = document.getElementById("new-fi").value.trim();
+      const cn = document.getElementById("new-cn").value.trim();
+      if (!fi || !cn) { showToast("请填写芬兰语和中文释义"); return; }
+      state.cards.unshift({
+        id: "custom_" + Date.now(),
+        finnish: fi,
+        chinese: cn,
+        english: document.getElementById("new-en").value.trim(),
+        example: document.getElementById("new-ex").value.trim(),
+        example_cn: document.getElementById("new-excn").value.trim(),
+        tag: document.getElementById("new-tag").value,
+        reps: 0, interval: 0, ease: 2.5, due: 0
+      });
+      saveData();
+      closeAddModal();
+      ["new-fi","new-cn","new-en","new-ex","new-excn"].forEach(id => document.getElementById(id).value = "");
+      renderBrowse();
+      showToast("已添加新单词！");
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    generateTouchIcon();
+    loadData();
+    renderStudy();
+  </script>
+</body>
+</html>
