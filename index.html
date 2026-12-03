@@ -62,24 +62,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 16px;
+      padding: 9px 14px;
       background: var(--card-bg);
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
+      gap: 6px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--fin-blue);
+      white-space: nowrap;
     }
 
     .flag-badge {
-      width: 24px;
-      height: 16px;
+      width: 22px;
+      height: 15px;
       background: #fff;
       border: 1px solid #cbd5e1;
       border-radius: 3px;
@@ -90,7 +92,7 @@
     .flag-badge::before {
       content: "";
       position: absolute;
-      left: 6px;
+      left: 5px;
       top: 0;
       width: 4px;
       height: 100%;
@@ -100,7 +102,7 @@
       content: "";
       position: absolute;
       left: 0;
-      top: 6px;
+      top: 5px;
       width: 100%;
       height: 4px;
       background: var(--fin-blue);
@@ -109,18 +111,20 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-wrap: nowrap;
     }
 
     .chip-btn {
       border: 1px solid var(--border);
       background: #f8fafc;
       color: var(--text-main);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 5px 9px;
+      padding: 5px 8px;
       border-radius: 8px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .chip-btn.active {
       background: var(--fin-blue-light);
@@ -142,7 +146,7 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding: 10px 14px 6px;
+      padding: 8px 14px 4px;
       scrollbar-width: none;
       flex-shrink: 0;
     }
@@ -150,7 +154,7 @@
 
     .pill {
       flex-shrink: 0;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -194,50 +198,109 @@
       border-color: var(--sm3-purple);
     }
 
+    /* 25 + 3 + 2 Rhythm Bar */
+    .rhythm-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 14px 2px;
+      padding: 6px 11px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 12px;
+      flex-shrink: 0;
+      gap: 8px;
+    }
+    .phase-badge {
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      background: var(--fin-blue-light);
+      color: var(--fin-blue);
+      white-space: nowrap;
+    }
+    .phase-badge.drill {
+      background: #fff1f2;
+      color: #be123c;
+    }
+    .phase-badge.rest {
+      background: #ecfdf5;
+      color: #047857;
+    }
+    .timer-pill {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #f1f5f9;
+      padding: 2px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .session-quota {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
     .stats-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 16px 8px;
-      font-size: 12px;
+      padding: 3px 16px 6px;
+      font-size: 11px;
       color: var(--text-sub);
       flex-shrink: 0;
     }
 
     .card-stage {
       flex: 1;
-      padding: 4px 16px 12px;
+      padding: 2px 14px 10px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       perspective: 1000px;
       min-height: 0;
+      overflow-y: auto;
     }
 
     .flashcard {
       width: 100%;
       height: 100%;
-      max-height: 410px;
+      max-height: 430px;
       background: var(--card-bg);
       border-radius: 20px;
       border: 1px solid var(--border);
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
       display: flex;
       flex-direction: column;
-      padding: 18px 20px;
+      padding: 16px 18px;
       position: relative;
       cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .flashcard:active {
-      transform: scale(0.99);
+      transform: scale(0.992);
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .card-top-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .tag-badge {
@@ -245,7 +308,7 @@
       font-weight: 700;
       color: var(--fin-blue);
       background: var(--fin-blue-light);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -260,18 +323,29 @@
       background: var(--sm3-purple-light);
     }
 
+    .cloze-pill {
+      font-size: 10px;
+      font-weight: 700;
+      color: #b45309;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
     .speak-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: #f8fafc;
       color: var(--fin-blue);
-      font-size: 17px;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .speak-btn:active {
       background: var(--fin-blue);
@@ -286,11 +360,11 @@
       align-items: center;
       text-align: center;
       overflow-y: auto;
-      padding: 6px 0;
+      padding: 4px 0;
     }
 
     .word-primary {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 800;
       line-height: 1.28;
       color: var(--text-main);
@@ -298,17 +372,64 @@
       word-break: break-word;
     }
 
+    .blind-mask {
+      background: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      color: var(--fin-blue);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .blind-peek-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
     .word-secondary {
       font-size: 14px;
       color: var(--text-sub);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .front-cloze-box {
+      width: 100%;
+      text-align: left;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 6px;
+    }
+    .front-cloze-box .ex-label {
+      color: #b45309;
+    }
+    .cloze-blank {
+      display: inline-block;
+      min-width: 58px;
+      border-bottom: 2px solid #d97706;
+      color: #b45309;
+      font-weight: 800;
+      text-align: center;
+      padding: 0 4px;
     }
 
     .divider {
       width: 100%;
       height: 1px;
       background: var(--border);
-      margin: 10px 0 14px;
+      margin: 8px 0 12px;
     }
 
     .answer-box {
@@ -323,7 +444,7 @@
     }
 
     .meaning-cn {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--fin-blue);
       text-align: center;
@@ -334,14 +455,14 @@
       font-size: 13px;
       color: var(--text-sub);
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .example-card {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 10px 12px;
     }
 
     .ex-header {
@@ -390,13 +511,13 @@
     }
 
     .controls-area {
-      padding: 0 16px 12px;
+      padding: 0 14px 10px;
       flex-shrink: 0;
     }
 
     .reveal-btn {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border-radius: 14px;
       border: none;
       background: var(--fin-blue);
@@ -416,7 +537,7 @@
     .rate-btn {
       border: none;
       border-radius: 12px;
-      padding: 10px 4px;
+      padding: 9px 4px;
       color: #fff;
       display: flex;
       flex-direction: column;
@@ -430,30 +551,120 @@
     }
     .rate-btn span:last-child {
       font-size: 11px;
-      opacity: 0.9;
+      opacity: 0.92;
     }
     .rate-again { background: var(--again); }
     .rate-hard { background: var(--hard); }
     .rate-good { background: var(--good); }
     .rate-easy { background: var(--easy); }
 
+    /* Phase 3: Wakeful Rest + Bedside Top 3 */
     .done-box {
       background: var(--card-bg);
       border-radius: 20px;
       border: 1px solid var(--border);
-      padding: 28px 20px;
+      padding: 18px 16px;
       text-align: center;
+      overflow-y: auto;
+      max-height: 100%;
     }
     .done-box h2 {
-      font-size: 20px;
-      margin-bottom: 8px;
+      font-size: 18px;
+      margin-bottom: 6px;
       color: var(--fin-blue);
     }
     .done-box p {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text-sub);
-      margin-bottom: 18px;
-      line-height: 1.5;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .rest-card {
+      background: linear-gradient(135deg, #ecfdf5 0%, #eef4fc 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .rest-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #065f46;
+      margin-bottom: 4px;
+    }
+    .rest-desc {
+      font-size: 12px;
+      color: #374151;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .rest-timer-display {
+      font-size: 32px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--fin-blue);
+      margin: 6px 0 10px;
+      letter-spacing: 1px;
+    }
+    .rest-btn {
+      background: #059669;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.22);
+    }
+    .rest-btn.running {
+      background: #0f766e;
+    }
+
+    .bedside-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .bedside-header {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--fin-blue);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bedside-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+    }
+    .bedside-item:last-child {
+      margin-bottom: 0;
+    }
+    .bedside-word {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .bedside-cn {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fin-blue);
+      margin-top: 2px;
+    }
+    .bedside-ex {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 3px;
+      line-height: 1.35;
     }
 
     .search-header {
@@ -613,6 +824,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      justify-content: center;
     }
 
     .btn-primary {
@@ -739,6 +951,7 @@
         <span>SuomiFlash · SM1–3</span>
       </div>
       <div class="header-actions">
+        <button id="blind-btn" class="chip-btn" onclick="toggleBlindListening()" title="正面先播语音、隐藏拼写">盲听</button>
         <button id="dir-btn" class="chip-btn" onclick="toggleDirection()">芬 → 中</button>
         <button id="rate-btn" class="chip-btn" onclick="toggleRate()">1.0x</button>
         <button id="auto-btn" class="chip-btn active" onclick="toggleAutoSpeak()">自动读</button>
@@ -748,8 +961,13 @@
     <!-- PAGE 1: STUDY -->
     <section id="page-study" class="page active">
       <div id="study-pills" class="filter-bar"></div>
+      <div class="rhythm-bar">
+        <span id="phase-badge" class="phase-badge">① 25m 主动输出</span>
+        <span id="rhythm-timer" class="timer-pill" onclick="toggleRhythmPause()" title="点击暂停或继续计时">⏱ 25:00</span>
+        <span id="session-quota" class="session-quota">本轮剩余: 0 词</span>
+      </div>
       <div class="stats-row">
-        <span id="due-counter">待复习: 0</span>
+        <span id="due-counter">总待复习: 0</span>
         <span id="mastered-counter">已熟悉: 0 / 0</span>
       </div>
       <div id="card-stage" class="card-stage"></div>
@@ -773,14 +991,14 @@
       <div class="manage-scroll">
         <div class="panel">
           <h3>📚 已内置三册全书核心词库（共 581 词）</h3>
-          <p>已完整整合《Suomen mestari 1》(<strong>SM1 K1–K9</strong> · 芬兰蓝)、《Suomen mestari 2》(<strong>SM2 K1–K8</strong> · 深青色) 与《Suomen mestari 3》(<strong>SM3 K1–K8</strong> · 紫罗兰 💜)。原有第一、二册的复习记忆曲线自动无损保留，顶部横向滑动即可按整册或具体章节筛选。</p>
+          <p>已完整整合《Suomen mestari 1》(<strong>SM1 K1–K9</strong> · 芬兰蓝)、《Suomen mestari 2》(<strong>SM2 K1–K8</strong> · 深青色) 与《Suomen mestari 3》(<strong>SM3 K1–K8</strong> · 紫罗兰 💜)。升级版已启用 <strong>早 10 点 / 午 3 点双窗口 SRS 调度（凌晨 04:00 跨日对齐）</strong> 与 <strong>25 + 3 + 2 学习闭环</strong>，原有记忆曲线自动无损保留。</p>
         </div>
 
         <div class="panel">
           <h3>📥 追加导入 CSV 词表</h3>
           <p>支持表头 <code>finnish,chinese,english,example,example_cn,tag</code>，自动跳过重复单词。</p>
           <textarea id="csv-paste" placeholder="finnish,chinese,english,example,example_cn,tag&#10;varhaiskasvatus,幼儿教育,early childhood education,Opiskelen varhaiskasvatusta.,我在学习幼儿教育。,补充词汇"></textarea>
-          <div class="btn-row">
+          <div class="btn-row" style="justify-content:flex-start;">
             <button class="btn-primary" onclick="importFromTextarea()">导入粘贴文本</button>
             <label class="btn-secondary" style="display:inline-flex;align-items:center;">
               选择 CSV/TXT 文件
@@ -792,7 +1010,7 @@
         <div class="panel">
           <h3>💾 学习进度备份与导出</h3>
           <p>建议定期导出 JSON 备份文件，妥善保存你的间隔重复学习进度。</p>
-          <div class="btn-row">
+          <div class="btn-row" style="justify-content:flex-start;">
             <button class="btn-secondary" onclick="exportCSV()">导出全部 CSV</button>
             <button class="btn-secondary" onclick="exportJSON()">备份进度 (JSON)</button>
             <button class="btn-secondary" style="color:#e11d48;" onclick="resetProgress()">重置复习进度</button>
@@ -873,6 +1091,14 @@
   <script>
     const BUILTIN_DECK = [{"finnish": "Hei! / Moi! / Terve!", "chinese": "你好！/ 嗨！", "english": "Hi! / Hello!", "example": "Hei! Minä olen Alex. Kuka sinä olet?", "example_cn": "你好！我是亚历克斯。你是谁？", "tag": "SM1 K1"}, {"finnish": "Tervetuloa!", "chinese": "欢迎！", "english": "Welcome!", "example": "Hei ja tervetuloa suomen kurssille!", "example_cn": "你好，欢迎来到芬兰语课！", "tag": "SM1 K1"}, {"finnish": "Anteeksi!", "chinese": "对不起 / 请问", "english": "Excuse me / Sorry", "example": "Anteeksi, onko täällä suomen kurssi?", "example_cn": "请问，这里是芬兰语课吗？", "tag": "SM1 K1"}, {"finnish": "olla", "chinese": "是 / 在 / 有", "english": "to be", "example": "Minä olen opiskelija ja hän on opettaja.", "example_cn": "我是学生，他是老师。", "tag": "SM1 K1"}, {"finnish": "tämä", "chinese": "这个", "english": "this", "example": "Onko tämä paikka vapaa?", "example_cn": "这个座位空着吗？", "tag": "SM1 K1"}, {"finnish": "paikka", "chinese": "地方 / 座位", "english": "place / seat", "example": "Tämä paikka on vapaa.", "example_cn": "这个座位是空的。", "tag": "SM1 K1"}, {"finnish": "vapaa", "chinese": "空闲的 / 自由的", "english": "free / vacant", "example": "Olen huomenna vapaa.", "example_cn": "我明天有空。", "tag": "SM1 K1"}, {"finnish": "kiva", "chinese": "好的 / 愉快的 / 很棒的", "english": "nice / fun", "example": "Kiva! Hauska tutustua.", "example_cn": "太好了！很高兴认识你。", "tag": "SM1 K1"}, {"finnish": "Hauska tutustua!", "chinese": "很高兴认识你！", "english": "Nice to meet you!", "example": "Minä olen Olga. Hauska tutustua!", "example_cn": "我是奥尔加。很高兴认识你！", "tag": "SM1 K1"}, {"finnish": "Kiitos samoin!", "chinese": "谢谢，我也是！", "english": "Thank you likewise!", "example": "Hauska tutustua! – Kiitos samoin!", "example_cn": "很高兴认识你！——谢谢，我也是！", "tag": "SM1 K1"}, {"finnish": "Mitä kuuluu?", "chinese": "近来怎么样？", "english": "How are you?", "example": "Moi Olga! Mitä kuuluu?", "example_cn": "嗨奥尔加！最近怎么样？", "tag": "SM1 K1"}, {"finnish": "Minulle kuuluu hyvää.", "chinese": "我很好。", "english": "I am doing well.", "example": "Kiitos, minulle kuuluu hyvää. Entä sinulle?", "example_cn": "谢谢，我很好。那你呢？", "tag": "SM1 K1"}, {"finnish": "Ihan hyvää, kiitos.", "chinese": "挺好的，谢谢。", "english": "Quite good, thanks.", "example": "Mitä kuuluu? – Ihan hyvää, kiitos.", "example_cn": "怎么样？——挺好的，谢谢。", "tag": "SM1 K1"}, {"finnish": "nimi", "chinese": "名字", "english": "name", "example": "Mikä sinun nimi on?", "example_cn": "你叫什么名字？", "tag": "SM1 K1"}, {"finnish": "etunimi", "chinese": "名（名字）", "english": "first name", "example": "Minun etunimi on Päivi.", "example_cn": "我的名是派薇。", "tag": "SM1 K1"}, {"finnish": "sukunimi", "chinese": "姓氏", "english": "last name", "example": "Minun sukunimi on Koskela.", "example_cn": "我的姓是科斯克拉。", "tag": "SM1 K1"}, {"finnish": "opettaja", "chinese": "老师", "english": "teacher", "example": "Minä olen suomen opettaja.", "example_cn": "我是芬兰语老师。", "tag": "SM1 K1"}, {"finnish": "Miten se kirjoitetaan?", "chinese": "那个怎么拼写？", "english": "How is it spelled?", "example": "Anteeksi, miten sinun nimi kirjoitetaan?", "example_cn": "请问，你的名字怎么拼写？", "tag": "SM1 K1"}, {"finnish": "Hyvää huomenta!", "chinese": "早上好！", "english": "Good morning!", "example": "Hyvää huomenta! Nukuiks sä hyvin?", "example_cn": "早上好！你睡得好吗？", "tag": "SM1 K1"}, {"finnish": "Hyvää päivää!", "chinese": "日安！ / 您好！", "english": "Good day!", "example": "Hyvää päivää ja tervetuloa!", "example_cn": "您好，欢迎光临！", "tag": "SM1 K1"}, {"finnish": "Hyvää iltaa!", "chinese": "晚上好！", "english": "Good evening!", "example": "Hyvää iltaa! Kiva nähdä.", "example_cn": "晚上好！很高兴见到你。", "tag": "SM1 K1"}, {"finnish": "Hyvää yötä! Nuku hyvin!", "chinese": "晚安！睡个好觉！", "english": "Good night! Sleep well!", "example": "Hyvää yötä! Nuku hyvin!", "example_cn": "晚安！睡个好觉！", "tag": "SM1 K1"}, {"finnish": "Nähdään huomenna!", "chinese": "明天见！", "english": "See you tomorrow!", "example": "Moi moi, nähdään huomenna kurssilla!", "example_cn": "拜拜，明天课上见！", "tag": "SM1 K1"}, {"finnish": "Näkemiin!", "chinese": "再见！（正式）", "english": "Goodbye!", "example": "Kiitos ja näkemiin!", "example_cn": "谢谢，再见！", "tag": "SM1 K1"}, {"finnish": "Ole hyvä!", "chinese": "给你 / 请用 / 不客气", "english": "Here you are / You're welcome", "example": "Tässä on kahvi, ole hyvä!", "example_cn": "这是你的咖啡，请用！", "tag": "SM1 K1"}, {"finnish": "Ei kestä! / Ei se mitään!", "chinese": "不客气！/ 没关系！", "english": "You're welcome! / No problem!", "example": "Anteeksi! – Ei se mitään!", "example_cn": "对不起！——没关系！", "tag": "SM1 K1"}, {"finnish": "Hyvää ruokahalua!", "chinese": "祝你好胃口！", "english": "Enjoy your meal!", "example": "Ruoka on valmista. Hyvää ruokahalua!", "example_cn": "饭做好了，祝你好胃口！", "tag": "SM1 K1"}, {"finnish": "Kiitos ruoasta!", "chinese": "谢谢款待！", "english": "Thank you for the meal!", "example": "Kiitos ruoasta, oli tosi hyvää!", "example_cn": "谢谢款待，非常好吃！", "tag": "SM1 K1"}, {"finnish": "maanantai", "chinese": "星期一", "english": "Monday", "example": "Kurssi alkaa maanantaina.", "example_cn": "课程星期一开始。", "tag": "SM1 K1"}, {"finnish": "tiistai", "chinese": "星期二", "english": "Tuesday", "example": "Tänään on tiistai.", "example_cn": "今天是星期二。", "tag": "SM1 K1"}, {"finnish": "keskiviikko", "chinese": "星期三", "english": "Wednesday", "example": "Nähdään keskiviikkona!", "example_cn": "星期三见！", "tag": "SM1 K1"}, {"finnish": "torstai", "chinese": "星期四", "english": "Thursday", "example": "Torstaina olen kurssilla.", "example_cn": "星期四我去上课。", "tag": "SM1 K1"}, {"finnish": "perjantai", "chinese": "星期五", "english": "Friday", "example": "Perjantaina menen saunaan.", "example_cn": "星期五我去蒸桑拿。", "tag": "SM1 K1"}, {"finnish": "lauantai", "chinese": "星期六", "english": "Saturday", "example": "Lauantaina käyn torilla.", "example_cn": "星期六我去集市。", "tag": "SM1 K1"}, {"finnish": "sunnuntai", "chinese": "星期日", "english": "Sunday", "example": "Sunnuntaina lepään kotona.", "example_cn": "星期日我在家休息。", "tag": "SM1 K1"}, {"finnish": "viikonloppu", "chinese": "周末", "english": "weekend", "example": "Hauskaa viikonloppua!", "example_cn": "周末愉快！", "tag": "SM1 K1"}, {"finnish": "eilen / tänään / huomenna", "chinese": "昨天 / 今天 / 明天", "english": "yesterday / today / tomorrow", "example": "Tänään on maanantai ja huomenna on tiistai.", "example_cn": "今天是周一，明天是周二。", "tag": "SM1 K1"}, {"finnish": "toissapäivänä / ylihuomenna", "chinese": "前天 / 后天", "english": "day before yesterday / day after tomorrow", "example": "Ylihuomenna on keskiviikko.", "example_cn": "后天是星期三。", "tag": "SM1 K1"}, {"finnish": "Kuinka vanha sinä olet?", "chinese": "你多大了？", "english": "How old are you?", "example": "Kuinka vanha sinä olet? – Olen 31 vuotta.", "example_cn": "你多大了？——我31岁。", "tag": "SM1 K1"}, {"finnish": "minkämaalainen", "chinese": "哪国人", "english": "what nationality", "example": "Pedro, minkämaalainen sinä olet?", "example_cn": "佩德罗，你是哪国人？", "tag": "SM1 K2"}, {"finnish": "loppua", "chinese": "结束", "english": "to end / finish", "example": "Kurssi loppuu kello 20.", "example_cn": "课程晚上8点结束。", "tag": "SM1 K2"}, {"finnish": "opiskelija", "chinese": "学生", "english": "student", "example": "Pedro on brasilialainen opiskelija.", "example_cn": "佩德罗是巴西学生。", "tag": "SM1 K2"}, {"finnish": "mennä", "chinese": "去", "english": "to go", "example": "Muut opiskelijat menevät kotiin.", "example_cn": "其他学生回家了。", "tag": "SM1 K2"}, {"finnish": "koti", "chinese": "家", "english": "home", "example": "Menen kotiin bussilla.", "example_cn": "我坐公交车回家。", "tag": "SM1 K2"}, {"finnish": "ostaa", "chinese": "买", "english": "to buy", "example": "Alex ja Pedro ostavat jäätelöä.", "example_cn": "亚历克斯和佩德罗买冰淇淋。", "tag": "SM1 K2"}, {"finnish": "jäätelö", "chinese": "冰淇淋", "english": "ice cream", "example": "Jäätelö maksaa 3 euroa.", "example_cn": "冰淇淋3欧元。", "tag": "SM1 K2"}, {"finnish": "maksaa", "chinese": "花费 / 支付", "english": "to cost / to pay", "example": "Mitä tämä maksaa? – Se maksaa 3,50 €.", "example_cn": "这个多少钱？——3欧元50分。", "tag": "SM1 K2"}, {"finnish": "koska", "chinese": "因为", "english": "because", "example": "Olga ei osta jäätelöä, koska hän säästää rahaa.", "example_cn": "奥尔加不买冰淇淋，因为她在攒钱。", "tag": "SM1 K2"}, {"finnish": "säästää", "chinese": "存钱 / 节省", "english": "to save", "example": "Hän säästää rahaa lomaa varten.", "example_cn": "她为度假攒钱。", "tag": "SM1 K2"}, {"finnish": "raha", "chinese": "钱", "english": "money", "example": "Minulla ei ole käteistä rahaa.", "example_cn": "我没有现金。", "tag": "SM1 K2"}, {"finnish": "istua", "chinese": "坐", "english": "to sit", "example": "He istuvat puistossa ja puhuvat.", "example_cn": "他们坐在公园里聊天。", "tag": "SM1 K2"}, {"finnish": "puisto", "chinese": "公园", "english": "park", "example": "Puisto on kaunis ja rauhallinen.", "example_cn": "公园既美丽又安静。", "tag": "SM1 K2"}, {"finnish": "puhua", "chinese": "说 / 讲", "english": "to speak", "example": "Mitä kieltä sinä puhut? – Puhun suomea.", "example_cn": "你说什么语言？——我说芬兰语。", "tag": "SM1 K2"}, {"finnish": "nauraa", "chinese": "笑", "english": "to laugh", "example": "He puhuvat ja nauravat yhdessä.", "example_cn": "他们一边聊一边笑。", "tag": "SM1 K2"}, {"finnish": "olla kotoisin + sta/stä", "chinese": "来自（某地）", "english": "to be from", "example": "Mistä sinä olet kotoisin? – Olen kotoisin Kiinasta.", "example_cn": "你来自哪里？——我来自中国。", "tag": "SM1 K2"}, {"finnish": "kieli / äidinkieli", "chinese": "语言 / 母语", "english": "language / mother tongue", "example": "Minun äidinkieli on kiina.", "example_cn": "我的母语是中文。", "tag": "SM1 K2"}, {"finnish": "myös / vähän", "chinese": "也 / 一点儿", "english": "also / a little", "example": "Puhun myös vähän englantia.", "example_cn": "我也说一点儿英语。", "tag": "SM1 K2"}, {"finnish": "ajaa", "chinese": "驾驶 / 骑行", "english": "to drive / to ride", "example": "Alex ajaa autolla kotiin.", "example_cn": "亚历克斯开车回家。", "tag": "SM1 K2"}, {"finnish": "asua", "chinese": "居住", "english": "to live / reside", "example": "Missä sinä asut? – Asun Porissa.", "example_cn": "你住在哪里？——我住在波里。", "tag": "SM1 K2"}, {"finnish": "bussipysäkki", "chinese": "公交车站", "english": "bus stop", "example": "Odotan bussia bussipysäkillä.", "example_cn": "我在公交车站等车。", "tag": "SM1 K2"}, {"finnish": "ei ... vaan", "chinese": "不是……而是……", "english": "not ... but", "example": "Minä en asu Helsingissä vaan Espoossa.", "example_cn": "我不住在赫尔辛基，而是住在埃斯波。", "tag": "SM1 K2"}, {"finnish": "ensin / sitten", "chinese": "首先 / 然后", "english": "first / then", "example": "Menen kotiin ensin bussilla ja sitten metrolla.", "example_cn": "我先坐公交车，然后坐地铁回家。", "tag": "SM1 K2"}, {"finnish": "Suomi / suomalainen", "chinese": "芬兰 / 芬兰人（的）", "english": "Finland / Finnish", "example": "Suomi on pohjoismainen maa.", "example_cn": "芬兰是一个北欧国家。", "tag": "SM1 K2"}, {"finnish": "Ruotsi / Venäjä / Viro", "chinese": "瑞典 / 俄罗斯 / 爱沙尼亚", "english": "Sweden / Russia / Estonia", "example": "Ruotsi, Venäjä ja Viro ovat Suomen naapurimaat.", "example_cn": "瑞典、俄罗斯和爱沙尼亚是芬兰的邻国。", "tag": "SM1 K2"}, {"finnish": "pohjoinen / etelä / itä / länsi", "chinese": "北 / 南 / 东 / 西", "english": "north / south / east / west", "example": "Pori on Länsi-Suomessa.", "example_cn": "波里位于芬兰西部。", "tag": "SM1 K2"}, {"finnish": "ottaa", "chinese": "拿 / 点（餐）/ 要", "english": "to take / order", "example": "Mä otan kaksi palloa suklaata.", "example_cn": "我要两个巧克力冰淇淋球。", "tag": "SM1 K2"}, {"finnish": "yhteensä", "chinese": "总共 / 合计", "english": "in total", "example": "Se on 10 euroa yhteensä.", "example_cn": "总共10欧元。", "tag": "SM1 K2"}, {"finnish": "käteinen / kortti", "chinese": "现金 / 银行卡", "english": "cash / card", "example": "Maksan kortilla, kiitos.", "example_cn": "我刷卡支付，谢谢。", "tag": "SM1 K2"}, {"finnish": "kuitti", "chinese": "小票 / 收据", "english": "receipt", "example": "Tarvitsetko kuittia? – Ei kiitos.", "example_cn": "需要小票吗？——不用了谢谢。", "tag": "SM1 K2"}, {"finnish": "halpa / kallis", "chinese": "便宜的 / 贵的", "english": "cheap / expensive", "example": "Kahvi on halpa, mutta auto on kallis.", "example_cn": "咖啡很便宜，但汽车很贵。", "tag": "SM1 K2"}, {"finnish": "soittaa", "chinese": "打电话 / 演奏", "english": "to call / to play", "example": "Pedro soittaa Mikolle videopuhelun.", "example_cn": "佩德罗给米科打视频电话。", "tag": "SM1 K3"}, {"finnish": "ystävä / kaveri", "chinese": "朋友 / 伙伴", "english": "friend / buddy", "example": "Mikko on Pedron hyvä ystävä.", "example_cn": "米科是佩德罗的好朋友。", "tag": "SM1 K3"}, {"finnish": "olla töissä", "chinese": "在上班 / 工作", "english": "to be at work", "example": "Oletko jo töissä? – En vielä.", "example_cn": "你已经上班了吗？——还没有。", "tag": "SM1 K3"}, {"finnish": "jo / ei vielä / vasta", "chinese": "已经 / 还没有 / 才", "english": "already / not yet / only", "example": "Kello on vasta puoli kahdeksan.", "example_cn": "现在才七点半。", "tag": "SM1 K3"}, {"finnish": "sää / ilma", "chinese": "天气 / 空气", "english": "weather / air", "example": "Millainen sää tänään on?", "example_cn": "今天天气怎么样？", "tag": "SM1 K3"}, {"finnish": "Sataa kaatamalla.", "chinese": "下倾盆大雨。", "english": "It is pouring rain.", "example": "Tänään sataa kaatamalla ja tuulee.", "example_cn": "今天下倾盆大雨还刮风。", "tag": "SM1 K3"}, {"finnish": "Aurinko paistaa.", "chinese": "阳光明媚 / 出太阳了。", "english": "The sun is shining.", "example": "Ihanaa, että aurinko paistaa!", "example_cn": "出太阳了真好！", "tag": "SM1 K3"}, {"finnish": "Sataa lunta / räntää.", "chinese": "下雪 / 下雨夹雪。", "english": "It is snowing / sleeting.", "example": "Talvella sataa lunta, marraskuussa räntää.", "example_cn": "冬天下雪，十一月下雨夹雪。", "tag": "SM1 K3"}, {"finnish": "On pakkasta / helle.", "chinese": "结冰（零下）/ 酷暑高温", "english": "below zero / heatwave", "example": "On -15 astetta, ulkona on pakkasta.", "example_cn": "零下15度，外面天寒地冻。", "tag": "SM1 K3"}, {"finnish": "pilvinen / sumuinen / tuulinen", "chinese": "多云的 / 有雾的 / 刮风的", "english": "cloudy / foggy / windy", "example": "Aamulla on sumuista ja viileää.", "example_cn": "早上有雾而且挺凉爽。", "tag": "SM1 K3"}, {"finnish": "lämmin / viileä / kuuma / kylmä", "chinese": "暖和 / 凉爽 / 炎热 / 寒冷", "english": "warm / cool / hot / cold", "example": "Saunassa on kuuma, mutta järvessä on kylmä.", "example_cn": "桑拿里很热，但湖水里很冷。", "tag": "SM1 K3"}, {"finnish": "valoisa / pimeä", "chinese": "明亮的 / 黑暗的", "english": "bright / dark", "example": "Kesäyö on valoisa, mutta marraskuussa on pimeää.", "example_cn": "夏夜很明亮，但十一月天很黑。", "tag": "SM1 K3"}, {"finnish": "helppo / vaikea", "chinese": "容易的 / 困难的", "english": "easy / difficult", "example": "Tämä harjoitus on helppo.", "example_cn": "这个练习很容易。", "tag": "SM1 K3"}, {"finnish": "uusi / vanha", "chinese": "新的 / 旧的（老的）", "english": "new / old", "example": "Meidän uusi koti on Helsingissä.", "example_cn": "我们的新家在赫尔辛基。", "tag": "SM1 K3"}, {"finnish": "kaunis / ruma", "chinese": "美丽的 / 丑陋的", "english": "beautiful / ugly", "example": "Suomen luonto on tosi kaunis.", "example_cn": "芬兰的自然风光非常美。", "tag": "SM1 K3"}, {"finnish": "pieni / iso (suuri)", "chinese": "小的 / 大的", "english": "small / big (large)", "example": "Helsinki on suuri kaupunki.", "example_cn": "赫尔辛基是一座大城市。", "tag": "SM1 K3"}, {"finnish": "lyhyt / pitkä", "chinese": "短的（矮的）/ 长的（高的）", "english": "short / long (tall)", "example": "Suomen kesä on lyhyt.", "example_cn": "芬兰的夏天很短。", "tag": "SM1 K3"}, {"finnish": "etsiä töitä", "chinese": "找工作", "english": "to look for a job", "example": "Minä etsin töitä, mutta se ei ole helppoa.", "example_cn": "我在找工作，但那并不容易。", "tag": "SM1 K3"}, {"finnish": "mukava", "chinese": "友善的 / 舒适愉快的", "english": "nice / pleasant", "example": "Opettaja on mukava ja kurssi on kiva.", "example_cn": "老师很和蔼，课程也很愉快。", "tag": "SM1 K3"}, {"finnish": "muuttaa", "chinese": "搬家", "english": "to move (house)", "example": "Me muutamme uuteen asuntoon syyskuussa.", "example_cn": "我们九月搬进新公寓。", "tag": "SM1 K3"}, {"finnish": "Kuulostaa hyvältä!", "chinese": "听起来不错！", "english": "Sounds good!", "example": "Me muutamme syyskuussa. – Kuulostaa hyvältä!", "example_cn": "我们九月搬家。——听起来不错！", "tag": "SM1 K3"}, {"finnish": "minun täytyy", "chinese": "我必须", "english": "I have to / must", "example": "Nyt minun täytyy lähteä töihin.", "example_cn": "现在我必须去上班了。", "tag": "SM1 K3"}, {"finnish": "Terveisiä ...lle!", "chinese": "代我向……问好！", "english": "Regards to ...!", "example": "Terveisiä Hannalle! – Minä kerron!", "example_cn": "代我向汉娜问好！——我会转达的！", "tag": "SM1 K3"}, {"finnish": "talvi / kevät / kesä / syksy", "chinese": "冬 / 春 / 夏 / 秋", "english": "winter / spring / summer / autumn", "example": "Talvella hiihdämme ja kesällä uimme.", "example_cn": "冬天我们滑雪，夏天我们游泳。", "tag": "SM1 K3"}, {"finnish": "tammikuu / helmikuu / maaliskuu", "chinese": "一月 / 二月 / 三月", "english": "January / February / March", "example": "Tammikuussa on kylmä.", "example_cn": "一月份很冷。", "tag": "SM1 K3"}, {"finnish": "huhtikuu / toukokuu / kesäkuu", "chinese": "四月 / 五月 / 六月", "english": "April / May / June", "example": "Vappu on 1. toukokuuta.", "example_cn": "五一节在五月一日。", "tag": "SM1 K3"}, {"finnish": "heinäkuu / elokuu / syyskuu", "chinese": "七月 / 八月 / 九月", "english": "July / August / September", "example": "Koulu alkaa elokuussa.", "example_cn": "学校八月开学。", "tag": "SM1 K3"}, {"finnish": "lokakuu / marraskuu / joulukuu", "chinese": "十月 / 十一月 / 十二月", "english": "October / November / December", "example": "Joulu on joulukuussa.", "example_cn": "圣诞节在十二月。", "tag": "SM1 K3"}, {"finnish": "aamu / päivä / ilta / yö", "chinese": "早上 / 白天 / 晚上 / 夜晚", "english": "morning / day / evening / night", "example": "Aamulla juon kahvia ja illalla luen kirjaa.", "example_cn": "早上我喝咖啡，晚上我看书。", "tag": "SM1 K3"}, {"finnish": "ilmoittautua", "chinese": "报名 / 注册", "english": "to enroll / register", "example": "Haluaisin ilmoittautua suomen kurssille.", "example_cn": "我想报名参加芬兰语课。", "tag": "SM1 K3"}, {"finnish": "Se ei käy.", "chinese": "那不行 / 时间不合适。", "english": "That doesn't work.", "example": "Kurssi alkaa huomenna. – Ei, se ei käy.", "example_cn": "课程明天开始。——不行，时间不合适。", "tag": "SM1 K3"}, {"finnish": "olla tilaa", "chinese": "有空位 / 有空间", "english": "to have room / space", "example": "Onko kurssilla vielä tilaa?", "example_cn": "这门课还有名额吗？", "tag": "SM1 K3"}, {"finnish": "hetkinen / tarkistaa", "chinese": "请稍等 / 核查", "english": "just a moment / to check", "example": "Hetkinen, mä tarkistan koneelta.", "example_cn": "稍等，我在电脑上查一下。", "tag": "SM1 K3"}, {"finnish": "henkilötiedot / lomake", "chinese": "个人信息 / 表格", "english": "personal details / form", "example": "Täytä tämä lomake ja kirjoita henkilötiedot.", "example_cn": "请填写这张表格并写下个人信息。", "tag": "SM1 K3"}, {"finnish": "Voitko auttaa minua?", "chinese": "你能帮我一下吗？", "english": "Can you help me?", "example": "Anteeksi, voitko auttaa vähän?", "example_cn": "请问，你能帮我一点忙吗？", "tag": "SM1 K3"}, {"finnish": "Voitko puhua hitaammin?", "chinese": "你能说慢一点吗？", "english": "Could you speak more slowly?", "example": "Anteeksi, en ymmärrä. Voitko puhua hitaammin?", "example_cn": "对不起我没听懂，你能说慢一点吗？", "tag": "SM1 K3"}, {"finnish": "Mitä ... tarkoittaa?", "chinese": "……是什么意思？", "english": "What does ... mean?", "example": "Mitä tarkoittaa postitoimipaikka?", "example_cn": "postitoimipaikka 是什么意思？", "tag": "SM1 K3"}, {"finnish": "olla naimisissa + G kanssa", "chinese": "与……结婚", "english": "to be married to", "example": "Minä olen naimisissa Veijon kanssa.", "example_cn": "我和韦伊约结婚了。", "tag": "SM1 K4"}, {"finnish": "rakastaa + P", "chinese": "爱……", "english": "to love", "example": "Minä rakastan perhettäni.", "example_cn": "我爱我的家人。", "tag": "SM1 K4"}, {"finnish": "lapsi / lapset", "chinese": "孩子 / 孩子们", "english": "child / children", "example": "Meillä on kaksi lasta: poika ja tytär.", "example_cn": "我们有两个孩子：一个儿子和一个女儿。", "tag": "SM1 K4"}, {"finnish": "söpö / suloinen", "chinese": "可爱的 / 甜美的", "english": "cute / sweet", "example": "Julia on söpö 4-vuotias tyttö.", "example_cn": "尤利娅是个可爱的4岁女孩。", "tag": "SM1 K4"}, {"finnish": "pitää + sta/stä (tykätä)", "chinese": "喜欢……", "english": "to like", "example": "Minä pidän urheilusta ja saunasta.", "example_cn": "我喜欢运动和桑拿。", "tag": "SM1 K4"}, {"finnish": "hoikka / tukeva", "chinese": "苗条的 / 健壮微胖的", "english": "slim / sturdy", "example": "Alex on pitkä ja hoikka.", "example_cn": "亚历克斯又高又瘦。", "tag": "SM1 K4"}, {"finnish": "rauhallinen / ujo", "chinese": "安静平和的 / 害羞的", "english": "calm / shy", "example": "Hän on rauhallinen ja ehkä vähän ujo.", "example_cn": "他很沉稳，也许还有点害羞。", "tag": "SM1 K4"}, {"finnish": "iloinen / onnellinen / surullinen", "chinese": "开朗高兴的 / 幸福的 / 难过的", "english": "cheerful / happy / sad", "example": "Pedro on puhelias ja iloinen.", "example_cn": "佩德罗健谈又开朗。", "tag": "SM1 K4"}, {"finnish": "puhelias / hiljainen", "chinese": "健谈的 / 安静的", "english": "talkative / quiet", "example": "Lapsi on joskus puhelias ja joskus hiljainen.", "example_cn": "孩子有时爱说话，有时很安静。", "tag": "SM1 K4"}, {"finnish": "ystävällinen / vihainen", "chinese": "友好的 / 生气的", "english": "friendly / angry", "example": "Naapuri on tosi ystävällinen.", "example_cn": "邻居非常友好。", "tag": "SM1 K4"}, {"finnish": "sinkku / kihloissa / eronnut / leski", "chinese": "单身 / 订婚 / 离异 / 丧偶", "english": "single / engaged / divorced / widowed", "example": "Hän on eronnut ja nyt sinkku.", "example_cn": "他离婚了，现在是单身。", "tag": "SM1 K4"}, {"finnish": "perhe / suku / sukulaiset", "chinese": "小家庭 / 家族 / 亲戚", "english": "family / extended family / relatives", "example": "Minulla on iso suku.", "example_cn": "我有一个大家族。", "tag": "SM1 K4"}, {"finnish": "äiti / isä / vanhemmat", "chinese": "妈妈 / 爸爸 / 父母", "english": "mother / father / parents", "example": "Äiti ja isä ovat töissä.", "example_cn": "爸爸妈妈在上班。", "tag": "SM1 K4"}, {"finnish": "isoäiti (mummi) / isoisä (ukki)", "chinese": "外婆奶奶 / 外公爷爷", "english": "grandmother / grandfather", "example": "Menemme kylään mummille ja ukille.", "example_cn": "我们去外婆外公家做客。", "tag": "SM1 K4"}, {"finnish": "sisko / veli / serkku", "chinese": "姐妹 / 兄弟 / 堂表兄弟姐妹", "english": "sister / brother / cousin", "example": "Minulla on isoveli ja pikkusisko.", "example_cn": "我有一个哥哥和一个妹妹。", "tag": "SM1 K4"}, {"finnish": "vaimo / mies / tyttöystävä / poikaystävä", "chinese": "妻子 / 丈夫 / 女朋友 / 男朋友", "english": "wife / husband / girlfriend / boyfriend", "example": "Hänen vaimonsa on suomalainen.", "example_cn": "他的妻子是芬兰人。", "tag": "SM1 K4"}, {"finnish": "tukka (hiukset) / silmät / silmälasit", "chinese": "头发 / 眼睛 / 眼镜", "english": "hair / eyes / glasses", "example": "Hänellä on pitkä vaalea tukka ja siniset silmät.", "example_cn": "她有一头长金发和蓝眼睛。", "tag": "SM1 K4"}, {"finnish": "parta / viikset / kalju", "chinese": "胡须 / 八字胡 / 光头", "english": "beard / mustache / bald", "example": "Vanhalla isoisällä on parta ja viikset.", "example_cn": "老爷爷留着胡须和八字胡。", "tag": "SM1 K4"}, {"finnish": "valkoinen / musta / harmaa", "chinese": "白色 / 黑色 / 灰色", "english": "white / black / grey", "example": "Lumi on valkoinen ja yö on musta.", "example_cn": "雪是白色的，夜晚是黑色的。", "tag": "SM1 K4"}, {"finnish": "punainen / sininen / keltainen / vihreä", "chinese": "红色 / 蓝色 / 黄色 / 绿色", "english": "red / blue / yellow / green", "example": "Suomen lippu on sininen ja valkoinen.", "example_cn": "芬兰国旗是蓝白相间的。", "tag": "SM1 K4"}, {"finnish": "ruskea / oranssi / vaaleanpunainen / liila", "chinese": "棕色 / 橙色 / 粉红色 / 紫色", "english": "brown / orange / pink / purple", "example": "Syksyn värit ovat keltainen, oranssi ja ruskea.", "example_cn": "秋天的颜色是黄色、橙色和棕色。", "tag": "SM1 K4"}, {"finnish": "Minulla on nälkä / jano / kiire.", "chinese": "我饿了 / 我渴了 / 我赶时间。", "english": "I am hungry / thirsty / in a hurry.", "example": "Anteeksi, minulla on nyt kiire!", "example_cn": "抱歉，我现在赶时间！", "tag": "SM1 K4"}, {"finnish": "vaatekauppa / sovituskoppi", "chinese": "服装店 / 试衣间", "english": "clothing store / fitting room", "example": "Anteeksi, missä sovituskoppi on?", "example_cn": "请问，试衣间在哪里？", "tag": "SM1 K4"}, {"finnish": "Mä vaan katselen.", "chinese": "我只是随便看看。", "english": "I'm just looking.", "example": "Voinko auttaa? – Kiitos, mä vaan katselen.", "example_cn": "需要帮忙吗？——谢谢，我只是随便看看。", "tag": "SM1 K4"}, {"finnish": "alennus / muovipussi / kassi", "chinese": "折扣 / 塑料袋 / 购物袋", "english": "discount / plastic bag / bag", "example": "Ei kiitos muovipussia, mulla on oma kassi.", "example_cn": "不用塑料袋了谢谢，我有自己的袋子。", "tag": "SM1 K4"}, {"finnish": "paita / villapusero / takki", "chinese": "衬衫上衣 / 毛衣 / 外套", "english": "shirt / sweater / jacket", "example": "Pedro etsii sinistä farkkutakkia.", "example_cn": "佩德罗在找一件蓝色牛仔外套。", "tag": "SM1 K4"}, {"finnish": "housut / farkut / hame / mekko", "chinese": "裤子 / 牛仔裤 / 半身裙 / 连衣裙", "english": "trousers / jeans / skirt / dress", "example": "Minulla on päällä farkut ja villapaita.", "example_cn": "我穿着牛仔裤和毛衣。", "tag": "SM1 K4"}, {"finnish": "kengät / saappaat / lenkkarit / sukat", "chinese": "鞋子 / 靴子 / 运动鞋 / 袜子", "english": "shoes / boots / sneakers / socks", "example": "Syksyllä tarvitsen kumisaappaat.", "example_cn": "秋天我需要雨靴。", "tag": "SM1 K4"}, {"finnish": "pipo / huivi / kaulaliina / käsineet", "chinese": "毛线帽 / 头巾丝巾 / 围巾 / 手套", "english": "beanie / scarf / neck scarf / gloves", "example": "Talvella päässä on lämmin pipo.", "example_cn": "冬天头上戴着暖和的毛线帽。", "tag": "SM1 K4"}, {"finnish": "herätä (4)", "chinese": "醒来 / 起床", "english": "to wake up", "example": "Minä herään kello 6, kun herätyskello soi.", "example_cn": "闹钟响时我6点醒来。", "tag": "SM1 K5"}, {"finnish": "käydä (2) suihkussa", "chinese": "洗淋浴", "english": "to take a shower", "example": "Käyn ensin suihkussa ja puen sitten päälle.", "example_cn": "我先洗个澡，然后穿衣服。", "tag": "SM1 K5"}, {"finnish": "pukea (1) päälle", "chinese": "穿衣服", "english": "to get dressed", "example": "Aamulla puen lämpimät vaatteet päälle.", "example_cn": "早上我穿上暖和的衣服。", "tag": "SM1 K5"}, {"finnish": "tehdä (2) ruokaa / aamupalaa", "chinese": "做饭 / 做早餐", "english": "to cook / make breakfast", "example": "Teen keittiössä aamupalaa.", "example_cn": "我在厨房做早餐。", "tag": "SM1 K5"}, {"finnish": "syödä (2) / juoda (2)", "chinese": "吃 / 喝", "english": "to eat / to drink", "example": "Syömme yhdessä aamupalaa ja juomme kahvia.", "example_cn": "我们一起吃早餐喝咖啡。", "tag": "SM1 K5"}, {"finnish": "lukea (1) lehteä / kirjaa", "chinese": "看报纸 / 看书", "english": "to read a newspaper / book", "example": "Aamulla luen lehteä.", "example_cn": "早上我看报纸。", "tag": "SM1 K5"}, {"finnish": "yhdessä / yleensä / usein", "chinese": "一起 / 通常 / 经常", "english": "together / usually / often", "example": "Iltaisin teemme usein jotain yhdessä.", "example_cn": "晚上我们经常一起做点什么。", "tag": "SM1 K5"}, {"finnish": "ei mitään / vain", "chinese": "什么也不 / 仅仅（只）", "english": "nothing / only", "example": "Hän ei syö aamulla mitään, hän juo vain kahvia.", "example_cn": "她早上什么都不吃，只喝咖啡。", "tag": "SM1 K5"}, {"finnish": "kävellä (3)", "chinese": "步行 / 散步", "english": "to walk", "example": "Aamulla Tuula kävelee Emman kanssa päiväkotiin.", "example_cn": "早上图拉和艾玛一起步行去幼儿园。", "tag": "SM1 K5"}, {"finnish": "päiväkoti / koulu", "chinese": "幼儿园 / 学校", "english": "daycare / school", "example": "Emma on päiväkodissa ja Kalle on koulussa.", "example_cn": "艾玛在幼儿园，卡勒在学校。", "tag": "SM1 K5"}, {"finnish": "pelata (4)", "chinese": "玩（球类/游戏）", "english": "to play (sports/games)", "example": "Koulun jälkeen Kalle pelaa jalkapalloa.", "example_cn": "放学后卡勒踢足球。", "tag": "SM1 K5"}, {"finnish": "uimahalli / uida (2)", "chinese": "游泳馆 / 游泳", "english": "swimming hall / to swim", "example": "Menemme uimahalliin ja uimme kaksi tuntia.", "example_cn": "我们去游泳馆游两个小时。", "tag": "SM1 K5"}, {"finnish": "tarvita (5) / valita (5)", "chinese": "需要 / 选择", "english": "to need / to choose", "example": "Emma tarvitsee kesäkengät ja valitsee sandaalit.", "example_cn": "艾玛需要夏天的鞋，她选了凉鞋。", "tag": "SM1 K5"}, {"finnish": "väsynyt", "chinese": "疲倦的 / 累的", "english": "tired", "example": "Illalla olen jo väsynyt.", "example_cn": "晚上我已经累了。", "tag": "SM1 K5"}, {"finnish": "pestä (3) hampaat", "chinese": "刷牙", "english": "to brush teeth", "example": "Yhdeksältä lapset pesevät hampaat.", "example_cn": "九点钟孩子们刷牙。", "tag": "SM1 K5"}, {"finnish": "mennä (3) nukkumaan", "chinese": "去睡觉", "english": "to go to sleep / bed", "example": "Lapset menevät nukkumaan kello 21.", "example_cn": "孩子们21点去睡觉。", "tag": "SM1 K5"}, {"finnish": "avata (4) / siivota (4) / korjata (4)", "chinese": "打开 / 打扫 / 修理", "english": "to open / to clean / to repair", "example": "Viikonloppuna siivoamme kodin.", "example_cn": "周末我们打扫房间。", "tag": "SM1 K5"}, {"finnish": "imuroida (2) / myydä (2) / nähdä (2)", "chinese": "吸尘 / 卖 / 看见", "english": "to vacuum / to sell / to see", "example": "Minä imuroin olohuoneen.", "example_cn": "我用吸尘器打扫客厅。", "tag": "SM1 K5"}, {"finnish": "nousta (3) / juosta (3) / keskustella (3)", "chinese": "起床上升 / 跑步 / 交谈讨论", "english": "to get up / to run / to discuss", "example": "Nousen sängystä kello seitsemän.", "example_cn": "我七点钟起床。", "tag": "SM1 K5"}, {"finnish": "häiritä (5)", "chinese": "打扰", "english": "to disturb", "example": "Anteeksi, voinko häiritä sinua?", "example_cn": "对不起，我能打扰你一下吗？", "tag": "SM1 K5"}, {"finnish": "Mitä kello on?", "chinese": "几点了？", "english": "What time is it?", "example": "Kello on varttia yli neljä.", "example_cn": "现在是四点一刻。", "tag": "SM1 K5"}, {"finnish": "Mihin aikaan? / Monelta?", "chinese": "在几点？", "english": "At what time?", "example": "Mihin aikaan tulet? – Ehkä kuudelta.", "example_cn": "你几点来？——大概六点。", "tag": "SM1 K5"}, {"finnish": "ehtiä (1)", "chinese": "来得及 / 赶得上", "english": "to have time / make it in time", "example": "Sori, mut mä en ehdi puol viideks.", "example_cn": "抱歉，我四点半赶不过去。", "tag": "SM1 K5"}, {"finnish": "Käyks / sopiiks sulle?", "chinese": "对你来说方便/合适吗？（口语）", "english": "Does it work for you?", "example": "Sopiiks viideltä? – Joo, sopii!", "example_cn": "五点行吗？——行，合适！", "tag": "SM1 K5"}, {"finnish": "asunto / asuntoilmoitus", "chinese": "公寓住房 / 租房广告", "english": "apartment / housing ad", "example": "Pedro ja Hanna etsivät uutta asuntoa.", "example_cn": "佩德罗和汉娜在找新公寓。", "tag": "SM1 K6"}, {"finnish": "vuokra / vuokralle annetaan", "chinese": "租金 / 出租", "english": "rent / for rent", "example": "Asunnon vuokra on 870 euroa kuukaudessa.", "example_cn": "公寓租金每月870欧元。", "tag": "SM1 K6"}, {"finnish": "vuokratakuu (takuuvuokra)", "chinese": "租房押金", "english": "rental deposit", "example": "Vuokratakuu on kahden kuukauden vuokra.", "example_cn": "押金是两个月的房租。", "tag": "SM1 K6"}, {"finnish": "vuokranantaja / vuokralainen", "chinese": "房东 / 租客", "english": "landlord / tenant", "example": "Vuokralainen maksaa vuokran vuokranantajalle.", "example_cn": "租客向房东支付房租。", "tag": "SM1 K6"}, {"finnish": "yksiö / kaksio / kolmio", "chinese": "一居室 / 两居室 / 三居室", "english": "studio / 1-bedroom / 2-bedroom apt", "example": "Kaksiossa on kaksi huonetta ja keittiö.", "example_cn": "两居室有两个房间和厨房。", "tag": "SM1 K6"}, {"finnish": "kerrostalo / rivitalo / omakotitalo", "chinese": "公寓楼 / 联排别墅 / 独栋住宅", "english": "apartment building / row house / detached house", "example": "Asumme kerrostalon kolmannessa kerroksessa.", "example_cn": "我们住在公寓楼的三楼。", "tag": "SM1 K6"}, {"finnish": "hissi / portaat / rappukäytävä", "chinese": "电梯 / 楼梯 / 楼道单元", "english": "elevator / stairs / stairwell", "example": "Talossa ei ole hissiä, menemme portaita ylös.", "example_cn": "楼里没有电梯，我们走楼梯上去。", "tag": "SM1 K6"}, {"finnish": "parveke / sauna / pesutupa / kellari", "chinese": "阳台 / 桑拿房 / 洗衣房 / 地下室", "english": "balcony / sauna / laundry room / basement", "example": "Sauna ja pesutupa ovat kellarissa.", "example_cn": "桑拿房和洗衣房在地下室。", "tag": "SM1 K6"}, {"finnish": "hyväkuntoinen / viihtyisä / siisti", "chinese": "状况良好的 / 舒适宜人的 / 整洁的", "english": "in good condition / cozy / tidy", "example": "Kaksio on valoisa ja viihtyisä.", "example_cn": "这套两居室明亮又舒适。", "tag": "SM1 K6"}, {"finnish": "puhdas / likainen", "chinese": "干净的 / 脏的", "english": "clean / dirty", "example": "Lattia on nyt puhdas.", "example_cn": "地板现在干净了。", "tag": "SM1 K6"}, {"finnish": "muutto / laatikko / kantaa (1)", "chinese": "搬家 / 箱子 / 搬运扛", "english": "moving / box / to carry", "example": "Pedro kantaa suuret laatikot sisään taloon.", "example_cn": "佩德罗把大箱子搬进楼里。", "tag": "SM1 K6"}, {"finnish": "naapuri", "chinese": "邻居", "english": "neighbor", "example": "Sinä olet meidän uusi naapuri!", "example_cn": "你是我们的新邻居！", "tag": "SM1 K6"}, {"finnish": "ylös / alas", "chinese": "向上 / 向下", "english": "up / down", "example": "Menemme hissillä ylös neljänteen kerrokseen.", "example_cn": "我们乘电梯上四楼。", "tag": "SM1 K6"}, {"finnish": "auki / kiinni", "chinese": "开着的 / 关着的", "english": "open / closed", "example": "Onko ovi auki? – Ei, se on kiinni.", "example_cn": "门开着吗？——不，关着。", "tag": "SM1 K6"}, {"finnish": "ulos / sisään", "chinese": "向外 / 向内", "english": "out / in", "example": "Tule sisään! Ulkona sataa.", "example_cn": "进来吧！外面在下雨。", "tag": "SM1 K6"}, {"finnish": "olohuone / makuuhuone / keittiö", "chinese": "客厅 / 卧室 / 厨房", "english": "living room / bedroom / kitchen", "example": "Keittiössä on iso ruokapöytä.", "example_cn": "厨房里有一张大餐桌。", "tag": "SM1 K6"}, {"finnish": "kylpyhuone / eteinen / työhuone", "chinese": "浴室 / 玄关门厅 / 书房", "english": "bathroom / hallway / study room", "example": "Eteisessä on naulakko ja matto.", "example_cn": "玄关里有衣帽架和地毯。", "tag": "SM1 K6"}, {"finnish": "sohva / pöytä / tuoli / sänky", "chinese": "沙发 / 桌子 / 椅子 / 床", "english": "sofa / table / chair / bed", "example": "Olohuoneessa on ruskea sohva ja nojatuoli.", "example_cn": "客厅里有棕色沙发和扶手椅。", "tag": "SM1 K6"}, {"finnish": "jääkaappi / pakastin / hella / uuni", "chinese": "冰箱 / 冷冻柜 / 炉灶 / 烤箱", "english": "fridge / freezer / stove / oven", "example": "Maito ja juusto ovat jääkaapissa.", "example_cn": "牛奶和奶酪在冰箱里。", "tag": "SM1 K6"}, {"finnish": "astianpesukone / pesukone", "chinese": "洗碗机 / 洗衣机", "english": "dishwasher / washing machine", "example": "Kylpyhuoneessa on suihku ja pesukone.", "example_cn": "浴室里有淋浴和洗衣机。", "tag": "SM1 K6"}, {"finnish": "huoltoyhtiö / varata (4) saunavuoro", "chinese": "物业维修公司 / 预订桑拿时段", "english": "maintenance company / book sauna turn", "example": "Haluaisin varata saunavuoron perjantaiksi.", "example_cn": "我想预订周五的桑拿时段。", "tag": "SM1 K6"}, {"finnish": "käydä (2) kylässä", "chinese": "做客 / 拜访", "english": "to visit someone's home", "example": "Pedro ja Hanna käyvät kylässä Kyllikki-tädillä.", "example_cn": "佩德罗和汉娜去屈利基姨妈家做客。", "tag": "SM1 K7"}, {"finnish": "pitkästä aikaa", "chinese": "好久不见", "english": "long time no see", "example": "Hei, kiva nähdä pitkästä aikaa!", "example_cn": "嗨，好久不见真高兴！", "tag": "SM1 K7"}, {"finnish": "tuliainen", "chinese": "伴手礼 / 拜访礼物", "english": "small gift brought when visiting", "example": "Tässä kassissa on sinulle pieni tuliainen.", "example_cn": "这个袋子里有给你的小伴手礼。", "tag": "SM1 K7"}, {"finnish": "mielelläni / mielellämme", "chinese": "我很乐意 / 我们很乐意", "english": "gladly / with pleasure", "example": "Otatteko kahvia? – Joo, kiitos mielellämme!", "example_cn": "喝点咖啡吗？——好啊，我们很乐意！", "tag": "SM1 K7"}, {"finnish": "olla myöhässä", "chinese": "迟到 / 晚点", "english": "to be late / delayed", "example": "Juna oli melkein puoli tuntia myöhässä.", "example_cn": "火车晚点了将近半小时。", "tag": "SM1 K7"}, {"finnish": "aikoa (1)", "chinese": "打算 / 计划", "english": "to intend / plan to", "example": "Mitä te aiotte tehdä Tampereella?", "example_cn": "你们打算在坦佩雷做什么？", "tag": "SM1 K7"}, {"finnish": "näyttää (1)", "chinese": "展示 / 给……看；看起来", "english": "to show / to look like", "example": "Hanna haluaa näyttää minulle kaikki tärkeät paikat.", "example_cn": "汉娜想带我看看所有重要的地方。", "tag": "SM1 K7"}, {"finnish": "upea / näköala / herkullinen", "chinese": "壮观极好的 / 风景视野 / 美味的", "english": "gorgeous / view / delicious", "example": "Näkötornista on upeat näköalat.", "example_cn": "从观景塔看出去风景绝美。", "tag": "SM1 K7"}, {"finnish": "jaksaa (1)", "chinese": "有精力 / 撑得住", "english": "to have energy / manage", "example": "Jos jaksamme, käymme myös museossa.", "example_cn": "如果还有精力，我们也去博物馆。", "tag": "SM1 K7"}, {"finnish": "mökki / saari / järvi / vene", "chinese": "度假木屋 / 岛屿 / 湖泊 / 船", "english": "cottage / island / lake / boat", "example": "Heillä on mökki pienessä saaressa Näsijärvellä.", "example_cn": "他们在纳西湖的一座小岛上有度假木屋。", "tag": "SM1 K7"}, {"finnish": "vaikka / ainakin / ehkä", "chinese": "虽然 / 至少 / 也许", "english": "although / at least / maybe", "example": "Käymme ainakin museossa ja ehkä huvipuistossa.", "example_cn": "我们至少去博物馆，也许再去游乐园。", "tag": "SM1 K7"}, {"finnish": "tänne / tuonne / sinne", "chinese": "到这里 / 到那里（可见）/ 到那里（不可见）", "english": "to here / to over there / to there", "example": "Menemme saareen veneellä, sinne on lyhyt matka.", "example_cn": "我们坐船去岛上，去那里路程很短。", "tag": "SM1 K7"}, {"finnish": "kirkko / museo / kirjasto / tori", "chinese": "教堂 / 博物馆 / 图书馆 / 集市广场", "english": "church / museum / library / market square", "example": "Käyn usein kirjastossa ja torilla.", "example_cn": "我经常去图书馆和集市。", "tag": "SM1 K7"}, {"finnish": "sairaala / terveysasema / apteekki", "chinese": "医院 / 社区卫生站 / 药店", "english": "hospital / health center / pharmacy", "example": "Apteekki on kauppakeskuksessa.", "example_cn": "药店在购物中心里。", "tag": "SM1 K7"}, {"finnish": "rautatieasema / lentoasema / satama", "chinese": "火车站 / 飞机场 / 港口码头", "english": "railway station / airport / harbor", "example": "Juna lähtee rautatieasemalta.", "example_cn": "火车从火车站发车。", "tag": "SM1 K7"}, {"finnish": "pääsymaksu / ilmainen / aukioloajat", "chinese": "门票费 / 免费的 / 开放时间", "english": "entrance fee / free of charge / opening hours", "example": "Mitä pääsylippu maksaa? – Lapsille on vapaa pääsy.", "example_cn": "门票多少钱？——儿童免费入场。", "tag": "SM1 K7"}, {"finnish": "juna / lentokone / laiva / raitiovaunu", "chinese": "火车 / 飞机 / 轮船 / 有轨电车", "english": "train / airplane / ship / tram", "example": "Matkustamme Helsingistä Tukholmaan laivalla.", "example_cn": "我们从赫尔辛基乘船去斯德哥尔摩。", "tag": "SM1 K7"}, {"finnish": "polkupyörä / taksi / moottoripyörä", "chinese": "自行车 / 出租车 / 摩托车", "english": "bicycle / taxi / motorcycle", "example": "Ajan kurssille polkupyörällä.", "example_cn": "我骑自行车去上课。", "tag": "SM1 K7"}, {"finnish": "vastaanotto / varaus / avainkortti", "chinese": "酒店前台 / 预订 / 房卡", "english": "reception / reservation / key card", "example": "Meillä on varaus nimellä Lahtinen.", "example_cn": "我们用拉赫蒂宁的名字预订了房间。", "tag": "SM1 K7"}, {"finnish": "kuulua (1) hintaan / luovuttaa (1) huone", "chinese": "包含在价格内 / 退房", "english": "to be included in price / to check out", "example": "Aamiainen kuuluu hintaan ja huone täytyy luovuttaa klo 12.", "example_cn": "早餐包含在房费内，12点前必须退房。", "tag": "SM1 K7"}, {"finnish": "tupaantuliaiset / vieras", "chinese": "乔迁派对 / 客人", "english": "housewarming party / guest", "example": "Illalla on Hannan ja Pedron tupaantuliaiset.", "example_cn": "晚上是汉娜和佩德罗的乔迁派对。", "tag": "SM1 K8"}, {"finnish": "sillä aikaa", "chinese": "在此期间 / 与此同时", "english": "meanwhile / in the meantime", "example": "Sinä käyt kaupassa, minä imuroin sillä aikaa.", "example_cn": "你去逛超市，我趁这会儿吸尘。", "tag": "SM1 K8"}, {"finnish": "ostoslista / leipoa (1)", "chinese": "购物清单 / 烘焙烤制", "english": "shopping list / to bake", "example": "Voitko sinä leipoa sitruunakakkua?", "example_cn": "你能烤那个柠檬蛋糕吗？", "tag": "SM1 K8"}, {"finnish": "G + ääressä / G + vieressä", "chinese": "在……旁边（桌旁）/ 在……紧邻", "english": "at (a table) / next to", "example": "Tässä pöydän ääressä teen aina kotitehtävät.", "example_cn": "我总是在这张桌子旁做作业。", "tag": "SM1 K8"}, {"finnish": "edessä / takana / välissä", "chinese": "在……前面 / 在……后面 / 在……之间", "english": "in front of / behind / between", "example": "Alex istuu Olgan ja Janitan välissä.", "example_cn": "亚历克斯坐在奥尔加和亚妮塔中间。", "tag": "SM1 K8"}, {"finnish": "keskellä / ympärillä / päällä / alla", "chinese": "在……中间 / 在……周围 / 在……上面 / 在……下面", "english": "in the middle / around / on top of / under", "example": "Kynttilät ovat pöydän keskellä ja lasi on pöydän alla.", "example_cn": "蜡烛在桌子中央，杯子在桌子底下。", "tag": "SM1 K8"}, {"finnish": "oikealla puolella / vasemmalla puolella", "chinese": "在右侧 / 在左侧", "english": "on the right side / on the left side", "example": "Meidän talo on vasemmalla puolella.", "example_cn": "我们的房子在左手边。", "tag": "SM1 K8"}, {"finnish": "avara / sopiva / valmis", "chinese": "宽敞通透的 / 合适的 / 准备好的", "english": "spacious / suitable / ready", "example": "Salaatti on juuri sopivaa, ei liian tulista.", "example_cn": "沙拉辣度刚刚好，不会太辣。", "tag": "SM1 K8"}, {"finnish": "maistua (1) + lta/ltä", "chinese": "尝起来……", "english": "to taste like", "example": "Kakku näyttää herkulliselta ja maistuu hyvältä.", "example_cn": "蛋糕看起来很美味，尝起来也很好吃。", "tag": "SM1 K8"}, {"finnish": "toivottavasti / siksi / liian", "chinese": "希望如此 / 因此 / 太（过分）", "english": "hopefully / therefore / too", "example": "Toivottavasti ruoka maistuu teille!", "example_cn": "希望这顿饭合你们胃口！", "tag": "SM1 K8"}, {"finnish": "Paljon onnea! / Onnea uuteen kotiin!", "chinese": "祝贺你！/ 乔迁新居快乐！", "english": "Congratulations! / Congrats on the new home!", "example": "Paljon onnea syntymäpäivänä!", "example_cn": "祝你生日快乐！", "tag": "SM1 K8"}, {"finnish": "omena / banaani / appelsiini / sitruuna", "chinese": "苹果 / 香蕉 / 橙子 / 柠檬", "english": "apple / banana / orange / lemon", "example": "Syön joka päivä hedelmiä, kuten omenaa ja banaania.", "example_cn": "我每天都吃水果，比如苹果和香蕉。", "tag": "SM1 K8"}, {"finnish": "kurkku / tomaatti / paprika / porkkana", "chinese": "黄瓜 / 西红柿 / 甜椒 / 胡萝卜", "english": "cucumber / tomato / bell pepper / carrot", "example": "Salaatissa on kurkkua, tomaattia ja paprikaa.", "example_cn": "沙拉里有黄瓜、西红柿和甜椒。", "tag": "SM1 K8"}, {"finnish": "mustikka / puolukka / vadelma", "chinese": "蓝莓 / 越橘（红莓）/ 树莓", "english": "bilberry / lingonberry / raspberry", "example": "Suomen metsässä on paljon mustikkaa ja puolukkaa.", "example_cn": "芬兰的森林里有很多蓝莓和越橘。", "tag": "SM1 K8"}, {"finnish": "kala / lohi / liha / kana / muna", "chinese": "鱼 / 三文鱼 / 肉 / 鸡肉 / 鸡蛋", "english": "fish / salmon / meat / chicken / egg", "example": "Ostan torilta tuoretta lohta.", "example_cn": "我在集市上买新鲜的三文鱼。", "tag": "SM1 K8"}, {"finnish": "riisi / pasta / peruna / leipä / juusto", "chinese": "米饭 / 意面 / 土豆 / 面包 / 奶酪", "english": "rice / pasta / potato / bread / cheese", "example": "Lautasella on riisiä ja kanakastiketta.", "example_cn": "盘子里有米饭和鸡肉酱。", "tag": "SM1 K8"}, {"finnish": "suola / pippuri / sokeri / öljy / voi", "chinese": "盐 / 胡椒 / 糖 / 油 / 黄油", "english": "salt / pepper / sugar / oil / butter", "example": "Tarvitsemme kaupasta maitoa, voita ja sokeria.", "example_cn": "我们需要从超市买牛奶、黄油和糖。", "tag": "SM1 K8"}, {"finnish": "lautanen / lasi / kuppi / veitsi / haarukka / lusikka", "chinese": "盘子 / 玻璃杯 / 马克杯 / 刀 / 叉 / 勺子", "english": "plate / glass / cup / knife / fork / spoon", "example": "Kahvikupin vieressä on pieni lusikka.", "example_cn": "咖啡杯旁边有一把小勺子。", "tag": "SM1 K8"}, {"finnish": "makea / hapan / suolainen / tulinen / mieto", "chinese": "甜的 / 酸的 / 咸的 / 辣的 / 清淡不辣的", "english": "sweet / sour / salty / spicy / mild", "example": "Sitruuna on hapanta, mutta suklaakakku on makeaa.", "example_cn": "柠檬是酸的，但巧克力蛋糕是甜的。", "tag": "SM1 K8"}, {"finnish": "terveellinen / tuore / kypsä / raaka", "chinese": "健康的 / 新鲜的 / 熟的 / 生的", "english": "healthy / fresh / ripe-cooked / raw", "example": "Puuro ja marjat ovat terveellinen aamupala.", "example_cn": "燕麦粥配浆果是很健康的早餐。", "tag": "SM1 K8"}, {"finnish": "löytää (1) perille / kääntyä (1)", "chinese": "顺利找到目的地 / 转弯", "english": "to find one's way / to turn", "example": "Käänny ekasta risteyksestä oikealle.", "example_cn": "在第一个十字路口向右转。", "tag": "SM1 K8"}, {"finnish": "risteys / liikennevalot / suojatie", "chinese": "十字路口 / 红绿灯 / 斑马线", "english": "intersection / traffic lights / crosswalk", "example": "Jatka suoraan eteenpäin liikennevaloihin.", "example_cn": "一直往前走到红绿灯处。", "tag": "SM1 K8"}, {"finnish": "lähellä / kaukana", "chinese": "在附近（近）/ 遥远（远）", "english": "near / far away", "example": "Onko asemalle pitkä matka? – Ei, se on ihan lähellä.", "example_cn": "去火车站远吗？——不，就在附近。", "tag": "SM1 K8"}, {"finnish": "ensimmäinen / toinen / kolmas / neljäs / viides", "chinese": "第一 / 第二 / 第三 / 第四 / 第五", "english": "first / second / third / fourth / fifth", "example": "Tänään on kolmas syyskuuta.", "example_cn": "今天是九月三日。", "tag": "SM1 K8"}, {"finnish": "työpäivä / työpaikka / yritys", "chinese": "工作日 / 工作地点 / 公司企业", "english": "workday / workplace / company", "example": "Tänään on Alexin ensimmäinen työpäivä.", "example_cn": "今天是亚历克斯的第一天上班。", "tag": "SM1 K9"}, {"finnish": "hermostunut", "chinese": "紧张的", "english": "nervous", "example": "Aamulla hän on vähän hermostunut.", "example_cn": "早上他有点紧张。", "tag": "SM1 K9"}, {"finnish": "pomo (esimies) / työkaveri / tiimi", "chinese": "老板上司 / 同事 / 团队", "english": "boss / coworker / team", "example": "Alexin pomo Jari esittelee tiimin työntekijät.", "example_cn": "亚历克斯的老板亚里介绍了团队员工。", "tag": "SM1 K9"}, {"finnish": "kulkukortti / avain / koodilukko", "chinese": "门禁卡 / 钥匙 / 密码锁", "english": "access card / key / code lock", "example": "Ensin Alex saa työpaikan kulkukortin.", "example_cn": "首先亚历克斯拿到了公司的门禁卡。", "tag": "SM1 K9"}, {"finnish": "esitellä (3) / tavata (4)", "chinese": "介绍 / 见面会面", "english": "to introduce / to meet", "example": "Esittelen sinulle ensin tilat.", "example_cn": "我先带你参观介绍办公场所。", "tag": "SM1 K9"}, {"finnish": "kokous / palaveri / neuvotteluhuone", "chinese": "会议 / 小型工作会 / 会议室", "english": "meeting / briefing / meeting room", "example": "Meidän viikkopalaveri alkaa kymmeneltä.", "example_cn": "我们的周会十点开始。", "tag": "SM1 K9"}, {"finnish": "kysyä neuvoa + lta/ltä", "chinese": "向……请教建议", "english": "to ask for advice from", "example": "Voit aina kysyä heiltä neuvoa.", "example_cn": "你可以随时向他们请教。", "tag": "SM1 K9"}, {"finnish": "käyttäjätunnus / salasana", "chinese": "用户名 / 密码", "english": "username / password", "example": "Saanko myös käyttäjätunnuksen ja salasanan?", "example_cn": "我也能拿到用户名和密码吗？", "tag": "SM1 K9"}, {"finnish": "eväät / lounastauko / ruokala", "chinese": "自带午餐便当 / 午休 / 食堂", "english": "packed lunch / lunch break / cafeteria", "example": "Jos sinulla on omat eväät, laita ne jääkaappiin.", "example_cn": "如果你自己带了午饭，就放进冰箱里。", "tag": "SM1 K9"}, {"finnish": "työsopimus / palkka / verokortti", "chinese": "劳动合同 / 工资薪水 / 税卡", "english": "employment contract / salary / tax card", "example": "Allekirjoitamme työsopimuksen ennen työn alkua.", "example_cn": "我们在工作开始前签署劳动合同。", "tag": "SM1 K9"}, {"finnish": "työaika / työvuoro / ylityö / etätyö", "chinese": "工作时间 / 班次 / 加班 / 远程办公", "english": "working hours / shift / overtime / remote work", "example": "Teen perjantaina etätyötä kotona.", "example_cn": "我周五在家远程办公。", "tag": "SM1 K9"}, {"finnish": "loma / sairausloma", "chinese": "假期 / 病假", "english": "vacation / sick leave", "example": "Hän on tänään sairauslomalla.", "example_cn": "他今天请病假了。", "tag": "SM1 K9"}, {"finnish": "tulostin / tulostaa (1) / skannata (4)", "chinese": "打印机 / 打印 / 扫描", "english": "printer / to print / to scan", "example": "Tulostan sopimuksen toimistossa.", "example_cn": "我在办公室打印合同。", "tag": "SM1 K9"}, {"finnish": "ammatti / kokki / tarjoilija / myyjä", "chinese": "职业 / 厨师 / 服务员 / 售货员", "english": "profession / chef / waiter / salesperson", "example": "Lauri on kokki ja Hanna on myyjä kaupassa.", "example_cn": "劳里是厨师，汉娜是商店售货员。", "tag": "SM1 K9"}, {"finnish": "sairaanhoitaja / lääkäri / poliisi / palomies", "chinese": "护士 / 医生 / 警察 / 消防员", "english": "nurse / doctor / police officer / firefighter", "example": "Saija on sairaanhoitaja sairaalassa.", "example_cn": "赛娅是医院里的护士。", "tag": "SM1 K9"}, {"finnish": "insinööri / rakennusmies / siivooja", "chinese": "工程师 / 建筑工人 / 清洁工", "english": "engineer / construction worker / cleaner", "example": "Insinööri suunnittelee uusia rakennuksia.", "example_cn": "工程师设计新建筑。", "tag": "SM1 K9"}, {"finnish": "kampaaja / toimittaja / valokuvaaja", "chinese": "理发师 / 记者 / 摄影师", "english": "hairdresser / journalist / photographer", "example": "Toimittaja kirjoittaa jutun sanomalehteen.", "example_cn": "记者为报纸写报道。", "tag": "SM1 K9"}, {"finnish": "lounaslista / annos / tilata (4)", "chinese": "午餐菜单 / 一份餐食 / 点餐预订", "english": "lunch menu / portion / to order", "example": "Mitä teillä on tänään lounaslistalla?", "example_cn": "你们今天的午餐菜单有什么？", "tag": "SM1 K9"}, {"finnish": "tulla (3) mukaan / samasta vai erikseen", "chinese": "打包带走 / 一起结还是分开结", "english": "takeaway / together or separately", "example": "Syöttekö täällä vai tuleeko mukaan? – Erikseen, kiitos.", "example_cn": "在这里吃还是打包？——分开结账，谢谢。", "tag": "SM1 K9"}, {"finnish": "alkuruoka / pääruoka / jälkiruoka", "chinese": "前菜 / 主菜 / 甜点", "english": "starter / main course / dessert", "example": "Otatteko alkuruokaa tai jälkiruokaa?", "example_cn": "你们要点前菜或甜点吗？", "tag": "SM1 K9"}, {"finnish": "Saisinko laskun, kiitos!", "chinese": "请给我账单，谢谢！", "english": "Could I have the bill, please!", "example": "Anteeksi, saisinko laskun, kiitos!", "example_cn": "不好意思，请买单，谢谢！", "tag": "SM1 K9"}, {"finnish": "reissu", "chinese": "短途旅行 / 出行（口语）", "english": "trip", "example": "Viime perjantaina lähdin viikonloppureissulle Tukholmaan.", "example_cn": "上周五我出发去斯德哥尔摩进行周末短途旅行。", "tag": "SM2 K1"}, {"finnish": "olla tehtävänä", "chinese": "作为作业 / 任务是", "english": "to have as an assignment", "example": "Suomen kurssilla oli tehtävänä kirjoittaa teksti viikonlopusta.", "example_cn": "芬兰语课上的作业是写一篇关于周末的短文。", "tag": "SM2 K1"}, {"finnish": "maisema", "chinese": "风景 / 景色", "english": "scenery / landscape", "example": "Laivamatkalla luin kirjaa ja katselin kauniita maisemia.", "example_cn": "乘船途中我看了书，还欣赏了美丽的风景。", "tag": "SM2 K1"}, {"finnish": "tehtävä", "chinese": "练习 / 作业 / 任务", "english": "task / exercise", "example": "Tein suomen kurssin tehtäviä junassa.", "example_cn": "我在火车上做了芬兰语课的练习题。", "tag": "SM2 K1"}, {"finnish": "saapua (1) + MIHIN", "chinese": "到达（某地）", "english": "to arrive at", "example": "Saavuin illalla perille Tukholmaan.", "example_cn": "我晚上抵达了斯德哥尔摩。", "tag": "SM2 K1"}, {"finnish": "olla perillä", "chinese": "到达目的地", "english": "to be at the destination", "example": "Laivamatka kestää kolme tuntia, eli olemme myöhään perillä.", "example_cn": "船程三小时，也就是说我们很晚才到目的地。", "tag": "SM2 K1"}, {"finnish": "ympäri + P", "chinese": "围绕 / 遍及（城市等）", "english": "around", "example": "Lauantaina kävelin monta tuntia ympäri kaupunkia.", "example_cn": "周六我在城里到处走了好几个小时。", "tag": "SM2 K1"}, {"finnish": "kuulla (3) + sta/stä", "chinese": "听说 / 听到关于……", "english": "to hear about", "example": "Kun Olga ja Alex kuulivat Pedron matkasta, he innostuivat heti.", "example_cn": "当奥尔加和亚历克斯听说佩德罗的旅行后，他们立刻兴奋起来。", "tag": "SM2 K1"}, {"finnish": "innostua (1) + sta/stä", "chinese": "对……产生兴趣 / 兴奋起来", "english": "to get excited about", "example": "Hekään eivät olleet käyneet Tallinnassa ja innostuivat matkasta.", "example_cn": "他们也没去过塔林，对这趟旅行感到很兴奋。", "tag": "SM2 K1"}, {"finnish": "heti / äsken", "chinese": "立刻 / 刚才", "english": "immediately / just now", "example": "Tarkistin äsken laivojen aikataulut netistä.", "example_cn": "我刚才在网上查了船期表。", "tag": "SM2 K1"}, {"finnish": "keksiä (1)", "chinese": "想出 / 发明 / 发现", "english": "to come up with / invent", "example": "Alex keksi, että he voisivat mennä laivalla Tallinnaan.", "example_cn": "亚历克斯想出主意，他们可以坐船去塔林。", "tag": "SM2 K1"}, {"finnish": "mielellään", "chinese": "乐意地 / 欣然地", "english": "gladly / with pleasure", "example": "Pedro sanoi, että hänkin lähtee mielellään mukaan.", "example_cn": "佩德罗说他也很乐意一起去。", "tag": "SM2 K1"}, {"finnish": "suunnitella (3)", "chinese": "计划 / 设计", "english": "to plan", "example": "He alkoivat heti suunnitella viikonloppumatkaa.", "example_cn": "他们立刻开始计划周末旅行。", "tag": "SM2 K1"}, {"finnish": "sopia (1) + lle", "chinese": "对……合适 / 商定", "english": "to suit / agree", "example": "Kiva, että kaikille sopii lokakuun ensimmäinen viikonloppu!", "example_cn": "十月的第一个周末大家都方便，真好！", "tag": "SM2 K1"}, {"finnish": "majoitus", "chinese": "住宿", "english": "accommodation", "example": "Mites majoitus? Varataanko huoneet hotellista vai hostellista?", "example_cn": "住宿怎么安排？我们订酒店还是青年旅舍？", "tag": "SM2 K1"}, {"finnish": "varata (4) / perua (1) varaus", "chinese": "预订 / 取消预订", "english": "to book / cancel a reservation", "example": "Minä voin varata laivaliput netistä.", "example_cn": "我可以到网上预订船票。", "tag": "SM2 K1"}, {"finnish": "kelvata (4) + lle", "chinese": "合……的意 / 够用将就", "english": "to be good enough for", "example": "Kelpaako teille hostelli vai haluatteko hienon hotellin?", "example_cn": "青年旅舍你们觉得行吗，还是想住高档酒店？", "tag": "SM2 K1"}, {"finnish": "vuokrata (4)", "chinese": "出租 / 租用", "english": "to rent", "example": "Ystävilläni on iso asunto, jota he vuokraavat turisteille.", "example_cn": "我朋友有一套大公寓，他们租给游客住。", "tag": "SM2 K1"}, {"finnish": "päästä (3) + MIHIN", "chinese": "得以到达 / 进入 / 通过", "english": "to get to / reach", "example": "Sieltä pääsee raitiovaunulla helposti joka paikkaan.", "example_cn": "从那里坐有轨电车可以轻松去任何地方。", "tag": "SM2 K1"}, {"finnish": "ratikka (= raitiovaunu)", "chinese": "有轨电车", "english": "tram", "example": "Satamasta on vain vartin ratikkamatka asunnolle.", "example_cn": "从港口坐电车到公寓只要一刻钟。", "tag": "SM2 K1"}, {"finnish": "hoitaa (1)", "chinese": "办理 / 负责 / 照料", "english": "to handle / take care of", "example": "Mä voin hoitaa liput kuntoon tänään.", "example_cn": "我今天可以把票务办妥。", "tag": "SM2 K1"}, {"finnish": "aikataulu", "chinese": "时刻表 / 日程表", "english": "timetable / schedule", "example": "Junien ja laivojen aikataulut löytyvät verkosta.", "example_cn": "火车和轮船的时刻表可以在网上查到。", "tag": "SM2 K1"}, {"finnish": "heittää (1) + MIHIN (= viedä)", "chinese": "顺路送某人去 / 扔", "english": "to give a ride / throw", "example": "Työkaveri voi ehkä heittää minut autolla satamaan.", "example_cn": "同事也许能开车顺路送我去港口。", "tag": "SM2 K1"}, {"finnish": "kestää (1)", "chinese": "持续 / 花费（时间）", "english": "to last / take (time)", "example": "Laivamatka Helsingistä Tallinnaan kestää noin kolme tuntia.", "example_cn": "从赫尔辛基到塔林的船程大约三个小时。", "tag": "SM2 K1"}, {"finnish": "hakea (1) + MISTÄ", "chinese": "去接 / 取回 / 申请", "english": "to pick up / fetch / apply", "example": "Voivatko kaverisi hakea meidät satamasta?", "example_cn": "你的朋友们能来港口接我们吗？", "tag": "SM2 K1"}, {"finnish": "tulla (3) vastaan", "chinese": "来迎接", "english": "to come to meet / welcome", "example": "Ystäväni tulevat satamaan vastaan tuomaan avaimet.", "example_cn": "我的朋友们会来港口接我们并把钥匙带来。", "tag": "SM2 K1"}, {"finnish": "joka tapauksessa / silti", "chinese": "无论如何 / 尽管如此（仍然）", "english": "in any case / still", "example": "Meidän täytyy joka tapauksessa saada asunnon avaimet.", "example_cn": "无论如何我们都必须拿到公寓的钥匙。", "tag": "SM2 K1"}, {"finnish": "aikaisin / myöhään", "chinese": "早 / 晚", "english": "early / late", "example": "Juna lähtee aikaisin aamulla, ja olemme perillä myöhään illalla.", "example_cn": "火车一大早出发，我们深夜才能到达。", "tag": "SM2 K1"}, {"finnish": "ajoissa / myöhässä", "chinese": "准时（提前一点）/ 迟到晚点", "english": "on time / late (delayed)", "example": "Muut tulivat ajoissa, mutta Jussi oli vartin myöhässä.", "example_cn": "其他人都准时到了，但尤西迟到了一刻钟。", "tag": "SM2 K1"}, {"finnish": "G + kuluttua / päästä", "chinese": "在……之后（将来时间）", "english": "in / after (future time)", "example": "Uusi kurssi alkaa kolmen viikon päästä.", "example_cn": "新课程三周后开始。", "tag": "SM2 K1"}, {"finnish": "matkalippu / meno-paluu", "chinese": "车船票 / 往返票", "english": "ticket / return ticket", "example": "Ostin meno-paluulipun Tampereelle.", "example_cn": "我买了去坦佩雷的往返票。", "tag": "SM2 K1"}, {"finnish": "vaihto / paikkavaraus", "chinese": "换乘 / 座位预订", "english": "transfer / seat reservation", "example": "Matkalla on yksi vaihto Riihimäellä.", "example_cn": "途中需要在里希迈基换乘一次。", "tag": "SM2 K1"}, {"finnish": "passi / viisumi / matkavakuutus", "chinese": "护照 / 签证 / 旅行保险", "english": "passport / visa / travel insurance", "example": "Ota passi ja matkavakuutus mukaan ulkomaille.", "example_cn": "出国时请随身携带护照和旅行保险。", "tag": "SM2 K1"}, {"finnish": "opas / nähtävyys / kiertoajelu", "chinese": "导游 / 景点 / 观光游览", "english": "guide / sight / sightseeing tour", "example": "Opas esitteli kaupungin tärkeimmät nähtävyydet.", "example_cn": "导游介绍了城市最重要的景点。", "tag": "SM2 K1"}, {"finnish": "raide / laituri / vaunu / makuuhytti", "chinese": "轨道 / 站台 / 车厢 / 卧铺包厢", "english": "track / platform / carriage / sleeper cabin", "example": "Juna lähtee raiteelta 3, ja meillä on oma makuuhytti yöjunassa.", "example_cn": "火车从3号轨道发车，我们在夜班火车上有自己的卧铺包厢。", "tag": "SM2 K1"}, {"finnish": "käsimatkatavara / turvatarkastus / lähtöportti", "chinese": "随身行李 / 安检 / 登机口", "english": "hand luggage / security check / gate", "example": "Turvatarkastuksen jälkeen menemme lähtöportille 25.", "example_cn": "安检后我们前往25号登机口。", "tag": "SM2 K1"}, {"finnish": "kannattaa (1) / syy", "chinese": "值得 / 原因理由", "english": "to be worth it / reason", "example": "Lue tästä, miksi junalla matkustaminen kannattaa!", "example_cn": "读读这篇文章，看看为什么坐火车旅行很值得！", "tag": "SM2 K1"}, {"finnish": "ympäristöystävällinen / hiilijalanjälki", "chinese": "环保的 / 碳足迹", "english": "eco-friendly / carbon footprint", "example": "Junamatkailu pienentää hiilijalanjälkeäsi.", "example_cn": "火车旅行可以减少你的碳足迹。", "tag": "SM2 K1"}, {"finnish": "kokea (1) / paikallinen / kätevästi", "chinese": "体验经历 / 当地的 / 方便快捷地", "english": "to experience / local / conveniently", "example": "Junassa koet enemmän paikallista elämää ja saavut kätevästi keskustaan.", "example_cn": "坐火车你能体验更多当地生活，并便捷直达市中心。", "tag": "SM2 K1"}, {"finnish": "erinomainen / ravintolavaunu / rentoutua (1)", "chinese": "极好的 / 餐车 / 放松", "english": "excellent / dining car / to relax", "example": "Ravintolavaunussa voit nauttia ruoasta ja rentoutua rauhassa.", "example_cn": "在餐车里你可以享用美食并安心放松。", "tag": "SM2 K1"}, {"finnish": "huono olo / paha olo", "chinese": "身体不舒服 / 恶心难受", "english": "feeling unwell / nauseous", "example": "Kun Hanna heräsi aamulla, hänellä oli todella huono olo.", "example_cn": "汉娜早上醒来时，感觉非常不舒服。", "tag": "SM2 K2"}, {"finnish": "otsa / tulikuuma / kuume", "chinese": "额头 / 滚烫的 / 发烧体温", "english": "forehead / burning hot / fever", "example": "Pedro kokeili Hannan otsaa, joka oli tulikuuma.", "example_cn": "佩德罗摸了摸汉娜的额头，烫得厉害。", "tag": "SM2 K2"}, {"finnish": "kuumemittari", "chinese": "体温计", "english": "thermometer", "example": "Lopulta hän löysi kuumemittarin kylpyhuoneen kaapista.", "example_cn": "最后他在浴室柜子里找到了体温计。", "tag": "SM2 K2"}, {"finnish": "terveyskeskus / ajanvaraus", "chinese": "社区卫生中心 / 预约挂号", "english": "health center / appointment booking", "example": "Hanna soitti ajanvaraukseen ja sai ajan lääkärille.", "example_cn": "汉娜拨打了预约电话，约到了医生门诊。", "tag": "SM2 K2"}, {"finnish": "kipeä / päänsärky / kurkkukipu", "chinese": "疼痛的（生病的）/ 头痛 / 喉咙痛", "english": "sore / headache / sore throat", "example": "Mulla on hirveän kipeä kurkku ja kamala päänsärky.", "example_cn": "我喉咙痛得厉害，而且头痛得要命。", "tag": "SM2 K2"}, {"finnish": "oire / keuhkot / hengittää (1)", "chinese": "症状 / 肺 / 呼吸", "english": "symptom / lungs / to breathe", "example": "Milloin oireet alkoivat? – Hengitä sisään ja ulos.", "example_cn": "症状是什么时候开始的？——吸气，然后呼气。", "tag": "SM2 K2"}, {"finnish": "olla kunnossa / turvonnut", "chinese": "状态良好（没问题）/ 肿胀的", "english": "to be fine / swollen", "example": "Keuhkot ovat kunnossa, mutta kurkku on tosiaan turvonnut.", "example_cn": "肺部没问题，但喉咙确实肿了。", "tag": "SM2 K2"}, {"finnish": "sattua (1) + S-MIHIN", "chinese": "（某部位）疼痛", "english": "to hurt (body part)", "example": "Sattuuko tähän? – Joo, vasen puoli on tosi kipeä.", "example_cn": "按这里疼吗？——疼，左边非常疼。", "tag": "SM2 K2"}, {"finnish": "virustauti / bakteeritulehdus", "chinese": "病毒性疾病 / 细菌感染", "english": "viral illness / bacterial infection", "example": "Tämä on tavallinen virustauti, joka parantuu itsestään.", "example_cn": "这是普通的病毒感染，会自己痊愈的。", "tag": "SM2 K2"}, {"finnish": "särkylääke / alentaa (1) + P", "chinese": "止痛退烧药 / 降低（体温等）", "english": "painkiller / to lower", "example": "Voit ottaa särkylääkettä kurkkukipuun; se alentaa myös kuumetta.", "example_cn": "你可以吃点止痛药缓解喉咙痛，它也能退烧。", "tag": "SM2 K2"}, {"finnish": "lähete / laboratorio (labra)", "chinese": "转诊单（化验单）/ 实验室化验室", "english": "referral / laboratory", "example": "Lääkäri kirjoitti lähetteen labraan, ja menin sinne saman tien.", "example_cn": "医生开了化验单，我立刻就去化验室了。", "tag": "SM2 K2"}, {"finnish": "antibioottikuuri / resepti / lääke", "chinese": "抗生素疗程 / 处方 / 药品", "english": "course of antibiotics / prescription / medicine", "example": "Jos tulos on positiivinen, tarvitset antibioottikuurin.", "example_cn": "如果结果呈阳性，你就需要服用一个疗程的抗生素。", "tag": "SM2 K2"}, {"finnish": "lääkärintodistus / sairausloma", "chinese": "医生证明（病假条）/ 病假", "english": "doctor's certificate / sick leave", "example": "Sain kolme päivää sairauslomaa ja lääkärintodistuksen.", "example_cn": "我拿到了三天病假和医生证明。", "tag": "SM2 K2"}, {"finnish": "P + varten / G + vuoksi", "chinese": "为了（某目的）/ 因为（某原因）", "english": "for (purpose) / because of", "example": "Tarvitsen todistuksen sairauslomaa varten, koska olen poissa sairauden vuoksi.", "example_cn": "我需要病假条，因为我因病缺勤。", "tag": "SM2 K2"}, {"finnish": "levätä (4) / sijainen", "chinese": "休息 / 替班人员（代课代班）", "english": "to rest / substitute", "example": "Lepää nyt vaan rauhassa, minä järjestän sinulle sijaisen.", "example_cn": "你现在安心休息就好，我来帮你安排替班人员。", "tag": "SM2 K2"}, {"finnish": "Pikaista paranemista! / Parane pian!", "chinese": "祝早日康复！", "english": "Get well soon!", "example": "Kiitos ilmoituksesta, nyt pikaista paranemista sulle!", "example_cn": "谢谢通知，祝你早日康复！", "tag": "SM2 K2"}, {"finnish": "otsa / poski / leuka / huuli", "chinese": "额头 / 脸颊 / 下巴 / 嘴唇", "english": "forehead / cheek / chin / lip", "example": "Lapsella on punaiset posket pakkasella.", "example_cn": "天冷时孩子的脸颊红扑扑的。", "tag": "SM2 K2"}, {"finnish": "kaula / niska / hartiat / selkä", "chinese": "脖子前侧 / 后颈 / 肩膀 / 后背", "english": "neck / nape / shoulders / back", "example": "Tietokoneella istumisesta tulee usein niska ja hartiat kipeäksi.", "example_cn": "坐在电脑前经常会引起颈肩酸痛。", "tag": "SM2 K2"}, {"finnish": "ranne / kyynärpää / polvi / nilkka", "chinese": "手腕 / 手肘 / 膝盖 / 脚踝", "english": "wrist / elbow / knee / ankle", "example": "Liukastuin jäällä ja nyt oikea ranne ja polvi ovat kipeät.", "example_cn": "我在冰上滑倒了，现在右手腕和膝盖很疼。", "tag": "SM2 K2"}, {"finnish": "sormi / varvas / rinta / vatsa", "chinese": "手指 / 脚趾 / 胸部 / 腹部胃部", "english": "finger / toe / chest / stomach", "example": "Talvella varpaat paleltuvat helposti ilman villasukkia.", "example_cn": "冬天不穿羊毛袜脚趾很容易冻着。", "tag": "SM2 K2"}, {"finnish": "sydän / maksa / munuaiset / aivot", "chinese": "心脏 / 肝脏 / 肾脏 / 大脑", "english": "heart / liver / kidneys / brain", "example": "Uni on tärkeää, jotta aivot ehtivät rauhoittua.", "example_cn": "睡眠很重要，这样大脑才有时间平静下来。", "tag": "SM2 K2"}, {"finnish": "flunssa / yskä / nuha / vilustunut", "chinese": "感冒 / 咳嗽 / 流鼻涕鼻塞 / 着凉的", "english": "flu / cough / runny nose / caught a cold", "example": "Minulla on kova flunssa, yskä ja nuha.", "example_cn": "我得了重感冒，又咳嗽又流鼻涕。", "tag": "SM2 K2"}, {"finnish": "ensiapu / hätänumero 112 / päivystys", "chinese": "急救 / 紧急求助电话112 / 急诊", "english": "first aid / emergency 112 / emergency clinic", "example": "Hätätilanteessa soita aina hätänumeroon 112.", "example_cn": "紧急情况下请务必拨打急救电话 112。", "tag": "SM2 K2"}, {"finnish": "neuvola / terveydenhoitaja / kätilö", "chinese": "妇幼保健院 / 公共卫生护士 / 助产士", "english": "maternity & child clinic / public health nurse / midwife", "example": "Pienet lapset käyvät säännöllisesti tarkastuksessa neuvolassa.", "example_cn": "幼儿会定期去妇幼保健站做体检。", "tag": "SM2 K2"}, {"finnish": "vatsatauti / oksennus / ripuli", "chinese": "肠胃炎 / 呕吐 / 腹泻", "english": "stomach flu / vomiting / diarrhea", "example": "Vatsataudissa täytyy muistaa juoda runsaasti nestettä.", "example_cn": "得肠胃炎时必须记得多喝水补充液体。", "tag": "SM2 K2"}, {"finnish": "allergia / ihottuma / verenpaine", "chinese": "过敏 / 皮疹 / 血压", "english": "allergy / rash / blood pressure", "example": "Hänellä on pähkinäallergia ja kasvoissa punaista ihottumaa.", "example_cn": "他对坚果过敏，脸上起了红疹。", "tag": "SM2 K2"}, {"finnish": "mielenterveys / uupumus / ahdistus / masennus", "chinese": "心理健康 / 精疲力竭 / 焦虑 / 抑郁", "english": "mental health / exhaustion / anxiety / depression", "example": "Työuupumus ja stressi vaikuttavat mielenterveyteen.", "example_cn": "职业倦怠和压力会影响心理健康。", "tag": "SM2 K2"}, {"finnish": "pitää (1) huolta + sta/stä", "chinese": "照顾 / 爱护（自己或他人）", "english": "to take care of", "example": "On tärkeää pitää huolta itsestään joka päivä.", "example_cn": "每天照顾好自己非常重要。", "tag": "SM2 K2"}, {"finnish": "liikkua (1) säännöllisesti / hyötyliikunta", "chinese": "定期运动 / 日常生活体力活动", "english": "exercise regularly / everyday exercise", "example": "Pyöräile töihin ja valitse portaat – se on hyvää hyötyliikuntaa.", "example_cn": "骑车上班、走楼梯——这些都是很好的日常运动。", "tag": "SM2 K2"}, {"finnish": "monipuolisesti / ravinto / ruokavalio", "chinese": "多样均衡地 / 营养 / 饮食结构", "english": "variedly / nutrition / diet", "example": "Terveelliseen ruokavalioon kuuluvat kasvikset, marjat ja täysjyväviljat.", "example_cn": "健康的饮食包括蔬菜、浆果和全谷物。", "tag": "SM2 K2"}, {"finnish": "runsaasti / riittävästi / uni", "chinese": "大量丰富地 / 充足地 / 睡眠", "english": "plenty of / sufficiently / sleep", "example": "Juo runsaasti vettä päivän aikana ja nuku riittävästi.", "example_cn": "白天多喝水，晚上保证充足睡眠。", "tag": "SM2 K2"}, {"finnish": "mökki / kalastaa (1) / saunoa (1)", "chinese": "度假木屋 / 钓鱼 / 蒸桑拿", "english": "summer cottage / to fish / to take a sauna", "example": "Jari on lähdössä viikonlopuksi mökille kalastamaan ja saunomaan.", "example_cn": "亚里周末要去度假木屋钓鱼和蒸桑拿。", "tag": "SM2 K3"}, {"finnish": "pyytää (1) mukaan / olla mukana", "chinese": "邀请一起去 / 随身带着（参与其中）", "english": "to invite along / to be along", "example": "Hän pyysi Alexin mukaan, mutta Jarilla ei ollut avainta mukana.", "example_cn": "他叫上了亚历克斯一起，但亚里没把钥匙带在身上。", "tag": "SM2 K3"}, {"finnish": "vihdoin / kohti + P", "chinese": "终于 / 朝向……", "english": "finally / towards", "example": "Kun Alex vihdoin saapui, he lähtivät ajamaan kohti Mikkeliä.", "example_cn": "当亚历克斯终于赶到时，他们开车朝米凯利出发了。", "tag": "SM2 K3"}, {"finnish": "haitata (4) / pääasia", "chinese": "妨碍 / 要紧（否定）；首要大事", "english": "to matter / main thing", "example": "Ei haittaa, että olet myöhässä! Pääasia, että pääsit mukaan.", "example_cn": "迟到没关系！最重要的是你能一起来。", "tag": "SM2 K3"}, {"finnish": "ladata (4) / huoltoasema / puolivälissä", "chinese": "充电（装载）/ 加油站服务区 / 在半路上", "english": "to charge / gas station / halfway", "example": "Matkan puolivälissä he laittoivat sähköauton lataukseen huoltoasemalla.", "example_cn": "在半路上，他们在服务区给电动车充了电。", "tag": "SM2 K3"}, {"finnish": "toisaalta / yllätys / Ei hätää!", "chinese": "另一方面 / 惊喜（意外）/ 别担心！", "english": "on the other hand / surprise / No worries!", "example": "Avain unohtui kotiin, mutta ei hätää – naapurilla on vara-avain!", "example_cn": "钥匙忘在家里了，不过别担心——邻居有备用钥匙！", "tag": "SM2 K3"}, {"finnish": "hakata (4) polttopuut / vihta (vasta)", "chinese": "劈柴 / 白桦枝桑拿浴刷", "english": "to chop firewood / birch whisk", "example": "Veli-Matti hakkasi polttopuut ja teki tuoreen vihdan.", "example_cn": "韦利-马蒂劈好了木柴，还扎了一把新鲜的白桦枝浴刷。", "tag": "SM2 K3"}, {"finnish": "lämmittää (1) / lämmetä (6)", "chinese": "加热（及物）/ 变暖（不及物）", "english": "to heat up / to warm up", "example": "Jari lämmittää saunaa, ja sillä aikaa sauna lämpenee hitaasti.", "example_cn": "亚里在烧桑拿炉，与此同时桑拿房慢慢热了起来。", "tag": "SM2 K3"}, {"finnish": "sytyttää (1) / syttyä (1) / tuli", "chinese": "点燃（及物）/ 着火亮起（不及物）/ 火", "english": "to light / to catch fire / fire", "example": "Thomas sytytti tulen grilliin, ja tuli syttyi helposti.", "example_cn": "托马斯在烤架里点了火，火很容易就烧起来了。", "tag": "SM2 K3"}, {"finnish": "vilvoitella (3) / viiletä (6) / tarjeta (6)", "chinese": "乘凉散热 / 变凉 / 抗得住冷（不觉得冷）", "english": "to cool off / to get cooler / to stand the cold", "example": "Vaikka ilta viilenee, terassilla tarkenee hyvin vilvoitella.", "example_cn": "虽然傍晚变凉了，但在露台上乘凉完全不会觉得冷。", "tag": "SM2 K3"}, {"finnish": "hyttynen / valvoa (1) / uskaltaa (1)", "chinese": "蚊子 / 熬夜（保持清醒）/ 敢于", "english": "mosquito / to stay awake / to dare", "example": "Miehet valvoivat myöhään, ja vain Thomas uskalsi uida kylmässä järvessä.", "example_cn": "男人们熬夜聊到很晚，只有托马斯敢去冰冷的湖里游泳。", "tag": "SM2 K3"}, {"finnish": "kaataa (1) / kaatua (1)", "chinese": "砍倒倾倒（及物）/ 倒下摔倒（不及物）", "english": "to fell-pour / to fall down", "example": "He kaatoivat vanhan kuusen, ettei se kaadu mökin päälle.", "example_cn": "他们砍倒了老云杉，免得它倒在木屋顶上。", "tag": "SM2 K3"}, {"finnish": "hauki / ahven / lohi / silakka", "chinese": "狗鱼 / 河鲈 / 三文鱼 / 波罗的海鲱鱼", "english": "pike / perch / salmon / Baltic herring", "example": "Illalla he saivat järveltä kaksi haukea ja ison ahvenen.", "example_cn": "晚上他们在湖里钓到了两条狗鱼和一条大河鲈。", "tag": "SM2 K3"}, {"finnish": "riippumatto / sanaristikko / heittää (1) tikkaa", "chinese": "吊床 / 填字游戏 / 投飞镖", "english": "hammock / crossword / to throw darts", "example": "Sunnuntaina Thomas luki lehteä riippumatossa ja muut heittivät tikkaa.", "example_cn": "周日托马斯躺在吊床上看报，其他人玩投飞镖。", "tag": "SM2 K3"}, {"finnish": "tässä / tuossa / siinä", "chinese": "这里 / 那里 / 那里（小范围具体位置）", "english": "right here / right there / there", "example": "Tässä on sinulle lasi viiniä, ja tuossa pöydällä on lehti.", "example_cn": "这杯酒给你，那边桌子上有一份报纸。", "tag": "SM2 K3"}, {"finnish": "löyly / kiuas / löylykauha / laude", "chinese": "桑拿蒸汽 / 桑拿炉 / 泼水长勺 / 桑拿木凳", "english": "sauna steam / sauna stove / ladle / sauna bench", "example": "Heitä vettä kiukaalle löylykauhalla, niin saadaan hyvät löylyt!", "example_cn": "用长勺往桑拿炉石头上泼点水，这样就有好蒸汽了！", "tag": "SM2 K3"}, {"finnish": "tunturi / suo / kallio / lahti / niemi", "chinese": "拉普兰圆顶山 / 沼泽 / 岩石 / 海湾 / 半岛岬角", "english": "fell / swamp / rock / bay / cape", "example": "Suomen luonnossa on paljon järviä, soita, saaria ja kallioita.", "example_cn": "芬兰自然界有很多湖泊、沼泽、岛屿和岩石。", "tag": "SM2 K3"}, {"finnish": "hirvi / poro / karhu / susi / kettu", "chinese": "驼鹿 / 驯鹿 / 棕熊 / 狼 / 狐狸", "english": "moose / reindeer / bear / wolf / fox", "example": "Lapissa näkee usein poroja tiellä, ja metsässä elää hirviä ja kettuja.", "example_cn": "在拉普兰路上经常能看到驯鹿，森林里生活着驼鹿和狐狸。", "tag": "SM2 K3"}, {"finnish": "jänis / orava / siili / käärme / sammakko", "chinese": "野兔 / 松鼠 / 刺猬 / 蛇 / 青蛙", "english": "hare / squirrel / hedgehog / snake / frog", "example": "Puistossa hyppii oravia, ja illalla pihalla kävelee siili.", "example_cn": "公园里有松鼠跳来跳去，晚上院子里有刺猬在走。", "tag": "SM2 K3"}, {"finnish": "lokki / sorsa / joutsen / pöllö / kotka", "chinese": "海鸥 / 野鸭 / 天鹅 / 猫头鹰 / 鹰", "english": "gull / duck / swan / owl / eagle", "example": "Laulujoutsen on Suomen kansallislintu.", "example_cn": "大天鹅是芬兰的国鸟。", "tag": "SM2 K3"}, {"finnish": "perhonen / muurahainen / mehiläinen / punkki", "chinese": "蝴蝶 / 蚂蚁 / 蜜蜂 / 蜱虫（壁虱）", "english": "butterfly / ant / bee / tick", "example": "Kesällä heinikossa täytyy varoa punkkeja.", "example_cn": "夏天在草丛里要小心蜱虫。", "tag": "SM2 K3"}, {"finnish": "kuusi / mänty / koivu / pihlaja / tammi", "chinese": "云杉 / 松树 / 白桦树 / 花楸树 / 橡树", "english": "spruce / pine / birch / rowan / oak", "example": "Suomalaisessa metsässä kasvaa eniten mäntyjä, kuusia ja koivuja.", "example_cn": "芬兰森林里生长最多的是松树、云杉和白桦树。", "tag": "SM2 K3"}, {"finnish": "sammal / jäkälä / sieni / pensas", "chinese": "苔藓 / 地衣 / 蘑菇 / 灌木", "english": "moss / lichen / mushroom / bush", "example": "Syksyllä metsästä voi poimia kantarelleja ja muita sieniä.", "example_cn": "秋天可以在森林里采摘鸡油菌和其他蘑菇。", "tag": "SM2 K3"}, {"finnish": "jokaisenoikeus / maanomistaja / lupa", "chinese": "每个人的自然通行权 / 土地所有者 / 许可", "english": "everyman's right / landowner / permission", "example": "Jokaisenoikeuksien mukaan luonnossa saa liikkua vapaasti ilman lupaa.", "example_cn": "根据自然通行权，人们无需许可即可在自然界自由活动。", "tag": "SM2 K3"}, {"finnish": "vahingoittaa (1) / retkeillä (3) / telttailla (3)", "chinese": "破坏伤害 / 郊游远足 / 露营搭帐篷", "english": "to harm / to hike / to camp", "example": "Metsässä saa retkeillä ja telttailla, mutta luontoa ei saa vahingoittaa.", "example_cn": "森林里可以远足和露营，但不得破坏自然环境。", "tag": "SM2 K3"}, {"finnish": "poimia (1) / onkia (1) / pilkkiä (1)", "chinese": "采摘（浆果蘑菇）/ 垂钓 / 冰钓", "english": "to pick / to angle / to ice fish", "example": "Syksyllä poimimme marjoja ja talvella käymme pilkillä jäällä.", "example_cn": "秋天我们采摘浆果，冬天我们去冰面上冰钓。", "tag": "SM2 K3"}, {"finnish": "vapaa-aika / harrastus / harrastaa (1) + P", "chinese": "业余时间 / 爱好 / 从事某项爱好", "english": "free time / hobby / to have as a hobby", "example": "Mitä sinä harrastat vapaa-ajalla?", "example_cn": "你业余时间有什么爱好？", "tag": "SM2 K4"}, {"finnish": "kokeilla (3) + P / joukkuelaji", "chinese": "尝试 / 团队运动项目", "english": "to try / team sport", "example": "Alex halusi kokeilla jotakin uutta joukkuelajia.", "example_cn": "亚历克斯想尝试一项新的团队运动。", "tag": "SM2 K4"}, {"finnish": "viedä (2) aikaa / harjoitella (3)", "chinese": "耗费时间 / 练习训练", "english": "to take time / to practice", "example": "Jalkapallon pelaaminen vei liian paljon aikaa, koska töissä oli kiire.", "example_cn": "踢足球太占时间了，因为工作很忙。", "tag": "SM2 K4"}, {"finnish": "perustaa (1) / salibandy / liikuntasali", "chinese": "创立建立 / 旱地冰球（地板球）/ 体育馆", "english": "to found / floorball / gym hall", "example": "He perustivat firman salibandyjoukkueen ja harjoittelevat koulun liikuntasalissa.", "example_cn": "他们组建了公司地板球队，在学校体育馆训练。", "tag": "SM2 K4"}, {"finnish": "aluksi / kuitenkin / nykyään / aiemmin", "chinese": "起初 / 然而 / 如今 / 以前", "english": "at first / however / nowadays / earlier", "example": "Aluksi en osannut mitään, mutta nykyään pelaan jo hyvin.", "example_cn": "起初我什么都不会，但如今已经打得很好了。", "tag": "SM2 K4"}, {"finnish": "oikeastaan / tosin / varsinkin / itse asiassa", "chinese": "其实实际上 / 不过话虽如此 / 尤其是 / 事实上", "english": "actually / though / especially / in fact", "example": "Olen kiinnostunut varsinkin Suomen historiasta.", "example_cn": "我对芬兰历史尤其感兴趣。", "tag": "SM2 K4"}, {"finnish": "rento / aktiivisesti / makoilla (3)", "chinese": "轻松随意的 / 积极主动地 / 惬意躺着", "english": "relaxed / actively / to lounge", "example": "Joskus on ihanaa vain makoilla sohvalla ja lukea kirjaa.", "example_cn": "有时只是躺在沙发上看书就已经很惬意了。", "tag": "SM2 K4"}, {"finnish": "olla kiinnostunut + sta/stä", "chinese": "对……感兴趣", "english": "to be interested in", "example": "Oletko kiinnostunut taiteesta tai musiikista?", "example_cn": "你对艺术或音乐感兴趣吗？", "tag": "SM2 K4"}, {"finnish": "ulkoilla (3) / talviuinti / rohkea", "chinese": "户外活动 / 冬泳 / 勇敢的", "english": "to spend time outdoors / winter swimming / brave", "example": "Olga harrastaa talviuintia – hän on tosi rohkea!", "example_cn": "奥尔加坚持冬泳——她真勇敢！", "tag": "SM2 K4"}, {"finnish": "kuoro / innokas / penkkiurheilija", "chinese": "合唱团 / 热情的 / 电视体育迷（沙发观众）", "english": "choir / enthusiastic / armchair athlete", "example": "Laulan kuorossa ja olen myös innokas penkkiurheilija.", "example_cn": "我在合唱团唱歌，也是个狂热的电视体育迷。", "tag": "SM2 K4"}, {"finnish": "kannustaa (1) / huutaa (1)", "chinese": "加油鼓劲 / 大喊", "english": "to cheer on / to shout", "example": "Katsoimme jääkiekko-ottelua ja kannustimme Suomea.", "example_cn": "我们看了冰球比赛，为芬兰队加油助威。", "tag": "SM2 K4"}, {"finnish": "sulkapallo / lentopallo / pesäpallo / shakki", "chinese": "羽毛球 / 排球 / 芬兰棒球 / 国际象棋", "english": "badminton / volleyball / Finnish baseball / chess", "example": "Käyn keskiviikkoisin pelaamassa sulkapalloa.", "example_cn": "我每周三去打羽毛球。", "tag": "SM2 K4"}, {"finnish": "kirpputori (kirppis) / taidenäyttely", "chinese": "跳蚤市场（二手店）/ 艺术展", "english": "flea market / art exhibition", "example": "Viikonloppuna kävimme kirpputorilla ja taidenäyttelyssä.", "example_cn": "周末我们逛了跳蚤市场和艺术展览。", "tag": "SM2 K4"}, {"finnish": "keilaus / laskettelu / purjehdus / sauvakävely", "chinese": "保龄球 / 高山滑雪 / 帆船运动 / 健走杖徒步", "english": "bowling / downhill skiing / sailing / Nordic walking", "example": "Talvella harrastan hiihtoa ja laskettelua.", "example_cn": "冬天我喜欢越野滑雪和高山滑雪。", "tag": "SM2 K4"}, {"finnish": "käsityöt / valokuvaus / soitin", "chinese": "手工艺 / 摄影 / 乐器", "english": "handicrafts / photography / musical instrument", "example": "Teen paljon käsitöitä ja harrastan luontovalokuvausta.", "example_cn": "我做很多手工，还喜欢自然摄影。", "tag": "SM2 K4"}, {"finnish": "harvoin / silloin tällöin / ei koskaan", "chinese": "很少 / 偶尔有时 / 从不", "english": "rarely / occasionally / never", "example": "Käyn elokuvissa silloin tällöin, mutta teatterissa harvoin.", "example_cn": "我偶尔去看电影，但很少去剧院。", "tag": "SM2 K4"}, {"finnish": "Mitä mieltä sinä olet? / samaa mieltä", "chinese": "你怎么看？/ 同意（观点一致）", "english": "What do you think? / agree", "example": "Oletko samaa mieltä? – Niin minustakin!", "example_cn": "你同意吗？——我也这么觉得！", "tag": "SM2 K4"}, {"finnish": "arvostaa (1) + P / tutkimus / käydä (2) ilmi", "chinese": "珍视重视 / 调查研究 / 显现表明", "english": "to value / research / to turn out", "example": "Tutkimuksesta käy ilmi, että suomalaiset arvostavat vapaa-aikaa.", "example_cn": "研究表明，芬兰人非常看重业余时间。", "tag": "SM2 K4"}, {"finnish": "yhdistys / urheiluseura / kansalaisopisto", "chinese": "协会社团 / 体育俱乐部 / 市民成人学院", "english": "association / sports club / adult education center", "example": "Kansalaisopistot järjestävät edullisia kieli- ja käsityökursseja.", "example_cn": "市民学院举办价格实惠的语言和手工课程。", "tag": "SM2 K4"}, {"finnish": "maaseutu / kaupunkilainen / suunnistaa (1)", "chinese": "乡村农村 / 城市居民 / 定向越野", "english": "countryside / city dweller / to orienteer", "example": "Metsässä voi suunnistaa, retkeillä ja poimia marjoja.", "example_cn": "在森林里可以进行定向越野、远足和采浆果。", "tag": "SM2 K4"}, {"finnish": "varkaus / varas / murtovaras", "chinese": "盗窃案 / 小偷 / 入室盗窃犯", "english": "theft / thief / burglar", "example": "Puistotiellä tapahtui varkaus, kun murtovaras meni kellariin.", "example_cn": "普伊斯托街发生了盗窃案，窃贼潜入了地下室。", "tag": "SM2 K5"}, {"finnish": "samaan aikaan / yhtäkkiä / keskeyttää (1)", "chinese": "同时 / 突然 / 打断", "english": "at the same time / suddenly / to interrupt", "example": "Tulimme kotiin samaan aikaan, ja yhtäkkiä Pedro keskeytti minut.", "example_cn": "我们同时回到家，突然佩德罗打断了我。", "tag": "SM2 K5"}, {"finnish": "lukko / rikki / sotku / sikin sokin", "chinese": "锁 / 坏了 / 凌乱一团糟 / 乱七八糟地", "english": "lock / broken / mess / helter-skelter", "example": "Kellarin lukko oli rikki ja tavarat olivat lattialla sikin sokin.", "example_cn": "地下室的锁坏了，东西乱七八糟地散落在地板上。", "tag": "SM2 K5"}, {"finnish": "kellarikomero / murtautua (1) + MIHIN", "chinese": "地下室储藏间 / 破门闯入", "english": "basement storage / to break into", "example": "Joku oli murtautunut talon kellarikomeroihin.", "example_cn": "有人破门闯进了楼里的地下室储藏间。", "tag": "SM2 K5"}, {"finnish": "hävitä (4) / kadota (4) / varastaa (1)", "chinese": "丢失不见 / 消失 / 偷窃", "english": "to disappear / to get lost / to steal", "example": "Kellarikomerosta on kadonnut ompelukone ja teltta.", "example_cn": "地下室储藏间里的缝纫机和帐篷不见了。", "tag": "SM2 K5"}, {"finnish": "lojua (1) / huomata (4) / rikkoa (1)", "chinese": "乱放散落 / 注意到 / 打破弄坏", "english": "to lie around / to notice / to break", "example": "Lukko lojui lattialla, ja Pedro huomasi heti, että laatikko oli viety.", "example_cn": "锁掉在地上，佩德罗立刻发现箱子被拿走了。", "tag": "SM2 K5"}, {"finnish": "kulunut / talvirengas / sen sijaan", "chinese": "磨损的 / 冬季轮胎 / 相反（而）", "english": "worn out / winter tire / instead", "example": "Kuluneet talvirenkaat sen sijaan eivät kelvanneet varkaalle.", "example_cn": "相反，磨损的冬季轮胎小偷没看上。", "tag": "SM2 K5"}, {"finnish": "säilyttää (1) / arvokas / kilpapyörä", "chinese": "保存存放 / 贵重的有价值的 / 公路竞赛自行车", "english": "to store / valuable / racing bike", "example": "Kellarikomerossa ei kannata säilyttää mitään arvokasta.", "example_cn": "地下室储藏间里不值得存放任何贵重物品。", "tag": "SM2 K5"}, {"finnish": "huono tuuri / ajoitus", "chinese": "倒霉（运气不好）/ 时机", "english": "bad luck / timing", "example": "Onneksi ehdin myydä pyörän viime viikolla – aika hyvä ajoitus!", "example_cn": "幸好我上周刚把自行车卖了——时机真是太巧了！", "tag": "SM2 K5"}, {"finnish": "kotivakuutus / vakuutusyhtiö / vakuutusmaksu", "chinese": "家庭财产保险 / 保险公司 / 保险费", "english": "home insurance / insurance company / insurance premium", "example": "Onneksi heillä on hyvä kotivakuutus, joten maksut eivät menneet turhaan.", "example_cn": "幸好他们买了很好的家庭财产险，保费没有白交。", "tag": "SM2 K5"}, {"finnish": "poliisiasema / tehdä (2) rikosilmoitus", "chinese": "警察局 / 报案（提交犯罪报告）", "english": "police station / to file a police report", "example": "Pedro meni poliisiasemalle tekemään rikosilmoituksen.", "example_cn": "佩德罗去警察局报了案。", "tag": "SM2 K5"}, {"finnish": "jäädä (2) kiinni / selvittää (1)", "chinese": "被抓住 / 查明解决", "english": "to get caught / to sort out", "example": "Poliisi kertoi, että varkaat jäävät vain harvoin kiinni.", "example_cn": "警察说小偷很少被抓获。", "tag": "SM2 K5"}, {"finnish": "korvaushakemus / korvaus / omavastuu", "chinese": "理赔申请 / 赔偿金 / 免赔额（自付部分）", "english": "compensation claim / compensation / deductible", "example": "He saivat vakuutusyhtiöltä korvauksen, mutta omavastuu oli 150 euroa.", "example_cn": "他们从保险公司拿到了赔偿，但自付免赔额是150欧元。", "tag": "SM2 K5"}, {"finnish": "asiakirja / liite / allekirjoitus / eräpäivä", "chinese": "文件证件 / 附件 / 签名 / 截止付款日", "english": "document / attachment / signature / due date", "example": "Täytä hakemus, lisää liitteet ja maksa lasku ennen eräpäivää.", "example_cn": "填写申请表，附上附件，并在截止日期前支付账单。", "tag": "SM2 K5"}, {"finnish": "henkilöllisyystodistus (henkkari) / oleskelulupa", "chinese": "身份证件 / 居留许可", "english": "ID card / residence permit", "example": "Ota mukaan passi tai muu henkilöllisyystodistus.", "example_cn": "请随身携带护照或其他身份证件。", "tag": "SM2 K5"}, {"finnish": "tunnistautua (1) pankkitunnuksilla", "chinese": "使用网银账号进行身份验证", "english": "to authenticate with online banking IDs", "example": "Verkkopalveluun täytyy tunnistautua pankkitunnuksilla.", "example_cn": "登录网上政务服务必须使用网银账号进行身份认证。", "tag": "SM2 K5"}, {"finnish": "jonottaa (1) / vuoronumero / virkailija", "chinese": "排队 / 排队叫号单 / 工作人员办事员", "english": "to queue / queue number / official", "example": "Ota vuoronumero ja odota vuoroasi palvelupisteessä.", "example_cn": "请取排队号，在服务窗口前等待叫号。", "tag": "SM2 K5"}, {"finnish": "suppea / perus / laaja / irtaimisto", "chinese": "基础精简的 / 基本的 / 广泛的全面的 / 动产家居物品", "english": "narrow-basic / basic / broad / movable property", "example": "Laaja kotivakuutus korvaa myös irtaimistovahingot.", "example_cn": "全险型家庭财产险也赔付室内家具物品的损失。", "tag": "SM2 K5"}, {"finnish": "kattaa (1) / vaatia (1) / edullinen", "chinese": "覆盖包含 / 要求 / 实惠划算的", "english": "to cover / to require / affordable", "example": "Perusturva kattaa asiat, jotka vuokranantaja yleensä vaatii.", "example_cn": "基础险种涵盖房东通常要求保障的内容。", "tag": "SM2 K5"}, {"finnish": "hääpari / häät / hääpuku / häävalssi", "chinese": "新婚夫妇 / 婚礼 / 婚纱礼服 / 婚礼华尔兹", "english": "wedding couple / wedding / wedding dress / wedding waltz", "example": "Hääpari näytti upealta, ja häävalssin jälkeen kaikki tanssivat.", "example_cn": "新人看起来光彩照人，婚礼华尔兹之后大家都跳起了舞。", "tag": "SM2 K6"}, {"finnish": "osallistua (1) + MIHIN / seurustella (3)", "chinese": "参加参与 / 谈恋爱交往", "english": "to participate in / to date", "example": "Kun he olivat seurustelleet vuoden, Pedro muutti Suomeen.", "example_cn": "他们恋爱一年后，佩德罗搬到了芬兰。", "tag": "SM2 K6"}, {"finnish": "mennä (3) kihloihin / mennä (3) naimisiin", "chinese": "订婚 / 结婚", "english": "to get engaged / to get married", "example": "He menivät kihloihin uutenavuotena ja naimisiin heinäkuussa.", "example_cn": "他们在新年订婚，七月结婚。", "tag": "SM2 K6"}, {"finnish": "kesken + G / ilotulitus / suostua (1)", "chinese": "在……进行中（半途）/ 烟花 / 同意答应", "english": "in the middle of / fireworks / to agree", "example": "Keskiyöllä kesken ilotulituksen Pedro kosi, ja Hanna suostui heti.", "example_cn": "午夜放烟花时佩德罗求婚了，汉娜立刻答应了。", "tag": "SM2 K6"}, {"finnish": "jännittää (1) / päättää (1)", "chinese": "感到紧张（期待）/ 决定", "english": "to be nervous / to decide", "example": "Pedro oli jännittänyt turhaan, ja seuraavaksi he päättivät hääpäivän.", "example_cn": "佩德罗白紧张了一场，接着他们定下了婚期。", "tag": "SM2 K6"}, {"finnish": "kaaso / bestman / kutsu / kutsua (1)", "chinese": "伴娘 / 伴郎 / 邀请函 / 邀请", "english": "maid of honor / best man / invitation / to invite", "example": "Hanna pyysi Janitaa kaasoksi, ja he lähettivät kutsut sukulaisille.", "example_cn": "汉娜请亚妮塔当伴娘，他们向亲友寄出了请柬。", "tag": "SM2 K6"}, {"finnish": "polttarit / ommella (3) / koristella (3)", "chinese": "单身派对 / 缝制 / 装饰布置", "english": "bachelor-ette party / to sew / to decorate", "example": "Ystävät järjestivät polttarit ja koristelivat juhlapaikan.", "example_cn": "朋友们筹办了单身派对，还布置了宴会场地。", "tag": "SM2 K6"}, {"finnish": "pappi / rakkaus / ystävyys / lapsuus", "chinese": "牧师 / 爱情 / 友谊 / 童年", "english": "priest / love / friendship / childhood", "example": "Kirkossa pappi puhui kauniisti rakkaudesta ja ystävyydestä.", "example_cn": "在教堂里，牧师深情地谈到了爱情与友谊。", "tag": "SM2 K6"}, {"finnish": "onnitella (3) + P / pitää (1) puhe / tulkata (4)", "chinese": "祝贺 / 发表致辞 / 口译翻译", "english": "to congratulate / to give a speech / to interpret", "example": "Hannan isä piti puheen, ja Mikko tulkkasi sen portugaliksi.", "example_cn": "汉娜的父亲发表了讲话，米科把它翻译成了葡萄牙语。", "tag": "SM2 K6"}, {"finnish": "olla ikävä + P / etenkin (erityisesti)", "chinese": "想念（某人某物）/ 尤其是", "english": "to miss someone / especially", "example": "Pedrolla oli ollut kova ikävä perhettään, etenkin siskoaan.", "example_cn": "佩德罗一直非常想念家人，尤其是他的妹妹。", "tag": "SM2 K6"}, {"finnish": "tulla (3) toimeen + G + kanssa", "chinese": "与……相处融洽", "english": "to get along with", "example": "Sukulaiset tulivat hyvin toimeen, vaikka yhteistä kieltä ei aina ollut.", "example_cn": "虽然语言不总是相通，但亲戚们相处得非常融洽。", "tag": "SM2 K6"}, {"finnish": "luo(kse) / luona / luota", "chinese": "去某人处 / 在某人处 / 从某人处离开", "english": "to someone's place / at / from", "example": "Menen ystävän luokse, olen hänen luonaan illan ja lähden luota kymmeneltä.", "example_cn": "我去朋友家，在他那儿待一晚上，十点从他那儿离开。", "tag": "SM2 K6"}, {"finnish": "ihastua (1) / rakastua (1) + S-MIHIN / erota (4)", "chinese": "有好感迷上 / 爱上 / 分手离婚", "english": "to get a crush / to fall in love / to break up", "example": "He ihastuivat heti ensi tapaamisella ja rakastuivat syvästi.", "example_cn": "他们一见钟情并深深相爱。", "tag": "SM2 K6"}, {"finnish": "avoliitto / avioliitto / kihlasormus / vihkisormus", "chinese": "同居伴侣关系 / 婚姻 / 订婚戒指 / 结婚戒指", "english": "cohabitation / marriage / engagement ring / wedding ring", "example": "Maistraatissa tai kirkossa vaihdetaan vihkisormukset.", "example_cn": "在民政登记处或教堂里新人会交换结婚戒指。", "tag": "SM2 K6"}, {"finnish": "pääsiäinen / vappu / juhannus / itsenäisyyspäivä", "chinese": "复活节 / 五一节 / 仲夏节 / 独立日(12.6)", "english": "Easter / May Day / Midsummer / Independence Day", "example": "Juhannuksena monet lähtevät mökille ja itsenäisyyspäivää juhlitaan 6.12.", "example_cn": "仲夏节很多人去度假木屋，12月6日庆祝芬兰独立日。", "tag": "SM2 K6"}, {"finnish": "ristiäiset / rippijuhlat / ylioppilasjuhlat / hautajaiset", "chinese": "洗礼仪式 / 坚信礼 / 高中毕业礼 / 葬礼", "english": "christening / confirmation / graduation / funeral", "example": "Ylioppilasjuhlissa nuorilla on valkoinen ylioppilaslakki päässä.", "example_cn": "高中毕业典礼上年轻人会戴上白色的毕业帽。", "tag": "SM2 K6"}, {"finnish": "viettää (1) + P / juhlia (1) + P / täyttää (1)", "chinese": "度过庆祝（节日）/ 庆祝（生日派对）/ 满（多少岁）", "english": "to spend-celebrate / to celebrate / to turn (age)", "example": "Vietämme joulua yhdessä, ja Liisa täyttää ensi viikolla 40 vuotta.", "example_cn": "我们一起过圣诞节，莉萨下周就满40岁了。", "tag": "SM2 K6"}, {"finnish": "mahtava / mieletön / meininki (= tunnelma)", "chinese": "棒极了 / 疯狂惊人的 / 氛围气氛（口语）", "english": "awesome / incredible / vibe", "example": "Hääbändi oli aivan mahtava, ja juhlissa oli mieletön meininki!", "example_cn": "婚礼乐队太棒了，派对上的气氛嗨翻了！", "tag": "SM2 K6"}, {"finnish": "vahingossa / tajuta (4) / olla pahoillaan", "chinese": "不小心意外地 / 意识到领悟 / 感到抱歉", "english": "by accident / to realize / to be sorry", "example": "Pedro kaatoi vahingossa lasin ja halusi sanoa: Olen pahoillani!", "example_cn": "佩德罗不小心打翻了杯子，他本想说“我很抱歉”！", "tag": "SM2 K6"}, {"finnish": "selittää (1) / ruveta (4) + maan/mään", "chinese": "解释说明 / 开始着手做", "english": "to explain / to start doing", "example": "Kun Hanna selitti sanan merkityksen, kaikki rupesivat nauramaan.", "example_cn": "当汉娜解释了这个词的意思后，大家都笑了起来。", "tag": "SM2 K6"}, {"finnish": "haista (3) / tuoksua (1) / tuntua (1) + lta/ltä", "chinese": "闻起来（难闻）/ 闻起来（香）/ 感觉起来", "english": "to smell bad / to smell good / to feel like", "example": "Keittiössä tuoksuu ihanalta, kun äiti leipoo pullaa.", "example_cn": "妈妈烤肉桂卷时，厨房里闻起来香极了。", "tag": "SM2 K6"}, {"finnish": "haastattelu / ilmestyä (1) / olla vuorossa", "chinese": "采访面试 / 出版发行出现 / 轮到（某人）", "english": "interview / to be published / to be one's turn", "example": "Yrityksen lehti ilmestyy kerran kuukaudessa, ja tänään vuorossa on Alex.", "example_cn": "公司内刊每月出版一次，今天轮到采访亚历克斯。", "tag": "SM2 K7"}, {"finnish": "lukuvuosi / opiskelijavaihto", "chinese": "学年 / 学生交换项目", "english": "academic year / student exchange", "example": "Tulin Suomeen kuusi vuotta sitten opiskelijavaihtoon yhdeksi lukuvuodeksi.", "example_cn": "六年前我来芬兰做了一学年的交换生。", "tag": "SM2 K7"}, {"finnish": "viihtyä (1) + MISSÄ / luotettava", "chinese": "在某处过得舒心习惯 / 可靠的", "english": "to enjoy being somewhere / reliable", "example": "Viihdyin Suomessa hyvin, koska ihmiset ovat rauhallisia ja luotettavia.", "example_cn": "我在芬兰过得很舒心，因为这里的人沉稳又可靠。", "tag": "SM2 K7"}, {"finnish": "valmistua (1) + MISTÄ + ksi", "chinese": "从（某校）毕业成为（某职业）", "english": "to graduate from ... as ...", "example": "Hän valmistui ammattikorkeakoulusta insinööriksi.", "example_cn": "他从应用科学大学毕业成为一名工程师。", "tag": "SM2 K7"}, {"finnish": "työhakemus / kielteinen / työhaastattelu", "chinese": "求职信申请 / 否定的拒绝的 / 工作面试", "english": "job application / negative / job interview", "example": "Lähetin parikymmentä työhakemusta ja pääsin lopulta työhaastatteluun.", "example_cn": "我投了二十来份求职信，最终获得了面试机会。", "tag": "SM2 K7"}, {"finnish": "koulutus / peruskoulu / ammattikoulu / lukio", "chinese": "教育学历 / 义务教育基础学校 / 职业学校 / 高中", "english": "education / comprehensive school / vocational school / high school", "example": "Peruskoulun jälkeen nuori voi hakea lukioon tai ammattikouluun.", "example_cn": "九年制基础教育后，年轻人可以申请高中或职业学校。", "tag": "SM2 K7"}, {"finnish": "hakea (1) / pyrkiä (1) + MIHIN + maan/mään", "chinese": "申请 / 报考争取进入", "english": "to apply / to strive to get into", "example": "Hän pyrki ammattikorkeakouluun opiskelemaan tieto- ja viestintätekniikkaa.", "example_cn": "他报考了应用科学大学的信息与通信技术专业。", "tag": "SM2 K7"}, {"finnish": "ala / vaihteleva / työskennellä (3)", "chinese": "行业领域 / 丰富多变的 / 工作（正式）", "english": "field / varied / to work", "example": "Pidän nykyisestä työstäni, koska ala on kiinnostava ja työ on vaihtelevaa.", "example_cn": "我喜欢现在的工作，因为这个行业很有趣，工作内容也丰富多样。", "tag": "SM2 K7"}, {"finnish": "kansainvälinen / mahdollisimman paljon", "chinese": "国际化的 / 尽可能多地", "english": "international / as much as possible", "example": "Yritän puhua suomea mahdollisimman paljon työkavereiden kanssa.", "example_cn": "我尽量多和同事们说芬兰语。", "tag": "SM2 K7"}, {"finnish": "opetella (3) / ehdottomasti / paras", "chinese": "学习钻研 / 绝对毫无疑问地 / 最好的", "english": "to learn-study / definitely / best", "example": "Parasta työpaikalla ovat ehdottomasti mahtavat työkaverit.", "example_cn": "工作中最棒的毫无疑问是超赞的同事们。", "tag": "SM2 K7"}, {"finnish": "luento / koe (tentti) / arvosana / tutkinto", "chinese": "大学讲座课程 / 考试 / 成绩分数 / 学位学历", "english": "lecture / exam / grade / degree", "example": "Kokeen jälkeen opiskelija saa arvosanan ja lopuksi tutkintotodistuksen.", "example_cn": "考试后学生会拿到成绩，毕业时获得学位证书。", "tag": "SM2 K7"}, {"finnish": "ansioluettelo (cv) / työkokemus / työharjoittelu", "chinese": "个人简历 / 工作经验 / 工作实习", "english": "CV / work experience / internship", "example": "Työharjoittelusta saa arvokasta työkokemusta Suomessa.", "example_cn": "通过工作实习可以在芬兰积累宝贵的工作经验。", "tag": "SM2 K7"}, {"finnish": "ahkera / huolellinen / täsmällinen / oma-aloitteinen", "chinese": "勤奋的 / 细心认真的 / 守时精确的 / 主动积极的", "english": "hardworking / careful / punctual / proactive", "example": "Hyvä työntekijä on ahkera, huolellinen ja oma-aloitteinen.", "example_cn": "优秀的员工勤奋、细心且富有主动性。", "tag": "SM2 K7"}, {"finnish": "ammattitaitoinen / kärsivällinen / vastuuntuntoinen", "chinese": "专业胜任的 / 有耐心的 / 有责任感的", "english": "skilled / patient / responsible", "example": "Päiväkodissa tarvitaan kärsivällisiä ja vastuuntuntoisia aikuisia.", "example_cn": "幼儿园需要有耐心且有责任感的成年人。", "tag": "SM2 K7"}, {"finnish": "varhaiskasvatus / esikoulu / yliopisto", "chinese": "幼儿早期教育 / 学前班 / 综合性大学", "english": "early childhood education / preschool / university", "example": "Lapset aloittavat esikoulun 6-vuotiaina ennen peruskoulua.", "example_cn": "孩子们在上小学前6岁时开始读学前班。", "tag": "SM2 K7"}, {"finnish": "käännös / työtodistus / riittää (1)", "chinese": "译文翻译 / 工作证明 / 足够", "english": "translation / work certificate / to be enough", "example": "Tässä on työtodistukseni ja sen virallinen käännös.", "example_cn": "这是我的工作证明及其官方译本。", "tag": "SM2 K7"}, {"finnish": "kirjata (4) + MIHIN / järjestelmä / tässä vaiheessa", "chinese": "录入登记 / 系统 / 在现阶段", "english": "to register-enter / system / at this stage", "example": "Kirjaan tietosi järjestelmään – se riittää tässä vaiheessa.", "example_cn": "我把你的信息录入系统——现阶段这些就够了。", "tag": "SM2 K7"}, {"finnish": "kotoutumissuunnitelma / työnhakija / työtön", "chinese": "融入计划 / 求职者 / 失业的（待业的）", "english": "integration plan / jobseeker / unemployed", "example": "TE-toimistossa tehdään työttömälle työnhakijalle kotoutumissuunnitelma.", "example_cn": "在就业局会为待业求职者制定社会融入计划。", "tag": "SM2 K7"}, {"finnish": "kielitaito / pätevöitymiskoulutus / pätevyys", "chinese": "语言能力 / 职业资格认证培训 / 专业资质", "english": "language skills / qualification training / qualification", "example": "Koulutus antaa sinulle suomalaisen ammattipätevyyden.", "example_cn": "这项培训将赋予你芬兰认可的专业从业资质。", "tag": "SM2 K7"}, {"finnish": "työllistymiskoulutus / työttömyystuki / jotta", "chinese": "就业培训 / 失业补助金 / 以便（为了）", "english": "labor market training / unemployment benefit / in order that", "example": "Voit saada työttömyystukea opiskelun aikana, jotta voit keskittyä opintoihin.", "example_cn": "学习期间你可以领取失业补助金，以便专心学业。", "tag": "SM2 K7"}, {"finnish": "mennä (3) rikki / takuu / olla voimassa", "chinese": "坏掉 / 保修期 / 有效（在有效期内）", "english": "to break down / warranty / to be valid", "example": "Puhelin meni rikki, eikä sen takuu ole enää voimassa.", "example_cn": "手机坏了，而且保修期已经过了。", "tag": "SM2 K8"}, {"finnish": "huolto / kodinkoneliike / malli", "chinese": "维修部（售后）/ 家电数码店 / 型号款式", "english": "maintenance-service / appliance store / model", "example": "He menivät kodinkoneliikkeeseen katsomaan uusia puhelinmalleja.", "example_cn": "他们去家电数码店看新款手机型号。", "tag": "SM2 K8"}, {"finnish": "vertailla (3) + P / vertailu / hankala", "chinese": "比较对比 / 对比（名词）/ 麻烦棘手的", "english": "to compare / comparison / tricky", "example": "Puhelimien vertailu on aika hankalaa, koska malleja on niin paljon.", "example_cn": "对比手机挺麻烦的，因为型号实在太多了。", "tag": "SM2 K8"}, {"finnish": "mahtua (1) + S-MIHIN / tasku / koko", "chinese": "装得下（放得进）/ 口袋 / 尺寸大小", "english": "to fit into / pocket / size", "example": "Haluan pienen puhelimen, joka mahtuu helposti taskuun.", "example_cn": "我想要一部能轻松放进口袋的小手机。", "tag": "SM2 K8"}, {"finnish": "ominaisuus / muisti / tarjous", "chinese": "功能特性 / 内存存储 / 特价优惠", "english": "feature / memory / special offer", "example": "Tässä mallissa on isompi muisti, ja se on nyt tarjouksessa 259 euroa.", "example_cn": "这款型号内存更大，现在特价259欧元。", "tag": "SM2 K8"}, {"finnish": "minkä hintainen / tällä hetkellä", "chinese": "什么价位的 / 目前此刻", "english": "what price / at the moment", "example": "Minkä hintainen tämä malli on tällä hetkellä?", "example_cn": "这款型号目前是什么价位？", "tag": "SM2 K8"}, {"finnish": "kuulokkeet / langaton / olla jäljellä", "chinese": "耳机 / 无线的 / 剩余留下", "english": "headphones / wireless / to be left", "example": "Kuulokkeiden täytyy olla langattomat, mutta valkoisia ei ole enää jäljellä.", "example_cn": "耳机必须是无线的，但白色的已经没有存货了。", "tag": "SM2 K8"}, {"finnish": "tilata (4) + MISTÄ / verkkokauppa", "chinese": "从……订购 / 网店（电商平台）", "english": "to order from / online store", "example": "Voit tilata valkoiset kuulokkeet helposti verkkokaupasta.", "example_cn": "你可以轻松从网店订购白色耳机。", "tag": "SM2 K8"}, {"finnish": "ostos / tuote / hankkia (1) / mainostaa (1)", "chinese": "所购物品 / 产品商品 / 购置获取 / 做广告宣传", "english": "purchase / product / to acquire / to advertise", "example": "Verkkokaupassa on helppo vertailla eri tuotteita.", "example_cn": "在网店里很容易对比不同的商品。", "tag": "SM2 K8"}, {"finnish": "lahjakortti / kanta-asiakas / alennuskoodi", "chinese": "礼品卡 / 会员常客 / 优惠码", "english": "gift card / loyal customer / discount code", "example": "Kirjoita alennuskoodi kenttään ennen maksamista.", "example_cn": "付款前请在栏位中输入优惠码。", "tag": "SM2 K8"}, {"finnish": "kierrätyskeskus / tavaratalo / varasto", "chinese": "二手回收中心 / 百货商场 / 仓库库存", "english": "recycling center / department store / warehouse", "example": "Kierrätyskeskuksesta voi löytää edullisia huonekaluja ja astioita.", "example_cn": "在二手回收中心能淘到实惠的家具和餐具。", "tag": "SM2 K8"}, {"finnish": "laatu / laadukas / arvonlisävero (ALV)", "chinese": "质量品质 / 高品质的 / 增值税", "english": "quality / high-quality / VAT", "example": "Hinta sisältää arvonlisäveron, ja tuote on todella laadukas.", "example_cn": "价格已包含增值税，且商品质量非常过硬。", "tag": "SM2 K8"}, {"finnish": "vaihto-oikeus / palautusoikeus / palauttaa (1)", "chinese": "换货权 / 退货权 / 退回归还", "english": "right of exchange / right of return / to return", "example": "Verkkokaupan tuotteilla on 14 päivän maksuton palautusoikeus.", "example_cn": "网店商品享有14天免费退货权。", "tag": "SM2 K8"}, {"finnish": "ostoskori / maksutapa / verkkomaksu", "chinese": "购物车 / 付款方式 / 网银在线支付", "english": "shopping cart / payment method / online banking payment", "example": "Lisää tuote ostoskoriin ja valitse maksutavaksi verkkomaksu.", "example_cn": "将商品加入购物车，并选择网银在线支付作为付款方式。", "tag": "SM2 K8"}, {"finnish": "toimitusehdot / toimitusmaksu / toimitusaika", "chinese": "配送条款 / 运费配送费 / 配送时间", "english": "delivery terms / delivery fee / delivery time", "example": "Toimitusmaksu on 4,90 € ja toimitusaika Suomessa on 2–5 arkipäivää.", "example_cn": "运费为4.90欧元，芬兰境内配送时间为2至5个工作日。", "tag": "SM2 K8"}, {"finnish": "lähetys / seurantakoodi / seurata (4) + P", "chinese": "包裹快件 / 物流追踪码 / 追踪关注", "english": "shipment / tracking code / to track", "example": "Postin verkkosivuilla voit seurata lähetystä seurantakoodin avulla.", "example_cn": "在芬兰邮政网站上，你可以通过追踪码查询包裹动态。", "tag": "SM2 K8"}, {"finnish": "vastaanottaja / varmistaa (1) / liittää (1) + S-MIHIN", "chinese": "收件人 / 确认核实 / 附上加入", "english": "recipient / to make sure / to attach to", "example": "Varmista, että vastaanottajan tiedot ovat oikein, ja liitä palautuslomake lähetykseen.", "example_cn": "请确认收件人信息无误，并将退货单附在包裹中。", "tag": "SM2 K8"}, {"finnish": "pienempi / isompi / parempi / kalliimpi", "chinese": "更小的 / 更大的 / 更好的 / 更贵的（比较级）", "english": "smaller / bigger / better / more expensive", "example": "Tämä puhelin on pienempi ja edullisempi kuin tuo toinen malli.", "example_cn": "这部手机比另一款型号更小巧、更实惠。", "tag": "SM2 K8"}, {"finnish": "pienin / isoin / paras / tärkein", "chinese": "最小的 / 最大的 / 最好的 / 最重要的（最高级）", "english": "smallest / biggest / best / most important", "example": "Se on markkinoiden pienin malli, ja koko on minulle tärkein asia.", "example_cn": "它是市场上最小的型号，而尺寸对我来说是最重要的。", "tag": "SM2 K8"}, {"finnish": "ympäristönsuojelu / kestävä kehitys", "chinese": "环境保护 / 可持续发展", "english": "environmental protection / sustainable development", "example": "Uiton perhe on kiinnostunut ympäristönsuojelusta ja kestävästä kehityksestä.", "example_cn": "维托一家对环境保护和可持续发展很感兴趣。", "tag": "SM3 K1"}, {"finnish": "ilmastonmuutos / saaste", "chinese": "气候变化 / 污染", "english": "climate change / pollution", "example": "Energian säästäminen auttaa hidastamaan ilmastonmuutosta.", "example_cn": "节约能源有助于减缓气候变化。", "tag": "SM3 K1"}, {"finnish": "kierrätys / kierrättää (1) / lajitella (3)", "chinese": "回收利用 / 回收 / 分类", "english": "recycling / to recycle / to sort", "example": "Me lajittelemme jätteet ja kierrätämme lasin, paperin ja metallin.", "example_cn": "我们对垃圾进行分类，并回收玻璃、废纸和金属。", "tag": "SM3 K1"}, {"finnish": "jäte / biojäte / sekajäte / energiajäte", "chinese": "垃圾 / 厨余生物垃圾 / 混合垃圾 / 能源垃圾", "english": "waste / biowaste / mixed waste / energy waste", "example": "Banaaninkuoret laitetaan biojätteeseen, mutta sekajäte päätyy kaatopaikalle.", "example_cn": "香蕉皮放进厨余垃圾桶，而混合垃圾最终会送往填埋场。", "tag": "SM3 K1"}, {"finnish": "lasinkeräys / paperinkeräys / metallinkeräys", "chinese": "玻璃回收处 / 废纸回收处 / 金属回收处", "english": "glass / paper / metal recycling", "example": "Lasipurkit viedään pihan jätekatoksen lasinkeräykseen.", "example_cn": "玻璃罐要送到院子垃圾棚的玻璃回收箱里。", "tag": "SM3 K1"}, {"finnish": "sähkönkulutus / vedenkulutus / sähkölasku", "chinese": "耗电量 / 耗水量 / 电费账单", "english": "electricity consumption / water consumption / electricity bill", "example": "Haluaisimme tietää, miten voisimme vähentää sähkönkulutustamme.", "example_cn": "我们想知道怎样才能减少家里的耗电量。", "tag": "SM3 K1"}, {"finnish": "vähentää (1) / kasvaa (1) / säästyä (1)", "chinese": "减少 / 增长增加 / 被节省下来", "english": "to reduce / to grow / to be saved", "example": "Sähkölaskumme kasvaa jatkuvasti, vaikka yritämme vähentää kulutusta.", "example_cn": "尽管我们努力减少消耗，但电费账单仍在不断上涨。", "tag": "SM3 K1"}, {"finnish": "kuluttaja / kuluttaa (1) + P", "chinese": "消费者 / 消耗消费", "english": "consumer / to consume", "example": "Vanha pakastin kuluttaa huomattavasti enemmän energiaa kuin uusi.", "example_cn": "旧冷冻柜消耗的能源比新的多得多。", "tag": "SM3 K1"}, {"finnish": "jatkuvasti / huomattavasti / useammin", "chinese": "持续不断地 / 显著地 / 更频繁地", "english": "constantly / considerably / more often", "example": "Energiaa säästyisi, jos kävisitte kylpemisen sijaan useammin suihkussa.", "example_cn": "如果你们用淋浴代替泡澡，就能省下不少能源。", "tag": "SM3 K1"}, {"finnish": "sammuttaa (1) / käynnistää (1)", "chinese": "关闭熄灭 / 启动开机", "english": "to turn off / to start up", "example": "Sammuta valot ja tietokone aina, kun ne eivät ole käytössä.", "example_cn": "当灯和电脑不用时，请随时关闭。", "tag": "SM3 K1"}, {"finnish": "poistua (1) / koskea (1) + P", "chinese": "离开 / 涉及关于……", "english": "to exit-leave / to concern", "example": "Sammuta valot huoneesta, kun poistut sieltä – sama koskee televisiota.", "example_cn": "离开房间时请关灯——电视机也是如此。", "tag": "SM3 K1"}, {"finnish": "huonelämpötila / pudotus / lämmityskulut", "chinese": "室温 / 下降 / 取暖费用", "english": "room temperature / drop / heating costs", "example": "Yhden asteen pudotus huonelämpötilassa pienentää lämmityskuluja 5 %.", "example_cn": "室温降低一度就能减少5%的取暖费用。", "tag": "SM3 K1"}, {"finnish": "tiivis / kylpyamme / kestävä elämäntapa", "chinese": "密封严实的 / 浴缸 / 可持续生活方式", "english": "tight-draft-free / bathtub / sustainable lifestyle", "example": "Tarkista talvella, että ikkunat ovat tiiviit.", "example_cn": "冬天请检查窗户是否密封严实。", "tag": "SM3 K1"}, {"finnish": "soluasunto / jäteastia / roskis / jätekatos", "chinese": "合租公寓 / 垃圾桶 / 垃圾箱 / 垃圾棚", "english": "shared student apartment / waste bin / trash can / waste shed", "example": "Soluasunnon keittiössä on neljä erilaista jäteastiaa.", "example_cn": "合租公寓的厨房里有四个不同的分类垃圾桶。", "tag": "SM3 K1"}, {"finnish": "pahvipakkaus / lasipurkki / pantti", "chinese": "纸板包装盒 / 玻璃罐 / 瓶罐押金", "english": "cardboard package / glass jar / bottle deposit", "example": "Pullot palautetaan kauppaan, koska niistä saa pantin.", "example_cn": "瓶子要退回商店，因为可以退还押金。", "tag": "SM3 K1"}, {"finnish": "päätyä (1) + MIHIN / kaatopaikka", "chinese": "最终落入 / 垃圾填埋场", "english": "to end up / landfill", "example": "Jäte, jota ei voi kierrättää, päätyy suoraan kaatopaikalle.", "example_cn": "无法回收的垃圾会直接被送到垃圾填埋场。", "tag": "SM3 K1"}, {"finnish": "luomu / lähiruoka / reilun kaupan tuote", "chinese": "有机生态的 / 本地食材 / 公平贸易产品", "english": "organic / local food / fair trade product", "example": "Ostamme mielellämme kotimaista lähiruokaa ja luomutuotteita.", "example_cn": "我们很乐意购买本国生产的本地食材和有机产品。", "tag": "SM3 K1"}, {"finnish": "ekologinen / hyödyllinen / tarpeellinen / säästäväinen", "chinese": "环保的 / 有益的 / 必要的 / 节俭的", "english": "ecological / useful / necessary / thrifty", "example": "On hyödyllistä ja ekologista käyttää omaa kangaskassia kaupassa.", "example_cn": "去超市自带帆布购物袋既实用又环保。", "tag": "SM3 K1"}, {"finnish": "hyödytön / tarpeeton / tuhlaavainen", "chinese": "无用的 / 不必要的 / 浪费的", "english": "useless / unnecessary / wasteful", "example": "Laita postiluukkuun Ei mainoksia -lappu, niin turha paperi vähenee.", "example_cn": "在投信口贴上“谢绝广告”字条，不必要的废纸就会减少。", "tag": "SM3 K1"}, {"finnish": "aikaa vievä / huutokauppa / tottua (1) + ILL", "chinese": "耗费时间的 / 拍卖会 / 习惯于……", "english": "time-consuming / auction / to get used to", "example": "Bussiin ja pyöräilyyn tottuu nopeasti, eikä se ole aikaa vievää.", "example_cn": "人们很快就能习惯坐公交和骑车，而且这并不费时间。", "tag": "SM3 K1"}, {"finnish": "julkinen liikenne / ottaa (1) käyttöön / sekä ... että", "chinese": "公共交通 / 投入使用 / 既……又……", "english": "public transport / to start using / both ... and", "example": "Ulkoilu on sekä hauskaa että terveellistä.", "example_cn": "户外活动既有趣又健康。", "tag": "SM3 K1"}, {"finnish": "kaupunkifestivaali / ulkoilmatapahtuma / juhlallisuus", "chinese": "城市艺术节 / 户外活动 / 庆典仪式", "english": "city festival / outdoor event / festivity", "example": "Helsinki-viikon ohjelmassa on paljon ulkoilmatapahtumia keskellä kaupunkia.", "example_cn": "赫尔辛基周的节目单中有很多市中心户外活动。", "tag": "SM3 K2"}, {"finnish": "järjestäjä / yleisö / katsoja / kävijä", "chinese": "组织者 / 观众听众 / 观看者 / 参观者", "english": "organizer / audience / spectator / visitor", "example": "Tapahtuman järjestäjät odottavat Senaatintorille valtavasti yleisöä.", "example_cn": "活动主办方预计参议院广场将迎来海量观众。", "tag": "SM3 K2"}, {"finnish": "kaupunginjohtaja / tuomiokirkko / patsas", "chinese": "市长 / 大教堂 / 雕像", "english": "mayor / cathedral / statue", "example": "Kaupunginjohtaja pitää puheen, ja Tuomiokirkon portaat on varattu yleisölle.", "example_cn": "市长将发表致辞，大教堂的台阶已为观众预留。", "tag": "SM3 K2"}, {"finnish": "valtavasti / kuka tahansa / ohikulkija", "chinese": "海量地非常多 / 任何人 / 路人", "english": "enormously / anyone / passerby", "example": "Rantalentopalloon voi osallistua kuka tahansa, ja ohikulkijat voivat kirjoittaa muistojaan.", "example_cn": "任何人都可以参加沙滩排球，路人也可以写下自己的回忆。", "tag": "SM3 K2"}, {"finnish": "lausua (1) runo / lava / näyttämö / katsomo", "chinese": "朗诵诗歌 / 舞台 / 剧场舞台 / 观众席", "english": "to recite a poem / stage / theater stage / auditorium", "example": "Puistossa lausutaan runoja ja Espan lavalla esitetään teatteria.", "example_cn": "公园里有人朗诵诗歌，埃斯帕舞台上正在上演戏剧。", "tag": "SM3 K2"}, {"finnish": "julkaista (3) / muuttua (1) / kotikulmilla", "chinese": "出版发表 / 变成改变 / 在家附近街区", "english": "to publish / to change into / in the neighborhood", "example": "Illalla torin lava muuttuu elokuvanäyttämöksi, ja ohjelmaa on myös kotikulmilla.", "example_cn": "晚上广场舞台会变成露天影院，家门口的街区也有活动。", "tag": "SM3 K2"}, {"finnish": "nykytaide / vapaa pääsy / tungos / teos", "chinese": "当代艺术 / 免费入场 / 拥挤人群 / 艺术作品", "english": "contemporary art / free entry / crowd / artwork", "example": "Museoon on tänään vapaa pääsy, joten saleissa on kova tungos.", "example_cn": "今天博物馆免费入场，所以展厅里非常拥挤。", "tag": "SM3 K2"}, {"finnish": "P + ärsyttää (1) / P + harmittaa (1) / P + raivostuttaa (1)", "chinese": "使……烦躁 / 使……懊恼 / 使……暴怒", "english": "to annoy / to vex / to infuriate", "example": "Mua ärsyttää tää tungos, ja mua harmittaa, etten löydä paikkaa.", "example_cn": "这拥挤的人群真让我心烦，找不到座位也让我很懊恼。", "tag": "SM3 K2"}, {"finnish": "P + kiinnostaa (1) / P + naurattaa (1) / P + itkettää (1)", "chinese": "使……感兴趣 / 使……发笑 / 使……想哭", "english": "to interest / to make laugh / to make cry", "example": "Mua kiinnostaa yläkerran näyttely, mutta tää hauska teos naurattaa mua.", "example_cn": "我对楼上的展览很感兴趣，而这件有趣的作品把我逗笑了。", "tag": "SM3 K2"}, {"finnish": "P + piristää (1) / P + nolottaa (1) / P + pelottaa (1)", "chinese": "使……振作 / 使……尴尬 / 使……害怕", "english": "to cheer up / to embarrass / to scare", "example": "Hyvä musiikki piristää minua aina, kun olen väsynyt.", "example_cn": "当我疲惫时，好音乐总能让我精神振作。", "tag": "SM3 K2"}, {"finnish": "olla tosissaan / ei ollenkaan / jotenkin", "chinese": "认真的说真的 / 根本不一点也不 / 不知怎么地", "english": "to be serious / not at all / somehow", "example": "Et voi olla tosissasi! Mä en ymmärrä nykytaidetta ollenkaan.", "example_cn": "你不是认真的吧！我根本看不懂当代艺术。", "tag": "SM3 K2"}, {"finnish": "panna (3) + maan/mään / sisältö / rumuus / lika", "chinese": "促使迫使 / 内容 / 丑陋 / 污垢灰尘", "english": "to make someone do / contents / ugliness / dirt", "example": "Tämä teos näyttää maailman rumuutta ja panee meidät ajattelemaan.", "example_cn": "这件作品展现了世界的丑陋，并促使我们思考。", "tag": "SM3 K2"}, {"finnish": "lipunmyynti / loppuunmyyty / ensi-ilta / väliaika", "chinese": "售票 / 售罄 / 首映首演 / 中场休息", "english": "ticket sales / sold out / premiere / intermission", "example": "Ensi-ilta oli loppuunmyyty, ja väliajalla joimme kahvia.", "example_cn": "首演场次全部售罄，中场休息时我们喝了咖啡。", "tag": "SM3 K2"}, {"finnish": "filmitähti / tekstitys / pääosa / sivuosa", "chinese": "电影明星 / 字幕 / 主角 / 副角配角", "english": "movie star / subtitles / leading role / supporting role", "example": "Suomessa ulkomaiset elokuvat tekstitetään, niitä ei dubata.", "example_cn": "在芬兰，外国电影都会配字幕，而不做配音。", "tag": "SM3 K2"}, {"finnish": "kapellimestari / solisti / muusikko / kitaristi", "chinese": "乐队指挥 / 独奏独唱者 / 音乐家 / 吉他手", "english": "conductor / soloist / musician / guitarist", "example": "Orkesterin kapellimestari ja viulusolisti saivat valtavat aplodit.", "example_cn": "乐队指挥和小提琴独奏家赢得了雷鸣般的掌声。", "tag": "SM3 K2"}, {"finnish": "ihailla (3) + P / taputtaa (1) / aplodit", "chinese": "钦佩赞赏 / 鼓掌 / 掌声", "english": "to admire / to clap / applause", "example": "Yleisö ihaili esitystä ja taputti innostuneesti.", "example_cn": "观众非常赞赏这场演出，并热情鼓掌。", "tag": "SM3 K2"}, {"finnish": "tehdä (2) vaikutus + ILL / ohjaaja / ohjata (4)", "chinese": "给……留下深刻印象 / 导演 / 执导", "english": "to make an impression on / director / to direct", "example": "Aki Kaurismäen ohjaama elokuva teki suuren vaikutuksen katsojiin.", "example_cn": "阿基·考里斯马基执导的电影给观众留下了深刻印象。", "tag": "SM3 K2"}, {"finnish": "romaani / novelli / sarjakuva / galleria", "chinese": "长篇小说 / 短篇小说 / 漫画 / 画廊美术馆", "english": "novel / short story / comic / gallery", "example": "Kirjailija julkaisi uuden romaanin syksyllä.", "example_cn": "作家在秋天出版了一部新的长篇小说。", "tag": "SM3 K2"}, {"finnish": "arvostelu / arvostella (3) / kriitikko", "chinese": "评论书评影评 / 评论评价 / 评论家", "english": "review / to review / critic", "example": "Kriitikot kirjoittivat elokuvasta erinomaiset arvostelut.", "example_cn": "影评人对这部电影给出了极高的评价。", "tag": "SM3 K2"}, {"finnish": "lama / irtisanoa (1) / menettää (1) / työttömyyskorvaus", "chinese": "经济萧条 / 解雇裁员 / 失去 / 失业救济金", "english": "recession / to lay off / to lose / unemployment benefit", "example": "1990-luvun laman aikana monet irtisanottiin ja he menettivät työnsä.", "example_cn": "1990年代经济萧条期间，许多人被裁员并失去了工作。", "tag": "SM3 K2"}, {"finnish": "menestys / palkittu / kamppailla (3) / kuukausikaupalla", "chinese": "成功 / 获奖的 / 抗争挣扎 / 连续数月", "english": "success / award-winning / to struggle / for months", "example": "Palkittu elokuva pyöri Ranskassa teattereissa kuukausikaupalla.", "example_cn": "这部获奖电影在法国影院连续上映了好几个月。", "tag": "SM3 K2"}, {"finnish": "pystyä (1) + ILL / nykyelämä / kivikausi / jääkausi", "chinese": "能够胜任 / 现代生活 / 石器时代 / 冰河时代", "english": "to be able to / modern life / Stone Age / Ice Age", "example": "Suomea alettiin asuttaa kivikaudella, kun jääkausi oli loppunut.", "example_cn": "冰河时代结束后，人们在石器时代开始在芬兰定居。", "tag": "SM3 K3"}, {"finnish": "asuttaa (1) / vähitellen / harvaan asuttu", "chinese": "定居拓居 / 逐渐地 / 地广人稀的", "english": "to populate-settle / gradually / sparsely populated", "example": "Rannikoille muutti vähitellen ihmisiä, mutta maa oli pitkään harvaan asuttu.", "example_cn": "人们逐渐迁往沿海地区，但这个国家长期以来地广人稀。", "tag": "SM3 K3"}, {"finnish": "metsästäjä / kalastaja / maanviljely", "chinese": "猎人 / 渔民 / 农业耕作", "english": "hunter / fisherman / agriculture", "example": "Ensimmäiset asukkaat olivat metsästäjiä ja kalastajia, myöhemmin alkoi maanviljely.", "example_cn": "最早的居民是猎人和渔民，后来才开始了农业耕作。", "tag": "SM3 K3"}, {"finnish": "hallitsija / valta / kääntyä (1) kristinuskoon", "chinese": "统治者 / 权力统治 / 皈依基督教", "english": "ruler / power-rule / to convert to Christianity", "example": "Ruotsin vallan aikana Suomessa käännyttiin kristinuskoon.", "example_cn": "在瑞典统治时期，芬兰皈依了基督教。", "tag": "SM3 K3"}, {"finnish": "kehittää (1) / kehittyä (1) / päättyä (1)", "chinese": "发展研发（及物）/ 发展（不及物）/ 结束终止", "english": "to develop (trans.) / to develop (intrans.) / to end", "example": "Mikael Agricola kehitti suomen kirjakielen 1500-luvulla.", "example_cn": "米卡埃尔·阿格里科拉在16世纪创立并发展了芬兰书面语。", "tag": "SM3 K3"}, {"finnish": "liittää (1) + ILL / hallinto / laki / perustuslaki", "chinese": "合并归入 / 行政管理 / 法律 / 宪法", "english": "to annex-join / administration / law / constitution", "example": "Vuonna 1809 Suomi liitettiin Venäjään, mutta Suomella oli oma hallinto ja omat lait.", "example_cn": "1809年芬兰被并入俄国，但芬兰保留了自己的行政机构和法律。", "tag": "SM3 K3"}, {"finnish": "vallita (5) / aate / voimakas / kansalliseepos", "chinese": "盛行统治 / 思潮理念 / 强大的 / 民族史诗", "english": "to prevail / ideology / strong / national epic", "example": "1800-luvulla vallitsi kansallisromanttinen aate, ja koottiin kansalliseepos Kalevala.", "example_cn": "19世纪民族浪漫主义思潮盛行，民族史诗《卡勒瓦拉》得以汇编。", "tag": "SM3 K3"}, {"finnish": "vallankumous / itsenäistyä (1) / sisällissota / tasavalta", "chinese": "革命 / 独立 / 内战 / 共和国", "english": "revolution / to become independent / civil war / republic", "example": "Suomi itsenäistyi vuonna 1917, ja vuonna 1919 siitä tuli tasavalta.", "example_cn": "芬兰于1917年独立，并于1919年成为共和国。", "tag": "SM3 K3"}, {"finnish": "talvisota / jatkosota / rauhansopimus / sotakorvaus", "chinese": "冬季战争 / 继续战争 / 和平条约 / 战争赔款", "english": "Winter War / Continuation War / peace treaty / war reparations", "example": "Sotien jälkeen Suomi joutui maksamaan korkeat sotakorvaukset.", "example_cn": "战后芬兰被迫支付了高额的战争赔款。", "tag": "SM3 K3"}, {"finnish": "joutua (1) + maan/mään / luovuttaa (1) / hyvinvointivaltio", "chinese": "不得不被迫 / 割让移交 / 福利国家", "english": "to end up having to / to cede / welfare state", "example": "Nykyisin Suomi on moderni eurooppalainen hyvinvointivaltio.", "example_cn": "如今芬兰是一个现代化的欧洲福利国家。", "tag": "SM3 K3"}, {"finnish": "yhteiskunta / kuningaskunta / valtionpäämies", "chinese": "社会 / 王国 / 国家元首", "english": "society / kingdom / head of state", "example": "Ruotsi on kuningaskunta, mutta Suomi on tasavalta.", "example_cn": "瑞典是王国，而芬兰是共和国。", "tag": "SM3 K3"}, {"finnish": "hallitus / ministeri / pääministeri", "chinese": "政府内阁 / 部长 / 总理", "english": "government / minister / prime minister", "example": "Hallituksessa on monta ministeriä, ja sitä johtaa pääministeri.", "example_cn": "政府内阁有多名部长，由总理领导。", "tag": "SM3 K3"}, {"finnish": "eduskunta / kansanedustaja / kunta", "chinese": "芬兰议会 / 国会议员 / 市镇", "english": "parliament / member of parliament / municipality", "example": "Suomen eduskunnassa on 200 kansanedustajaa.", "example_cn": "芬兰议会共有200名国会议员。", "tag": "SM3 K3"}, {"finnish": "politiikka / puolue / vaalit / äänestää (1) / äänioikeus", "chinese": "政治 / 政党 / 选举 / 投票 / 选举权", "english": "politics / party / elections / to vote / right to vote", "example": "Kaikilla 18 vuotta täyttäneillä kansalaisilla on äänioikeus vaaleissa.", "example_cn": "所有年满18岁的公民在选举中都享有投票权。", "tag": "SM3 K3"}, {"finnish": "kansalainen / väestö / julkiset palvelut", "chinese": "公民 / 人口 / 公共服务", "english": "citizen / population / public services", "example": "Julkiset palvelut ovat tärkeitä kaikille kansalaisille.", "example_cn": "公共服务对所有公民都很重要。", "tag": "SM3 K3"}, {"finnish": "pinta-ala / asukasluku / matkailukohde / vieraanvaraisuus", "chinese": "面积 / 人口数量 / 旅游胜地 / 好客热情", "english": "surface area / population / tourist destination / hospitality", "example": "Brasilia on suosittu matkailukohde, joka tunnetaan ihmisten vieraanvaraisuudesta.", "example_cn": "巴西是热门旅游目的地，以当地人的热情好客而闻名。", "tag": "SM3 K3"}, {"finnish": "siirtomaa / sademetsä / yhtenäinen / trooppinen", "chinese": "殖民地 / 雨林 / 连片的统一的 / 热带的", "english": "colony / rainforest / continuous / tropical", "example": "Amazonin sademetsä on maailman suurin yhtenäinen trooppinen metsäalue.", "example_cn": "亚马孙雨林是世界上最大的连片热带森林区。", "tag": "SM3 K3"}, {"finnish": "sijaita (5) / G + läpi / virrata (4) / jakaantua (1)", "chinese": "位于 / 穿过…… / 流淌 / 分化分成", "english": "to be located / through / to flow / to be divided", "example": "Sademetsän läpi virtaa maailman pisin joki Amazon.", "example_cn": "世界上最长的河流亚马孙河穿流过这片雨林。", "tag": "SM3 K3"}, {"finnish": "enemmistö / levitä (4) / tunnettu / kaikkialla", "chinese": "大多数 / 传播扩散 / 著名的 / 到处各地", "english": "majority / to spread / well-known / everywhere", "example": "Samba ja capoeira ovat levinneet Brasiliasta lähes kaikkialla maailmaan.", "example_cn": "桑巴舞和卡波耶拉战舞已从巴西传遍世界各地。", "tag": "SM3 K3"}, {"finnish": "muistua (1) mieleen / muistuttaa (1) + P + sta/stä", "chinese": "浮现在脑海想起 / 提醒某人某事", "english": "to come to mind / to remind someone of", "example": "Hyvä, että muistutit kuvan ottamisesta – muuten olisin unohtanut.", "example_cn": "幸好你提醒我拍照——不然我差点忘了。", "tag": "SM3 K4"}, {"finnish": "taatusti / olla vastassa / seura / uutinen", "chinese": "肯定无疑地 / 在……迎接 / 陪伴社交 / 消息新闻", "english": "for sure / to meet-greet / company / news", "example": "Kun palaat Suomeen, olen taatusti lentokentällä ajoissa vastassa!", "example_cn": "等你回芬兰时，我肯定准时去机场接你！", "tag": "SM3 K4"}, {"finnish": "olla myyty / pitää (1) + P + na/nä / sankari", "chinese": "被深深打动迷住 / 把……当作……看待 / 英雄", "english": "to be sold-charmed / to consider someone as / hero", "example": "Äiti oli ihan myyty lahjasta ja pitää sinua suurena sankarina.", "example_cn": "妈妈对礼物喜欢得不得了，还把你当成大英雄呢。", "tag": "SM3 K4"}, {"finnish": "kokata (4) / tulla (3) toisiin ajatuksiin / entisellään", "chinese": "做饭烹饪 / 改变主意 / 照旧如初", "english": "to cook / to change one's mind / as before", "example": "Äiti on tainnut tulla toisiin ajatuksiin miesten kokkaamisesta.", "example_cn": "关于男人下厨这件事，妈妈似乎已经改变主意了。", "tag": "SM3 K4"}, {"finnish": "pitkä viikonloppu / ennen kaikkea / luultavasti", "chinese": "长周末 / 首先最重要的是 / 很可能大概", "english": "long weekend / above all / probably", "example": "Ennen kaikkea on hauskaa viettää aikaa serkun kanssa pitkänä viikonloppuna.", "example_cn": "最重要的是能趁着长周末和表哥一起度过愉快时光。", "tag": "SM3 K4"}, {"finnish": "myöntää (1) / jatko / poliisilaitos / illansuu", "chinese": "批准授予 / 延续延期 / 警察局 / 傍晚时分", "english": "to grant / extension / police station / early evening", "example": "Toivottavasti oleskeluluvalleni on myönnetty jatkoa.", "example_cn": "希望我的居留许可已经获批延期。", "tag": "SM3 K4"}, {"finnish": "yllättyä (1) / kysellä (3) / puoliso", "chinese": "感到惊讶 / 询问打听 / 配偶", "english": "to be surprised / to ask around / spouse", "example": "Täti varmaan yllättyy, kun tarjoan hänelle suomalaista ruokaa.", "example_cn": "当我请姑妈吃芬兰菜时，她肯定会大吃一惊。", "tag": "SM3 K4"}, {"finnish": "ILL + mennessä / G + aikoihin / paikkeilla", "chinese": "在……截止之前 / 在……左右时间", "english": "by (deadline) / around (time)", "example": "Palaamme kotiin aamuun mennessä, ja syömme päivällistä viiden maissa.", "example_cn": "我们在天亮前回家，大约五点左右吃晚饭。", "tag": "SM3 K4"}, {"finnish": "STA/STÄ + lähtien / alkaen / saakka (asti)", "chinese": "自从……起 / 直到……为止", "english": "starting from / until", "example": "Minulla on ollut aamusta lähtien päänsärky, ja olen töissä iltaan saakka.", "example_cn": "我从早上起就一直头疼，今天要上班到晚上。", "tag": "SM3 K4"}, {"finnish": "anoa (1) / jättää (1) hakemus / arvioida (2)", "chinese": "申请（正式）/ 递交申请 / 评估预计", "english": "to apply for / to submit an application / to estimate", "example": "Olen anonut jatkoa oleskelulupaani ja jättänyt hakemuksen maaliskuussa.", "example_cn": "我申请了居留许可延期，并于三月份递交了申请表。", "tag": "SM3 K4"}, {"finnish": "toistaiseksi / tiedustella (3) / mahdollisesti", "chinese": "目前暂且 / 查询询问 / 可能或许", "english": "so far-for now / to inquire / possibly", "example": "Toistaiseksi en ole saanut päätöstä, joten tiedustelen, onko se jo tehty.", "example_cn": "目前我还没有收到决定，因此特来询问是否已经审批完成。", "tag": "SM3 K4"}, {"finnish": "pahoitella (3) + P / viivästyminen / käsitellä (3)", "chinese": "对……表示歉意 / 延误延迟 / 处理审批", "english": "to apologize for / delay / to process", "example": "Pahoittelemme päätöksenne viivästymistä; hakemus käsitellään tämän kuun aikana.", "example_cn": "对于您审批结果的延误我们深表歉意；申请将在本月内处理完毕。", "tag": "SM3 K4"}, {"finnish": "kirjeitse / puhelimitse / panna (3) vireille", "chinese": "通过信件 / 通过电话 / 正式启动立案", "english": "by letter / by phone / to initiate-file", "example": "Voitte tiedustella asiaa puhelimitse, ja kutsu saapuu teille kirjeitse.", "example_cn": "您可以通过电话咨询此事，通知函将以信件形式寄给您。", "tag": "SM3 K4"}, {"finnish": "sähköinen asiointipalvelu / kirjautua (1) / valikko", "chinese": "电子政务服务 / 登录 / 菜单", "english": "e-service / to log in / menu", "example": "Kirjautukaa sähköiseen asiointipalveluun ja valitkaa valikosta Oma hakemus.", "example_cn": "请登录电子政务服务平台，然后在菜单中选择“我的申请”。", "tag": "SM3 K4"}, {"finnish": "salaisuus / ruskettunut / hyväntuulinen", "chinese": "秘密 / 晒成小麦色的 / 心情愉快的", "english": "secret / tanned / in a good mood", "example": "Pedro palaa Brasiliasta ruskettuneena ja hyväntuulisena.", "example_cn": "佩德罗晒得黑黝黝、心情愉快地从巴西回来了。", "tag": "SM3 K5"}, {"finnish": "keskeyttää (1) opinnot / ryhtyä (1) + ksi / höpistä (3)", "chinese": "中断学业 / 开始从事成为 / 胡说瞎聊", "english": "to interrupt studies / to become-start / to babble", "example": "Oletko päättänyt keskeyttää opinnot ja ryhtyä kirjailijaksi? – Mitä sä höpiset!", "example_cn": "你决定休学去当自由作家了吗？——你胡说什么呢！", "tag": "SM3 K5"}, {"finnish": "tyytyväinen + ILL / nimittäin / olla raskaana", "chinese": "对……满意 / 因为要知道 / 怀孕", "english": "satisfied with / namely-you see / to be pregnant", "example": "Susta tulee nimittäin isä! Mä oon raskaana.", "example_cn": "因为你要当爸爸啦！我怀孕了。", "tag": "SM3 K5"}, {"finnish": "neuvolakäynti / laskettu aika / hämmentynyt", "chinese": "母婴保健站就诊 / 预产期 / 困惑茫然的", "english": "maternity clinic visit / due date / confused", "example": "Varasin ensimmäisen neuvolakäynnin, ja laskettu aika on helmikuussa.", "example_cn": "我预约了第一次母婴保健站检查，预产期在二月份。", "tag": "SM3 K5"}, {"finnish": "uskomaton / sopeutua (1) + ILL / huolestuttaa (1)", "chinese": "难以置信的 / 适应 / 使担忧", "english": "unbelievable / to adapt to / to worry", "example": "Hanna on ehtinyt sopeutua ajatukseen, mutta raskaus vähän huolestuttaa häntä.", "example_cn": "汉娜已经适应了这个想法，但怀孕过程还是让她有点担心。", "tag": "SM3 K5"}, {"finnish": "raskaus / edetä (6) / odotus / ultraäänikuva", "chinese": "妊娠怀孕 / 进展 / 孕期期待 / B超照片", "english": "pregnancy / to progress / expectation / ultrasound image", "example": "He yllättävät vanhempansa lähettämällä ultraäänikuvan vauvasta syksyllä.", "example_cn": "他们打算秋天寄出宝宝的B超照片，给父母一个惊喜。", "tag": "SM3 K5"}, {"finnish": "tulla (3) raskaaksi / synnyttää (1) / synnytys / syntymä", "chinese": "受孕 / 分娩生产 / 分娩 / 出生", "english": "to get pregnant / to give birth / childbirth / birth", "example": "Suomalainen nainen saa ensimmäisen lapsensa keskimäärin 28,5-vuotiaana.", "example_cn": "芬兰女性生育第一个孩子的平均年龄为28.5岁。", "tag": "SM3 K5"}, {"finnish": "äitiysvapaa / isyysvapaa / perhevapaa", "chinese": "产假 / 陪产假 / 育儿假", "english": "maternity leave / paternity leave / family leave", "example": "Sekä äiti että isä voivat pitää perhevapaata vauvan syntymän jälkeen.", "example_cn": "宝宝出生后，父母双方都可以休家庭育儿假。", "tag": "SM3 K5"}, {"finnish": "äitiysraha / kotihoidontuki / lapsilisä", "chinese": "生育津贴 / 居家育儿补贴 / 儿童津贴", "english": "maternity allowance / home care allowance / child benefit", "example": "Kela maksaa perheille lapsilisää ja kotihoidontukea.", "example_cn": "芬兰社会保障局（Kela）向家庭发放儿童津贴和居家育儿补贴。", "tag": "SM3 K5"}, {"finnish": "vanhemmuus / yksinhuoltaja / huoltaja / nimiäiset", "chinese": "父母身份育儿 / 单亲家长 / 监护人 / 命名礼", "english": "parenthood / single parent / guardian / naming ceremony", "example": "Avioeron jälkeen molemmat vanhemmat pysyvät yleensä lasten huoltajina.", "example_cn": "离婚后，父母双方通常仍共同担任孩子的监护人。", "tag": "SM3 K5"}, {"finnish": "hämmästynyt / järkyttynyt / pelästynyt / helpottunut", "chinese": "惊讶的 / 震惊的 / 受惊的 / 如释重负的", "english": "amazed / shocked / frightened / relieved", "example": "Olin todella helpottunut, kun kuulin, että kaikki oli hyvin.", "example_cn": "听说一切平安时，我真是如释重负。", "tag": "SM3 K5"}, {"finnish": "tilasto / neljännes / yksinasuva / osuus / tasaisesti", "chinese": "统计数据 / 四分之一 / 独居者 / 比例份额 / 平稳地", "english": "statistic / quarter / person living alone / share / steadily", "example": "Noin neljännes suomalaisista asuu yksin, ja yksinasuvien osuus on kasvanut tasaisesti.", "example_cn": "大约四分之一的芬兰人独居，且独居者的比例一直在平稳增长。", "tag": "SM3 K5"}, {"finnish": "keskimäärin / keski-ikä / vuosi vuodelta / yhä", "chinese": "平均 / 平均年龄 / 年复一年 / 愈发越来越", "english": "on average / average age / year by year / increasingly", "example": "Naimisiin mennään vuosi vuodelta yhä vanhempina.", "example_cn": "人们结婚的年龄年复一年变得越来越晚。", "tag": "SM3 K5"}, {"finnish": "lapsiluku / avioero / varsin / pysyä (1) + na/nä", "chinese": "子女数量 / 离婚 / 相当颇为 / 保持为……", "english": "number of children / divorce / quite / to remain as", "example": "Perheen keskimääräinen lapsiluku on 1,8, ja avioerot ovat varsin yleisiä.", "example_cn": "家庭平均子女数为1.8个，离婚现象也相当普遍。", "tag": "SM3 K5"}, {"finnish": "kummallinen / eksoottinen / tulija / Eiks vaan?", "chinese": "奇怪古怪的 / 异国情调的 / 新来者 / 不是吗？", "english": "strange / exotic / newcomer / Isn't it?", "example": "Saunominen kuulosti aluksi eksoottiselta, mutta siihen tottuu, eiks vaan?", "example_cn": "蒸桑拿一开始听起来很有异国情调，但慢慢就习惯了，不是吗？", "tag": "SM3 K6"}, {"finnish": "P + ihmetyttää (1) / sattumalta / tervehtiminen", "chinese": "使……感到诧异 / 偶然碰巧 / 打招呼问候", "english": "to puzzle / by chance / greeting", "example": "Mua ihmetyttää, miksi naapuri ei koskaan tule samaan hissiin.", "example_cn": "我很纳闷为什么邻居从来不和我坐同一部电梯。", "tag": "SM3 K6"}, {"finnish": "vältellä (3) + P / olla tekemisissä + G + kanssa", "chinese": "回避躲避 / 与……打交道往来", "english": "to avoid / to be in contact with", "example": "Monet eivät halua olla missään tekemisissä saman talon asukkaiden kanssa.", "example_cn": "很多人不想和同一栋楼的住户有任何往来。", "tag": "SM3 K6"}, {"finnish": "kuvitella (3) / epäillä (3) / taka-ajatus", "chinese": "想象设想 / 怀疑 / 背后的动机企图", "english": "to imagine / to suspect / ulterior motive", "example": "Epäilin aluksi, että naapureilla olisi jotain taka-ajatuksia.", "example_cn": "起初我还怀疑邻居们是不是有什么别的企图。", "tag": "SM3 K6"}, {"finnish": "olla tapana / vaihtaa (1) pari sanaa / huomaavainen", "chinese": "有……的习惯 / 聊几句 / 体贴周到的", "english": "to be customary / to exchange a few words / considerate", "example": "Suomessa pidetään joskus huomaavaisena antaa ihmisten olla rauhassa.", "example_cn": "在芬兰，让别人安静独处有时被视为一种体贴。", "tag": "SM3 K6"}, {"finnish": "toisenlainen / rupatella (3) / humalainen / omituinen", "chinese": "另一种不同的 / 闲聊拉家常 / 醉酒的 / 怪异的", "english": "different / to chat / drunk / weird", "example": "Itä-Suomessa rupatellaan tuntemattomienkin kanssa ilman, että pidetään omituisena.", "example_cn": "在芬兰东部，人们甚至会和陌生人闲聊，也不会被当成怪人。", "tag": "SM3 K6"}, {"finnish": "pääkaupunkiseutu / Ei sitä lasketa. / tehdä (2) hyvää", "chinese": "首都圈地区 / 那不算数 / 有好处有益", "english": "capital region / That doesn't count. / to do good", "example": "Tekisi ihan hyvää vaihtaa välillä maisemaa pääkaupunkiseudulta.", "example_cn": "偶尔离开首都圈换换风景其实挺好的。", "tag": "SM3 K6"}, {"finnish": "kumpi / mieluummin / ei ikinä / ei kumpikaan", "chinese": "哪一个（两者中）/ 宁愿更喜欢 / 绝不从不 / 两者都不", "english": "which of the two / rather / never / neither", "example": "Kumpaan kaupunkiin muuttaisit mieluummin? – En kumpaankaan!", "example_cn": "你更愿意搬去哪座城市？——哪座都不去！", "tag": "SM3 K6"}, {"finnish": "epäkohtelias / itsekäs / sulkeutunut / rehellinen", "chinese": "不礼貌的 / 自私的 / 封闭内向的 / 诚实的", "english": "impolite / selfish / reserved / honest", "example": "Hiljainen ihminen ei ole epäkohtelias, vaan ehkä vain ujo tai sulkeutunut.", "example_cn": "沉默寡言的人并不是不礼貌，也许只是害羞或内向。", "tag": "SM3 K6"}, {"finnish": "kireä / ärsyttävä / arka / persoonallinen", "chinese": "紧绷紧张的 / 惹人烦的 / 胆怯怕生的 / 有个性的", "english": "tense / irritating / timid / distinctive", "example": "Hän on rohkea ja persoonallinen taiteilija, ei yhtään arka.", "example_cn": "她是一位勇敢且极具个性的艺术家，一点也不胆怯。", "tag": "SM3 K6"}, {"finnish": "Älä muuta sano! / Höpö höpö! / Älä nyt viitsi!", "chinese": "可不是嘛！/ 胡说八道！/ 别闹了算了吧！", "english": "Tell me about it! / Nonsense! / Come on, stop it!", "example": "Onpa tänään kaunis ilma! – Älä muuta sano!", "example_cn": "今天天气真好啊！——可不是嘛！", "tag": "SM3 K6"}, {"finnish": "pääaine / esikoisromaani / kuvailla (3) + P / palkinto", "chinese": "主修专业 / 处女作长篇小说 / 描述刻画 / 奖项", "english": "major subject / debut novel / to describe / prize", "example": "Kirjailija kuvailee esikoisromaanissaan kahden kulttuurin välissä kasvamista.", "example_cn": "作家在她的处女作小说中描绘了在两种文化之间成长的经历。", "tag": "SM3 K6"}, {"finnish": "huvittava / P + huvittaa (1) / harvassa", "chinese": "滑稽可笑的 / 使……有兴致 / 稀少罕见的", "english": "amusing / to feel like doing / sparse-few", "example": "Suomessa aikuiset eivät hymyile, jos heitä ei huvita hymyillä.", "example_cn": "在芬兰，如果成年人不想笑，就不会勉强微笑。", "tag": "SM3 K6"}, {"finnish": "siemen / vihje / asento / tinkiä (1)", "chinese": "种子 / 线索提示 / 姿势位置 / 讨价还价", "english": "seed / hint / position / to bargain", "example": "Tavarataloissa ei tingitä, ja kaikki kadut on merkitty karttaan.", "example_cn": "百货商场里不讨价还价，而且所有街道都标注在地图上。", "tag": "SM3 K6"}, {"finnish": "piinallinen / pahaenteinen / kerta kaikkiaan", "chinese": "折磨人的难受的 / 不祥的 / 彻底简直", "english": "agonizing / ominous / simply-altogether", "example": "Mustat pilvet olisivat kerääntyneet taivaalle kerta kaikkiaan.", "example_cn": "乌云简直会彻底聚集在天空中。", "tag": "SM3 K6"}, {"finnish": "lakata (4) + masta/mästä / pöly / pitää (1) esillä / omatunto", "chinese": "停止做某事 / 灰尘 / 摆在明面上 / 良心", "english": "to stop doing / dust / to keep on display / conscience", "example": "Pienet esineet keräävät pölyä, mutta minulle tuli huono omatunto.", "example_cn": "小摆件容易落灰，但把它们收起来又让我感到良心不安。", "tag": "SM3 K6"}, {"finnish": "(pölyn)imuri / koota (4) / kokoaminen / tehokas", "chinese": "吸尘器 / 组装 / 组装过程 / 高效强劲的", "english": "vacuum cleaner / to assemble / assembly / efficient", "example": "Tuula lähtee ostamaan uutta pölynimuria, ja Lauri kokoaa kirjahyllyn.", "example_cn": "图拉去买新吸尘器，劳里趁这会儿组装书架。", "tag": "SM3 K7"}, {"finnish": "korkealaatuinen / testivoittaja / kuluttajakysely", "chinese": "高品质的 / 测评冠军 / 消费者调查", "english": "high-quality / test winner / consumer survey", "example": "Monet malleistamme ovat testivoittajia laajoissa kuluttajakyselyissä.", "example_cn": "我们的许多型号都在大型消费者调查中获得了测评冠军。", "tag": "SM3 K7"}, {"finnish": "alhainen / kiinnittää (1) huomiota / ilmavirtaus", "chinese": "低廉的低下的 / 关注注意 / 气流量", "english": "low / to pay attention to / airflow", "example": "Suunnittelussa on kiinnitetty erityistä huomiota alhaiseen energiankulutukseen.", "example_cn": "设计中特别注重降低能源消耗。", "tag": "SM3 K7"}, {"finnish": "imeä (1) / suodattaa (1) / tuhlata (4) / huippulaatu", "chinese": "吸吮吸入 / 过滤 / 浪费 / 顶尖品质", "english": "to suck / to filter / to waste / top quality", "example": "Imuri imee ja suodattaa 55 litraa ilmaa sekunnissa tuhlaamatta energiaa.", "example_cn": "这款吸尘器每秒吸入并过滤55升空气，同时绝不浪费能源。", "tag": "SM3 K7"}, {"finnish": "asiakastyytyväisyystakuu / 30 päivän sisällä", "chinese": "客户满意保证 / 30天之内", "english": "customer satisfaction guarantee / within 30 days", "example": "Sinulla on oikeus palauttaa tuote ja saada rahasi takaisin 30 päivän sisällä.", "example_cn": "你有权在30天内退货并获得全额退款。", "tag": "SM3 K7"}, {"finnish": "kaivaa (1) / ottaa (1) esille / päätylauta / kannatin", "chinese": "翻找拿出 / 取出 / 侧板端板 / 托架支撑件", "english": "to dig out / to take out / end board / bracket", "example": "Ota esille kaikki osat pakkauksesta ja aseta päätylaudat lattialle.", "example_cn": "从包装中取出所有零件，将两块侧板平放在地板上。", "tag": "SM3 K7"}, {"finnish": "kiinnittää (1) / toisin päin / taustalevy / paikoilleen", "chinese": "固定安装 / 反向倒过来 / 背板 / 放到原位", "english": "to attach / upside down-reversed / back panel / into place", "example": "Käännä kirjahylly toisin päin ja naulaa taustalevy paikoilleen.", "example_cn": "将书架翻过来，把背板用钉子固定到位。", "tag": "SM3 K7"}, {"finnish": "nostaa (1) pystyyn / P + vasten / suositella (3)", "chinese": "竖起来 / 靠着…… / 推荐建议", "english": "to lift upright / against / to recommend", "example": "Nosta kirjahylly pystyyn seinää vasten ja kiinnitä se seinään.", "example_cn": "将书架竖立靠墙，并将其固定在墙面上。", "tag": "SM3 K7"}, {"finnish": "ruuvimeisseli / ruuvi / mutteri / pultti / vasara / naula", "chinese": "螺丝刀 / 螺丝 / 螺母 / 螺栓 / 锤子 / 钉子", "english": "screwdriver / screw / nut / bolt / hammer / nail", "example": "Kiinnitä hyllyt ruuveilla ja ruuvimeisselillä, ja naulaa tausta vasaralla.", "example_cn": "用螺丝刀和螺丝固定层板，再用锤子钉好背板。", "tag": "SM3 K7"}, {"finnish": "saha / pora / mitta / sakset / puukko", "chinese": "锯子 / 电钻 / 卷尺 / 剪刀 / 芬兰户外小刀", "english": "saw / drill / measuring tape / scissors / sheath knife", "example": "Poraa reikää varten tarvitaan pora, ja korkeus mitataan mitalla.", "example_cn": "钻孔需要电钻，高度则用卷尺测量。", "tag": "SM3 K7"}, {"finnish": "tapetti / maalata (4) / liimata (4) / asentaa (1)", "chinese": "壁纸 / 油漆粉刷 / 粘贴 / 安装", "english": "wallpaper / to paint / to glue / to install", "example": "Remontissa seinät maalataan tai tapetoidaan ja uudet laitteet asennetaan.", "example_cn": "装修时墙壁会被粉刷或贴上壁纸，并安装新设备。", "tag": "SM3 K7"}, {"finnish": "ehjä / vika / korjaus / virta / epäkunnossa", "chinese": "完好无损的 / 故障毛病 / 修理 / 电源电流 / 发生故障坏了", "english": "intact / fault / repair / power / out of order", "example": "Laite on epäkunnossa eikä siihen tule virtaa, joten se viedään huoltoon.", "example_cn": "设备出了故障且无法通电，因此需要送去维修。", "tag": "SM3 K7"}, {"finnish": "moitteettomasti / toteuttaa (1) / täydellisesti / hyve", "chinese": "无可挑剔地 / 实现履行 / 完美地 / 美德优点", "english": "flawlessly / to fulfill / perfectly / virtue", "example": "Kodinkoneet ovat toimineet moitteettomasti ja toteuttaneet omaa hyvettään.", "example_cn": "家用电器一直运转得无可挑剔，完美履行了各自的职责。", "tag": "SM3 K7"}, {"finnish": "kiitettävästi / paahtaa (1) / mainiosti / piipata (4)", "chinese": "优秀地 / 烘烤 / 极好地 / 发出嘀嘀声", "english": "laudably / to toast / splendidly / to beep", "example": "Leivänpaahdin paahtaa tasaisesti ja mikroaaltouuni piippaa, kun aika on täysi.", "example_cn": "烤面包机烘烤均匀，微波炉时间一到就会发出嘀嘀声。", "tag": "SM3 K7"}, {"finnish": "huolehtia (1) + sta/stä / sen verran / varakas / nurkka", "chinese": "照料操心 / 那么多相当 / 富裕的 / 角落", "english": "to look after / enough-so much / wealthy / corner", "example": "Ihmisten tulee olla sen verran varakkaita, ettei minun tarvitse lainata rahaa.", "example_cn": "人们应该足够富裕，这样我就不用借钱给他们了。", "tag": "SM3 K7"}, {"finnish": "pitkäveteinen / lyhytjännitteinen / lempeä / herkkä / luja", "chinese": "冗长乏味的 / 缺乏耐心的 / 温和的 / 敏感细腻的 / 坚定的", "english": "tedious / impatient / gentle / sensitive / firm", "example": "Hyvä ystävä on voimakas mutta lempeä, herkkä mutta luja.", "example_cn": "好朋友应当强大而又温和，细腻而又坚定。", "tag": "SM3 K7"}, {"finnish": "tasapainoinen / työteliäs / lahjakas / vaatimaton / hillitty", "chinese": "心态平和均衡的 / 勤劳的 / 有才华的 / 谦虚的 / 克制沉稳的", "english": "balanced / industrious / talented / modest / restrained", "example": "Hän on lahjakas mutta vaatimaton taiteilija.", "example_cn": "她是一位才华横溢而又谦逊低调的艺术家。", "tag": "SM3 K7"}, {"finnish": "ihanne / majailla (3) / ihmissuhde / kokoelma", "chinese": "理想标准 / 居住栖身 / 人际关系 / 选集收藏", "english": "ideal / to dwell / human relationship / collection", "example": "Koska ihmisihanteeni on korkea, asunnossani majailee enemmän koneita kuin ihmisiä.", "example_cn": "因为我对人的理想标准太高，我家里住的机器比人还多。", "tag": "SM3 K7"}, {"finnish": "rankka / treenit / olla poikki / kova laji", "chinese": "艰苦繁重的 / 训练 / 累垮了筋疲力尽 / 高强度项目", "english": "tough / training / exhausted / demanding sport", "example": "Olipa rankat treenit! Mä oon ihan poikki, salibandy on kova laji.", "example_cn": "训练太虐了！我都累垮了，地板球真是一项高强度运动。", "tag": "SM3 K8"}, {"finnish": "turnaus / loppuottelu / surkea / aito / supertähti", "chinese": "锦标赛 / 决赛 / 糟糕蹩脚的 / 真正的地道的 / 超级巨星", "english": "tournament / final match / lousy / genuine / superstar", "example": "Jari Litmanen on aito suomalainen jalkapallon supertähti.", "example_cn": "亚里·利特马宁是地地道道的芬兰足球超级巨星。", "tag": "SM3 K8"}, {"finnish": "lukema / hyökkääjä / puolustaja / maalivahti", "chinese": "比分读数 / 前锋 / 后卫 / 守门员", "english": "score / forward / defender / goalkeeper", "example": "Loppuottelu päättyi lukemiin 4–1, ja hyökkääjä laukaisi kolme maalia.", "example_cn": "决赛以4比1结束，前锋射进了三个球。", "tag": "SM3 K8"}, {"finnish": "laukaista (3) / maali / viedä (2) johtoon / tasoittaa (1)", "chinese": "射门发射 / 进球球门 / 率队领先 / 扳平比分", "english": "to shoot / goal / to take the lead / to equalize", "example": "Hyökkääjä vei joukkueensa johtoon, mutta pian vastustaja tasoitti tilanteen.", "example_cn": "前锋率队取得领先，但很快对手就扳平了比分。", "tag": "SM3 K8"}, {"finnish": "tilanne / puoliaika / maalitykki / peräkkäin", "chinese": "局势比分 / 半场 / 射手王 / 连续地", "english": "situation-score / half-time / goal scorer / in a row", "example": "Toisella puoliajalla joukkueen maalitykki teki kolme maalia melkein peräkkäin.", "example_cn": "下半场球队的射手王几乎连续攻入三球。", "tag": "SM3 K8"}, {"finnish": "kuitata (4) / hullaantunut / SM-kisat", "chinese": "拿下赢得 / 狂热的欣喜若狂的 / 芬兰全国锦标赛", "english": "to clinch-win / ecstatic / Finnish Championships", "example": "Kun joukkue kuittasi turnauksen voiton, yleisö oli hullaantuneissa tunnelmissa.", "example_cn": "当球队拿下锦标赛冠军时，全场观众陷入狂喜。", "tag": "SM3 K8"}, {"finnish": "kärkitulos / keihäs / henkilökohtainen ennätys", "chinese": "最佳成绩 / 标枪 / 个人纪录", "english": "top result / javelin / personal best", "example": "Keihäs lensi 89,90 metriä, mikä oli kauden kotimainen kärkitulos ja oma ennätys.", "example_cn": "标枪飞出了89.90米，创下了本赛季国内最佳成绩和个人纪录。", "tag": "SM3 K8"}, {"finnish": "kulta / hopea / pronssi / mitali / sija", "chinese": "金牌 / 银牌 / 铜牌 / 奖牌 / 名次", "english": "gold / silver / bronze / medal / rank-place", "example": "Voittaja sai kultaa, toiseksi tullut hopeaa ja kolmas pronssia.", "example_cn": "冠军获得金牌，亚军获得银牌，季军获得铜牌。", "tag": "SM3 K8"}, {"finnish": "kausi / kommentoida (2) / harvasanainen / piste / osakilpailu", "chinese": "赛季 / 评论 / 寡言少语的 / 积分得分 / 分站赛", "english": "season / to comment / taciturn / point / race-stage", "example": "Kuljettaja on pistetilastossa viidentenä ennen seuraavaa osakilpailua.", "example_cn": "在下一站分站赛之前，车手目前在积分榜上排名第五。", "tag": "SM3 K8"}, {"finnish": "kuntoilu / huippu-urheilu / hävitä (4) / häviö", "chinese": "健身锻炼 / 竞技体育 / 输掉失败 / 失利", "english": "fitness exercise / top-level sports / to lose / loss", "example": "Huippu-urheilussa joskus voitetaan ja joskus hävitään.", "example_cn": "在竞技体育中，有时会赢，有时也会输。", "tag": "SM3 K8"}, {"finnish": "tasapeli / valmentaja / erotuomari / vastustaja / kannattaja", "chinese": "平局 / 教练 / 裁判 / 对手 / 支持者球迷", "english": "draw-tie / coach / referee / opponent / supporter", "example": "Ottelu päättyi tasapeliin, ja molempien joukkueiden kannattajat hurrasivat.", "example_cn": "比赛以平局收场，两队球迷都欢呼起来。", "tag": "SM3 K8"}, {"finnish": "kaikkien aikojen / lempinimi / loukkaantuminen", "chinese": "有史以来 / 绰号外号 / 受伤伤病", "english": "of all time / nickname / injury", "example": "Litmasta pidetään Suomen kaikkien aikojen parhaana jalkapalloilijana.", "example_cn": "利特马宁被公认为芬兰有史以来最伟大的足球运动员。", "tag": "SM3 K8"}, {"finnish": "suhtautua (1) + ILL / intohimoisesti / maajoukkue", "chinese": "对待…… / 充满激情地 / 国家队", "english": "to have an attitude towards / passionately / national team", "example": "Hän suhtautui pelaamiseen intohimoisesti ja pelasi maajoukkueessa jo 18-vuotiaana.", "example_cn": "他对踢球充满热情，18岁时就入选了国家队。", "tag": "SM3 K8"}, {"finnish": "herättää (1) huomiota / pelisilmä / maalintekijä", "chinese": "引起关注 / 球场视野大局观 / 得分手", "english": "to attract attention / vision for the game / goalscorer", "example": "Litmanen herätti huomiota erinomaisella pelitekniikallaan ja pelisilmällään.", "example_cn": "利特马宁凭借出色的球技和球场大局观引起了广泛关注。", "tag": "SM3 K8"}, {"finnish": "kykyjenetsijä / ura / avainpelaaja / mestaruus", "chinese": "球探 / 职业生涯 / 核心主力球员 / 冠军头衔", "english": "talent scout / career / key player / championship", "example": "Hän oli Ajaxin avainpelaajia, kun seura voitti Mestarien liigan mestaruuden.", "example_cn": "当俱乐部夺得欧冠冠军时，他是阿贾克斯队的核心主力之一。", "tag": "SM3 K8"}, {"finnish": "suurlähettiläs / suosio / pystyttää (1) + MIHIN", "chinese": "大使 / 受欢迎程度人气 / 竖立建造", "english": "ambassador / popularity / to erect-build", "example": "Vuonna 2010 Lahteen pystytettiin Jari Litmasta esittävä patsas.", "example_cn": "2010年，拉赫蒂市竖立了一座亚里·利特马宁的雕像。", "tag": "SM3 K8"}];
     const STORAGE_KEY = "suomiflash_sm1_v1";
+    const GOOD_LADDER = [1, 3, 8, 20, 45];
+    const DAY_RESET_HOUR = 4; // 凌晨 04:00:00 算新的一天
+    const CLOZE_MIN_INTERVAL = 8; // >= 8天触发例句动词挖空
+    const SESSION_MAX_REVIEWS = 15; // 每轮最多 15 个到期复习词
+    const SESSION_MAX_NEW = 8;      // 每轮最多 8 个新词（合计 23 词）
+    const PHASE1_SECONDS = 25 * 60;
+    const PHASE2_SECONDS = 3 * 60;
+    const PHASE3_SECONDS = 2 * 60;
 
     let state = {
       cards: [],
@@ -881,10 +1107,48 @@
       direction: "fi-cn",
       rate: 1.0,
       autoSpeak: true,
+      blindListening: false,
+      peekSpelling: false,
       flipped: false,
       practiceAhead: false,
-      currentCardId: null
+      currentCardId: null,
+      // 25 + 3 + 2 学习闭环状态
+      phase: "active_25m", // 'active_25m' | 'drill_3m' | 'rest_2m' | 'completed'
+      sessionQueueIds: [],
+      retryReadyAt: {},    // cardId -> timestamp (1分钟重来在当次循环重现)
+      errorPoolIds: [],    // 3分钟错词快闪池
+      sessionStats: {},    // cardId -> { againCount, hardCount, score }
+      phaseRemainingSec: PHASE1_SECONDS,
+      rhythmPaused: false,
+      restRemainingSec: PHASE3_SECONDS,
+      restRunning: false
     };
+
+    let rhythmIntervalId = null;
+    let restIntervalId = null;
+
+    /**
+     * 按“学习日凌晨 04:00:00”对齐跨天到期时间戳
+     */
+    function alignToNextLearningDay(baseTimestamp = Date.now(), addDays = 1) {
+      const shifted = new Date(baseTimestamp - DAY_RESET_HOUR * 3600 * 1000);
+      shifted.setHours(0, 0, 0, 0);
+      shifted.setDate(shifted.getDate() + addDays);
+      return shifted.getTime() + DAY_RESET_HOUR * 3600 * 1000;
+    }
+
+    function inferStepFromInterval(interval) {
+      if (!interval || interval < 1) return 0;
+      if (interval >= 45) return 5;
+      if (interval >= 20) return 4;
+      if (interval >= 8) return 3;
+      if (interval >= 3) return 2;
+      return 1;
+    }
+
+    function isNewOrLearningCard(card) {
+      return (card.reps || 0) === 0 || (card.interval || 0) < 1;
+    }
 
     function generateTouchIcon() {
       try {
@@ -914,7 +1178,27 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 2200);
+      el._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function playGentleChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(396, ctx.currentTime + 1.4);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.8);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.85);
+      } catch (e) {}
     }
 
     function loadData() {
@@ -928,6 +1212,14 @@
           if (Array.isArray(parsed)) {
             parsed.forEach(c => {
               if (c && c.finnish) {
+                if (typeof c.step !== "number") {
+                  c.step = inferStepFromInterval(c.interval || 0);
+                  migrated = true;
+                }
+                if (typeof c.lapses !== "number") {
+                  c.lapses = 0;
+                  migrated = true;
+                }
                 map.set(c.finnish.trim().toLowerCase(), c);
               }
             });
@@ -954,6 +1246,8 @@
             example_cn: item.example_cn || "",
             tag: item.tag || "SM1 K1",
             reps: 0,
+            step: 0,
+            lapses: 0,
             interval: 0,
             ease: 2.5,
             due: 0
@@ -991,10 +1285,25 @@
       } catch (err) {}
     }
 
+    function toggleBlindListening() {
+      state.blindListening = !state.blindListening;
+      state.peekSpelling = false;
+      document.getElementById("blind-btn").classList.toggle("active", state.blindListening);
+      showToast(state.blindListening ? "已开启盲听优先（正面隐藏拼写）" : "已关闭盲听模式");
+      renderStudy();
+    }
+
+    function peekCardSpelling(e) {
+      if (e) e.stopPropagation();
+      state.peekSpelling = true;
+      renderStudy();
+    }
+
     function toggleDirection() {
       state.direction = state.direction === "fi-cn" ? "cn-fi" : "fi-cn";
       document.getElementById("dir-btn").textContent = state.direction === "fi-cn" ? "芬 → 中" : "中 → 芬";
       state.flipped = false;
+      state.peekSpelling = false;
       renderStudy();
     }
 
@@ -1050,73 +1359,397 @@
       return cardTag === selectedTag;
     }
 
-    function getStudyPool() {
+    /**
+     * 老词（>= 8天）自动例句动词/目标词挖空（兼容芬兰语词尾变位及常见辅音强弱变化）
+     */
+    function maskExampleSentence(sentence, targetWord) {
+      if (!sentence) return "";
+      if (/\{\{.+?\}\}/.test(sentence)) {
+        return sentence.replace(/\{\{.+?\}\}/g, '<span class="cloze-blank">______</span>');
+      }
+      if (!targetWord) return sentence;
+
+      const cleanedTarget = targetWord
+        .replace(/\([0-9]+\)/g, " ")
+        .replace(/\+\s*[A-Za-zäöåÄÖÅ\/-]+/g, " ")
+        .replace(/\(=[^)]+\)/g, " ");
+
+      const rawTokens = cleanedTarget
+        .split(/[,;/\s]+/)
+        .map(w => w.replace(/[^a-zA-ZäöåÄÖÅ-]/g, "").trim().toLowerCase())
+        .filter(w => w.length >= 3 && !["olla", "ett", "kun", "ja", "tai", "ei"].includes(w));
+
+      const stems = new Set();
+      rawTokens.forEach(tok => {
+        const baseStem = tok.length <= 4 ? tok.slice(0, 3) : tok.slice(0, 4);
+        stems.add(baseStem);
+        // 芬兰语常见辅音弱化/强变化词干变体（如 ruveta -> rupe, ottaa -> ota, lukea -> lue）
+        const gradations = [
+          ["v", "p"], ["p", "v"], ["d", "t"], ["t", "d"], ["g", "k"], ["k", "g"],
+          ["nn", "nt"], ["nt", "nn"], ["ll", "lt"], ["lt", "ll"], ["rr", "rt"], ["rt", "rr"],
+          ["mm", "mp"], ["mp", "mm"], ["ng", "nk"], ["nk", "ng"],
+          ["kk", "k"], ["pp", "p"], ["tt", "t"]
+        ];
+        gradations.forEach(([from, to]) => {
+          if (baseStem.includes(from)) {
+            stems.add(baseStem.replace(from, to));
+          }
+        });
+      });
+
+      let masked = sentence;
+      stems.forEach(stem => {
+        if (stem.length < 3) return;
+        const esc = stem.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+        const regex = new RegExp(`(?<![a-zA-ZäöåÄÖÅ])${esc}[a-zA-ZäöåÄÖÅ]*`, "gi");
+        masked = masked.replace(regex, '<span class="cloze-blank">______</span>');
+      });
+      return masked;
+    }
+
+    /**
+     * 初始化/重置一轮 25+3+2 学习会话（锁定上限：最多 15 复习 + 8 新词）
+     */
+    function initStudySession(usePracticeAhead = false) {
+      stopRestTimer();
       const now = Date.now();
       const filtered = state.cards.filter(c => matchTagFilter(c.tag, state.studyTag));
-      const due = filtered.filter(c => c.due <= now);
+
+      state.practiceAhead = usePracticeAhead;
+      state.flipped = false;
+      state.peekSpelling = false;
+      state.currentCardId = null;
+      state.retryReadyAt = {};
+      state.errorPoolIds = [];
+      state.sessionStats = {};
+      state.restRemainingSec = PHASE3_SECONDS;
+      state.restRunning = false;
+
+      if (usePracticeAhead) {
+        const sorted = [...filtered].sort((a, b) => (a.due || 0) - (b.due || 0)).slice(0, SESSION_MAX_REVIEWS + SESSION_MAX_NEW);
+        state.sessionQueueIds = sorted.map(c => c.id);
+      } else {
+        // 1. 到期复习词（优先学习期 4h 到期词与历史高遗忘词），上限 15
+        const dueReview = filtered
+          .filter(c => (c.due || 0) > 0 && c.due <= now)
+          .sort((a, b) => {
+            const aLearn = (a.interval || 0) < 1 ? 0 : 1;
+            const bLearn = (b.interval || 0) < 1 ? 0 : 1;
+            if (aLearn !== bLearn) return aLearn - bLearn;
+            return ((b.lapses || 0) - (a.lapses || 0)) || ((a.due || 0) - (b.due || 0));
+          })
+          .slice(0, SESSION_MAX_REVIEWS);
+
+        // 2. 全新词（due === 0 && reps === 0），上限 8
+        const newCards = filtered
+          .filter(c => (c.due || 0) === 0 && (c.reps || 0) === 0)
+          .slice(0, SESSION_MAX_NEW);
+
+        state.sessionQueueIds = [...dueReview, ...newCards].map(c => c.id);
+      }
+
+      state.phase = state.sessionQueueIds.length > 0 ? "active_25m" : "rest_2m";
+      state.phaseRemainingSec = PHASE1_SECONDS;
+      startRhythmTimer();
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = String(Math.floor(s / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      return `${mm}:${ss}`;
+    }
+
+    function startRhythmTimer() {
+      if (rhythmIntervalId) clearInterval(rhythmIntervalId);
+      rhythmIntervalId = setInterval(() => {
+        if (state.rhythmPaused) return;
+        const studyPage = document.getElementById("page-study");
+        if (!studyPage || !studyPage.classList.contains("active")) return;
+
+        if (state.phase === "active_25m") {
+          state.phaseRemainingSec -= 1;
+          if (state.phaseRemainingSec <= 0) {
+            transitionFromPhase1();
+            renderStudy();
+            return;
+          }
+          updateRhythmBarUI();
+        } else if (state.phase === "drill_3m") {
+          state.phaseRemainingSec -= 1;
+          if (state.phaseRemainingSec <= 0) {
+            state.phase = "rest_2m";
+            state.currentCardId = null;
+            state.flipped = false;
+            showToast("3分钟错词快闪结束，进入清醒静息");
+            renderStudy();
+            return;
+          }
+          updateRhythmBarUI();
+        }
+      }, 1000);
+    }
+
+    function toggleRhythmPause() {
+      if (state.phase !== "active_25m" && state.phase !== "drill_3m") return;
+      state.rhythmPaused = !state.rhythmPaused;
+      updateRhythmBarUI();
+      showToast(state.rhythmPaused ? "计时已暂停" : "计时继续");
+    }
+
+    function updateRhythmBarUI() {
+      const badgeEl = document.getElementById("phase-badge");
+      const timerEl = document.getElementById("rhythm-timer");
+      const quotaEl = document.getElementById("session-quota");
+      if (!badgeEl || !timerEl || !quotaEl) return;
+
+      if (state.phase === "active_25m") {
+        badgeEl.className = "phase-badge";
+        badgeEl.textContent = "① 25m 主动输出";
+        timerEl.textContent = `${state.rhythmPaused ? "⏸" : "⏱"} ${formatMMSS(state.phaseRemainingSec)}`;
+        quotaEl.textContent = `本轮剩余: ${state.sessionQueueIds.length} 词`;
+      } else if (state.phase === "drill_3m") {
+        badgeEl.className = "phase-badge drill";
+        badgeEl.textContent = "② 3m 错词快闪";
+        timerEl.textContent = `${state.rhythmPaused ? "⏸" : "🔥"} ${formatMMSS(state.phaseRemainingSec)}`;
+        quotaEl.textContent = `待清零: ${state.errorPoolIds.length} 词`;
+      } else {
+        badgeEl.className = "phase-badge rest";
+        badgeEl.textContent = "③ 2m 清醒静息";
+        timerEl.textContent = "🌙 锁住记忆";
+        quotaEl.textContent = "本轮已完成";
+      }
+    }
+
+    function transitionFromPhase1() {
+      state.flipped = false;
+      state.peekSpelling = false;
+      state.currentCardId = null;
+      if (state.errorPoolIds.length > 0) {
+        state.phase = "drill_3m";
+        state.phaseRemainingSec = PHASE2_SECONDS;
+        showToast(`进入第 2 阶段：${state.errorPoolIds.length} 个错词 3 分钟快闪清零！`);
+      } else {
+        state.phase = "rest_2m";
+      }
+    }
+
+    function getDeckStats() {
+      const now = Date.now();
+      const filtered = state.cards.filter(c => matchTagFilter(c.tag, state.studyTag));
+      const due = filtered.filter(c => (c.due || 0) <= now);
       return { filtered, due };
     }
 
-    function calcNext(card, quality) {
+    /**
+     * 定制 4 按钮算法：早 10 点 / 午 3 点双窗口衔接 + 凌晨 04:00 跨日对齐
+     */
+    function calcNext(card, quality, now = Date.now()) {
       let reps = card.reps || 0;
       let interval = card.interval || 0;
       let ease = card.ease || 2.5;
-      const DAY = 24 * 60 * 60 * 1000;
+      let step = typeof card.step === "number" ? card.step : inferStepFromInterval(interval);
+      let lapses = card.lapses || 0;
+      const isNewOrLearning = isNewOrLearningCard(card);
 
       if (quality === 1) {
-        reps = 0;
-        interval = 0;
-        ease = Math.max(1.3, ease - 0.2);
-        return { reps, interval, ease, due: Date.now() + 60 * 1000, label: "1分钟" };
+        // 重来 (Again): 1分钟后重现 + 写入本轮错词池
+        return {
+          reps: 0,
+          step: 0,
+          lapses: lapses + 1,
+          interval: 0,
+          ease: Math.max(1.3, ease - 0.2),
+          due: now + 60 * 1000,
+          label: "1分钟",
+          addToErrorPool: true
+        };
       }
+
       if (quality === 2) {
+        // 困难 (Hard): 新词/学习期 4小时（衔接 10:00 -> 15:00）+ 入错词池；老词 当前间隔 × 1.2
         ease = Math.max(1.3, ease - 0.15);
-        interval = reps === 0 ? 0.5 : Math.max(1, interval * 1.2);
-        reps += 1;
-      } else if (quality === 3) {
-        if (reps === 0) interval = 1;
-        else if (reps === 1) interval = 3;
-        else interval = Math.round(interval * ease);
-        reps += 1;
-      } else {
-        ease += 0.15;
-        if (reps === 0) interval = 4;
-        else if (reps === 1) interval = 6;
-        else interval = Math.round(interval * ease * 1.3);
-        reps += 1;
+        if (isNewOrLearning) {
+          return {
+            reps: 0,
+            step: 0,
+            lapses,
+            interval: 0,
+            ease,
+            due: now + 4 * 60 * 60 * 1000,
+            label: "4小时",
+            addToErrorPool: true
+          };
+        }
+        const nextDays = Math.max(1, Math.round(interval * 1.2));
+        return {
+          reps: reps + 1,
+          step,
+          lapses,
+          interval: nextDays,
+          ease,
+          due: alignToNextLearningDay(now, nextDays),
+          label: `${nextDays}天`,
+          addToErrorPool: false
+        };
       }
-      const label = interval < 1 ? "12小时" : interval + "天";
-      return { reps, interval, ease, due: Date.now() + interval * DAY, label };
+
+      if (quality === 3) {
+        // 良好 (Good): 抗白天干扰海马体阶梯 1天 -> 3天 -> 8天 -> 20天 -> 45天
+        if (isNewOrLearning) {
+          const nextDays = GOOD_LADDER[0];
+          return {
+            reps: 1,
+            step: 1,
+            lapses,
+            interval: nextDays,
+            ease,
+            due: alignToNextLearningDay(now, nextDays),
+            label: `${nextDays}天`,
+            addToErrorPool: false
+          };
+        }
+        const nextDays = step < GOOD_LADDER.length
+          ? GOOD_LADDER[step]
+          : Math.round(interval * 2.2);
+        return {
+          reps: reps + 1,
+          step: step + 1,
+          lapses,
+          interval: nextDays,
+          ease,
+          due: alignToNextLearningDay(now, nextDays),
+          label: `${nextDays}天`,
+          addToErrorPool: false
+        };
+      }
+
+      // 简单 (Easy): 新词直接跳 4天（并对齐 step=2 下次进 8天）；老词 当前间隔 × 2.3
+      ease += 0.15;
+      if (isNewOrLearning) {
+        return {
+          reps: 1,
+          step: 2,
+          lapses,
+          interval: 4,
+          ease,
+          due: alignToNextLearningDay(now, 4),
+          label: "4天",
+          addToErrorPool: false
+        };
+      }
+      const nextDays = Math.max(4, Math.round(interval * 2.3));
+      return {
+        reps: reps + 1,
+        step: Math.min(GOOD_LADDER.length, step + 2),
+        lapses,
+        interval: nextDays,
+        ease,
+        due: alignToNextLearningDay(now, nextDays),
+        label: `${nextDays}天`,
+        addToErrorPool: false
+      };
     }
 
     function pickCard() {
-      const { filtered, due } = getStudyPool();
-      if (due.length > 0) {
-        state.practiceAhead = false;
-        const found = due.find(c => c.id === state.currentCardId);
-        return found || due[0];
+      const now = Date.now();
+      const cardMap = new Map(state.cards.map(c => [c.id, c]));
+
+      if (state.phase === "active_25m") {
+        // 清理已不存在的 ID
+        state.sessionQueueIds = state.sessionQueueIds.filter(id => cardMap.has(id));
+        if (state.sessionQueueIds.length === 0) {
+          transitionFromPhase1();
+          return pickCard();
+        }
+        if (state.currentCardId && state.sessionQueueIds.includes(state.currentCardId)) {
+          return cardMap.get(state.currentCardId);
+        }
+        // 优先取 1 分钟重来已到期的卡片，否则取队首
+        const readyRetryId = state.sessionQueueIds.find(
+          id => state.retryReadyAt[id] && state.retryReadyAt[id] <= now
+        );
+        const chosenId = readyRetryId || state.sessionQueueIds[0];
+        return cardMap.get(chosenId) || null;
       }
-      if (state.practiceAhead && filtered.length > 0) {
-        const sorted = [...filtered].sort((a, b) => a.due - b.due);
-        const found = sorted.find(c => c.id === state.currentCardId);
-        return found || sorted[0];
+
+      if (state.phase === "drill_3m") {
+        state.errorPoolIds = state.errorPoolIds.filter(id => cardMap.has(id));
+        if (state.errorPoolIds.length === 0) {
+          state.phase = "rest_2m";
+          return null;
+        }
+        if (state.currentCardId && state.errorPoolIds.includes(state.currentCardId)) {
+          return cardMap.get(state.currentCardId);
+        }
+        return cardMap.get(state.errorPoolIds[0]) || null;
       }
+
       return null;
+    }
+
+    function recordSessionDifficulty(card, quality) {
+      if (quality !== 1 && quality !== 2) return;
+      const prev = state.sessionStats[card.id] || { againCount: 0, hardCount: 0, score: 0 };
+      if (quality === 1) {
+        prev.againCount += 1;
+        prev.score += 3;
+      } else if (quality === 2) {
+        prev.hardCount += 1;
+        prev.score += 1;
+      }
+      state.sessionStats[card.id] = prev;
+    }
+
+    function getBedsideTop3() {
+      const cardMap = new Map(state.cards.map(c => [c.id, c]));
+      const entries = Object.entries(state.sessionStats)
+        .map(([id, st]) => ({ card: cardMap.get(id), ...st }))
+        .filter(x => x.card)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+      return entries.map(e => e.card);
+    }
+
+    function startWakefulRest() {
+      if (state.restRunning) return;
+      state.restRunning = true;
+      state.restRemainingSec = PHASE3_SECONDS;
+      renderStudy();
+      restIntervalId = setInterval(() => {
+        state.restRemainingSec -= 1;
+        const disp = document.getElementById("rest-timer-display");
+        if (disp) disp.textContent = formatMMSS(state.restRemainingSec);
+        if (state.restRemainingSec <= 0) {
+          stopRestTimer();
+          state.phase = "completed";
+          playGentleChime();
+          showToast("2分钟清醒静息完成，记忆已锁定！");
+          renderStudy();
+        }
+      }, 1000);
+    }
+
+    function stopRestTimer() {
+      if (restIntervalId) {
+        clearInterval(restIntervalId);
+        restIntervalId = null;
+      }
+      state.restRunning = false;
     }
 
     function renderStudy() {
       renderPills("study-pills", state.studyTag, tag => {
         state.studyTag = tag;
-        state.flipped = false;
-        state.currentCardId = null;
-        state.practiceAhead = false;
+        initStudySession(false);
         renderStudy();
       });
 
-      const { filtered, due } = getStudyPool();
-      const mastered = filtered.filter(c => c.reps >= 2).length;
-      document.getElementById("due-counter").textContent = `待复习: ${due.length}`;
+      const { filtered, due } = getDeckStats();
+      const mastered = filtered.filter(c => (c.interval || 0) >= 8 || (c.reps || 0) >= 2).length;
+      document.getElementById("due-counter").textContent = `总待复习: ${due.length}`;
       document.getElementById("mastered-counter").textContent = `已熟悉: ${mastered} / ${filtered.length}`;
+      updateRhythmBarUI();
 
       const card = pickCard();
       const stage = document.getElementById("card-stage");
@@ -1124,11 +1757,42 @@
 
       if (!card) {
         state.currentCardId = null;
+        const bedsideWords = getBedsideTop3();
+        const hasMoreDue = due.length > 0;
+
         stage.innerHTML = `
           <div class="done-box">
-            <h2>🎉 本组今日复习已完成！</h2>
-            <p>「${state.studyTag}」当前到期的卡片已全部学完。<br>你可以切换其他单元，或点击下方按钮继续提前巩固。</p>
-            <button class="btn-primary" onclick="startPracticeAhead()">继续提前练习</button>
+            <h2>${state.phase === "completed" ? "✨ 今日 30 分钟学习闭环圆满完成！" : "🎉 主队列与错词清零已完成！"}</h2>
+            <p>「${state.studyTag}」本轮任务已结束。离开屏幕前，用最后 2 分钟锁定记忆：</p>
+
+            <div class="rest-card">
+              <div class="rest-title">🧘 清醒静息（Wakeful Rest）微巩固</div>
+              <div class="rest-desc">闭眼静坐 2 分钟（不刷手机、不立刻做家务），让海马体在无视觉干扰下完成记忆固化。</div>
+              <div id="rest-timer-display" class="rest-timer-display">${formatMMSS(state.restRemainingSec)}</div>
+              <button class="rest-btn ${state.restRunning ? "running" : ""}" onclick="startWakefulRest()">
+                ${state.phase === "completed" ? "✔ 静息已完成（可再静坐 2 分钟）" : (state.restRunning ? "闭眼中… 静待提示音" : "闭眼静坐 2 分钟锁住记忆")}
+              </button>
+            </div>
+
+            ${bedsideWords.length > 0 ? `
+              <div class="bedside-box">
+                <div class="bedside-header">
+                  <span>🌙 今晚枕边 ${bedsideWords.length} 词（睡前 30 秒无屏默想）</span>
+                </div>
+                ${bedsideWords.map((w, i) => `
+                  <div class="bedside-item">
+                    <div class="bedside-word">${i + 1}. ${w.finnish}</div>
+                    <div class="bedside-cn">${w.chinese}</div>
+                    ${w.example ? `<div class="bedside-ex">${w.example}</div>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            <div class="btn-row">
+              ${hasMoreDue ? `<button class="btn-primary" onclick="startAnotherRound()">再开一轮 (15复习+8新词)</button>` : ""}
+              <button class="btn-secondary" onclick="startPracticeAhead()">继续提前练习</button>
+            </div>
           </div>
         `;
         controls.innerHTML = "";
@@ -1136,25 +1800,55 @@
       }
 
       const isNewCard = state.currentCardId !== card.id;
-      state.currentCardId = card.id;
+      if (isNewCard) {
+        state.currentCardId = card.id;
+        state.peekSpelling = false;
+      }
 
-      if (isNewCard && state.autoSpeak && state.direction === "fi-cn") {
+      const shouldAutoSpeakOnFront = isNewCard && (
+        (state.autoSpeak && state.direction === "fi-cn") ||
+        (state.blindListening && state.direction === "fi-cn")
+      );
+      if (shouldAutoSpeakOnFront) {
         setTimeout(() => speak(card.finnish), 120);
       }
 
+      const badgeInfo = getTagBadgeInfo(card.tag);
+      const isClozeEligible = (card.interval || 0) >= CLOZE_MIN_INTERVAL && Boolean(card.example);
+      const hideSpelling = state.blindListening && state.direction === "fi-cn" && !state.flipped && !state.peekSpelling;
       const frontTitle = state.direction === "fi-cn" ? card.finnish : card.chinese;
       const frontSub = state.direction === "fi-cn" ? "" : (card.english || "");
-      const badgeInfo = getTagBadgeInfo(card.tag);
 
       stage.innerHTML = `
         <div class="flashcard" onclick="flipCard()">
           <div class="card-top">
-            <span class="tag-badge ${badgeInfo.cls}">${badgeInfo.prefix}${card.tag}</span>
-            <button class="speak-btn" onclick="speak('${card.finnish.replace(/'/g, "\\'")}', event)" title="朗读">🔊</button>
+            <div class="card-top-left">
+              <span class="tag-badge ${badgeInfo.cls}">${badgeInfo.prefix}${card.tag}</span>
+              ${isClozeEligible ? `<span class="cloze-pill">✍️ ${card.interval}天老词 · 例句挖空</span>` : ""}
+              ${state.phase === "drill_3m" ? `<span class="cloze-pill" style="background:#ffe4e6;color:#be123c;border-color:#fecdd3;">🔥 错词快闪</span>` : ""}
+            </div>
+            <button class="speak-btn" onclick="speak('${card.finnish.replace(/'/g, "\'")}', event)" title="朗读">🔊</button>
           </div>
           <div class="card-body">
-            <div class="word-primary">${frontTitle}</div>
-            ${frontSub ? `<div class="word-secondary">${frontSub}</div>` : ""}
+            ${hideSpelling ? `
+              <div class="blind-mask">
+                <span>🎧 盲听解码中：先听发音回想词义</span>
+                <button class="blind-peek-btn" onclick="peekCardSpelling(event)">👁 偷看拼写</button>
+              </div>
+            ` : `
+              <div class="word-primary">${frontTitle}</div>
+              ${frontSub ? `<div class="word-secondary">${frontSub}</div>` : ""}
+            `}
+
+            ${!state.flipped && isClozeEligible ? `
+              <div class="front-cloze-box">
+                <div class="ex-header">
+                  <span class="ex-label">✍️ 脑内拼出动词/词形变位再翻面</span>
+                </div>
+                <div class="ex-fi">${maskExampleSentence(card.example, card.finnish)}</div>
+              </div>
+            ` : ""}
+
             ${state.flipped ? `
               <div class="divider"></div>
               <div class="answer-box">
@@ -1164,7 +1858,7 @@
                   <div class="example-card">
                     <div class="ex-header">
                       <span class="ex-label">教材语境例句</span>
-                      <button class="ex-speak" onclick="speak('${card.example.replace(/'/g, "\\'")}', event)">🔊 听例句</button>
+                      <button class="ex-speak" onclick="speak('${card.example.replace(/'/g, "\'")}', event)">🔊 听例句</button>
                     </div>
                     <div class="ex-fi">${card.example}</div>
                     <div class="ex-cn">${card.example_cn}</div>
@@ -1178,6 +1872,15 @@
 
       if (!state.flipped) {
         controls.innerHTML = `<button class="reveal-btn" onclick="flipCard()">显示答案</button>`;
+      } else if (state.phase === "drill_3m") {
+        controls.innerHTML = `
+          <div class="rating-grid">
+            <button class="rate-btn rate-again" onclick="rateCard(1)"><span>重来</span><span>继续练</span></button>
+            <button class="rate-btn rate-hard" onclick="rateCard(2)"><span>困难</span><span>继续练</span></button>
+            <button class="rate-btn rate-good" onclick="rateCard(3)"><span>良好</span><span>移出池</span></button>
+            <button class="rate-btn rate-easy" onclick="rateCard(4)"><span>简单</span><span>移出池</span></button>
+          </div>
+        `;
       } else {
         const r1 = calcNext(card, 1).label;
         const r2 = calcNext(card, 2).label;
@@ -1207,18 +1910,68 @@
     function rateCard(q) {
       const idx = state.cards.findIndex(c => c.id === state.currentCardId);
       if (idx === -1) return;
-      const next = calcNext(state.cards[idx], q);
-      state.cards[idx] = { ...state.cards[idx], reps: next.reps, interval: next.interval, ease: next.ease, due: next.due };
-      saveData();
+      const card = state.cards[idx];
+      const now = Date.now();
+
+      recordSessionDifficulty(card, q);
+
+      if (state.phase === "active_25m") {
+        const next = calcNext(card, q, now);
+        state.cards[idx] = {
+          ...card,
+          reps: next.reps,
+          step: next.step,
+          lapses: next.lapses,
+          interval: next.interval,
+          ease: next.ease,
+          due: next.due
+        };
+        saveData();
+
+        // 从当前位置移出
+        state.sessionQueueIds = state.sessionQueueIds.filter(id => id !== card.id);
+        delete state.retryReadyAt[card.id];
+
+        // 点“重来”：1分钟后在当次循环重现
+        if (q === 1) {
+          state.retryReadyAt[card.id] = now + 60 * 1000;
+          const insertPos = Math.min(2, state.sessionQueueIds.length);
+          state.sessionQueueIds.splice(insertPos, 0, card.id);
+        }
+
+        // 写入本轮 3 分钟快闪错词池（重来 + 新词/学习期点困难）
+        if (next.addToErrorPool && !state.errorPoolIds.includes(card.id)) {
+          state.errorPoolIds.push(card.id);
+        }
+
+        if (state.sessionQueueIds.length === 0) {
+          transitionFromPhase1();
+        }
+      } else if (state.phase === "drill_3m") {
+        // 第 2 阶段：答对（良好/简单）即清零移出；答错放回队尾继续练
+        state.errorPoolIds = state.errorPoolIds.filter(id => id !== card.id);
+        if (q === 1 || q === 2) {
+          state.errorPoolIds.push(card.id);
+        }
+        if (state.errorPoolIds.length === 0) {
+          state.phase = "rest_2m";
+          showToast("本轮错词已全部清零！");
+        }
+      }
+
       state.flipped = false;
+      state.peekSpelling = false;
       state.currentCardId = null;
       renderStudy();
     }
 
+    function startAnotherRound() {
+      initStudySession(false);
+      renderStudy();
+    }
+
     function startPracticeAhead() {
-      state.practiceAhead = true;
-      state.flipped = false;
-      state.currentCardId = null;
+      initStudySession(true);
       renderStudy();
     }
 
@@ -1257,7 +2010,7 @@
               </div>
               <div class="wi-meta">
                 <span class="wi-tag ${badgeInfo.cls}">${badgeInfo.prefix}${c.tag}</span>
-                <button class="speak-btn" style="width:32px;height:32px;font-size:14px;" onclick="speak('${c.finnish.replace(/'/g, "\\'")}', event)">🔊</button>
+                <button class="speak-btn" style="width:32px;height:32px;font-size:14px;" onclick="speak('${c.finnish.replace(/'/g, "\'")}', event)">🔊</button>
               </div>
             </div>
             ${c.example ? `
@@ -1282,10 +2035,12 @@
 
     function parseCSV(text) {
       const cleanText = (text || "")
-        .replace(/^\uFEFF/, "")
+        .replace(/^﻿/, "")
         .replace(/[“”]/g, '"')
-        .replace(/[\u2028\u2029]/g, "\n");
-      const lines = cleanText.split(/\r?\n/).filter(l => l.trim());
+        .replace(/[  ]/g, "
+");
+      const lines = cleanText.split(/?
+/).filter(l => l.trim());
       if (!lines.length) return 0;
       const existing = new Set(state.cards.map(c => c.finnish.trim().toLowerCase()));
       let count = 0;
@@ -1312,7 +2067,7 @@
           example: cols[3] || "",
           example_cn: cols[4] || "",
           tag: cols[5] || "导入词表",
-          reps: 0, interval: 0, ease: 2.5, due: 0
+          reps: 0, step: 0, lapses: 0, interval: 0, ease: 2.5, due: 0
         });
         count++;
       });
@@ -1324,7 +2079,10 @@
       const val = document.getElementById("csv-paste").value;
       const n = parseCSV(val);
       showToast(n > 0 ? `成功导入 ${n} 个新词条！` : "未检测到新的有效词条");
-      if (n > 0) document.getElementById("csv-paste").value = "";
+      if (n > 0) {
+        document.getElementById("csv-paste").value = "";
+        initStudySession(false);
+      }
     }
 
     function importFromFile(e) {
@@ -1334,6 +2092,7 @@
       reader.onload = ev => {
         const n = parseCSV(ev.target.result);
         showToast(n > 0 ? `已从文件导入 ${n} 个新词条！` : "未检测到新的有效词条");
+        if (n > 0) initStudySession(false);
       };
       reader.readAsText(file, "UTF-8");
     }
@@ -1342,7 +2101,8 @@
       const esc = v => `"${(v || "").replace(/"/g, '""')}"`;
       const rows = ["finnish,chinese,english,example,example_cn,tag"];
       state.cards.forEach(c => rows.push([c.finnish, c.chinese, c.english, c.example, c.example_cn, c.tag].map(esc).join(",")));
-      downloadBlob(rows.join("\n"), "suomiflash_sm1_sm2_sm3_vocab.csv", "text/csv;charset=utf-8;");
+      downloadBlob(rows.join("
+"), "suomiflash_sm1_sm2_sm3_vocab.csv", "text/csv;charset=utf-8;");
     }
 
     function exportJSON() {
@@ -1361,8 +2121,9 @@
 
     function resetProgress() {
       if (!confirm("确定要清零所有卡片的复习记忆曲线吗？（词库本身会保留）")) return;
-      state.cards.forEach(c => { c.reps = 0; c.interval = 0; c.ease = 2.5; c.due = 0; });
+      state.cards.forEach(c => { c.reps = 0; c.step = 0; c.lapses = 0; c.interval = 0; c.ease = 2.5; c.due = 0; });
       saveData();
+      initStudySession(false);
       showToast("复习进度已重置");
     }
 
@@ -1380,7 +2141,7 @@
         example: document.getElementById("new-ex").value.trim(),
         example_cn: document.getElementById("new-excn").value.trim(),
         tag: document.getElementById("new-tag").value,
-        reps: 0, interval: 0, ease: 2.5, due: 0
+        reps: 0, step: 0, lapses: 0, interval: 0, ease: 2.5, due: 0
       });
       saveData();
       closeAddModal();
@@ -1396,6 +2157,7 @@
 
     generateTouchIcon();
     loadData();
+    initStudySession(false);
     renderStudy();
   </script>
 </body>
