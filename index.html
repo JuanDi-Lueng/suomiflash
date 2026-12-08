@@ -136,6 +136,11 @@
       color: #6b21a8;
       border-color: #d8b4fe;
     }
+    .chip-btn.chunk-active {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #6ee7b7;
+    }
 
     /* 25+3+2 Focus Timer Bar */
     .timer-bar {
@@ -284,6 +289,16 @@
       background: var(--sm3-purple);
       color: #fff;
       border-color: var(--sm3-purple);
+    }
+    .pill.anchor-pill {
+      border-color: #fcd34d;
+      color: #92400e;
+      background: #fffbeb;
+    }
+    .pill.anchor-pill.active {
+      background: #b45309;
+      color: #fff;
+      border-color: #b45309;
     }
 
     .stats-row {
@@ -477,6 +492,74 @@
     .blind-play-btn:active {
       background: #6b21a8;
       color: #fff;
+    }
+
+    /* Chunk Cloze & Highlight UI */
+    .chunk-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+    .chunk-badge-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .chunk-sentence {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--text-main);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      width: 100%;
+      text-align: left;
+      word-break: break-word;
+    }
+    .chunk-blank {
+      display: inline-block;
+      min-width: 74px;
+      padding: 1px 8px;
+      margin: 0 2px;
+      border-radius: 7px;
+      background: #d1fae5;
+      border: 1.5px dashed #059669;
+      color: #065f46;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+    .chunk-hl {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+      border-bottom: 2px solid #059669;
+    }
+    .chunk-cue-box {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+    .chunk-hint-btn {
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      color: #047857;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
     .divider {
@@ -942,6 +1025,7 @@
         <span>SuomiFlash</span>
       </div>
       <div class="header-actions">
+        <button id="chunk-btn" class="chip-btn" onclick="toggleChunkMode()">🧩 语块</button>
         <button id="blind-btn" class="chip-btn" onclick="toggleBlindMode()">🎧 盲听</button>
         <button id="dir-btn" class="chip-btn" onclick="toggleDirection()">芬 → 中</button>
         <button id="rate-btn" class="chip-btn" onclick="toggleRate()">1.0x</button>
@@ -993,7 +1077,7 @@
     <section id="page-manage" class="page">
       <div class="manage-scroll">
         <div class="panel">
-          <h3>📚 已内置三册全书核心词库（共 581 词）</h3>
+          <h3 id="manage-deck-title">📚 已内置三册全书核心词库</h3>
           <p>完整整合《Suomen mestari 1》(<strong>SM1 K1–K9</strong>)、《Suomen mestari 2》(<strong>SM2 K1–K8</strong>) 与《Suomen mestari 3》(<strong>SM3 K1–K8</strong>)。本地复习进度自动无损保留。</p>
           <p style="margin-bottom:0;"><strong>灵活早晚碎片复习规则：</strong><br>
           • <strong>重来</strong>：不卡当前轮次，安排在<strong>同一天内的下一次打开</strong>（例如上午背点「重来」，下午第二次打开网页时自动弹出复习；若当日未再打开，次日自动补上）。<br>
@@ -1001,6 +1085,7 @@
           • <strong>良好</strong>：按自然日计算，<strong>后天（2天后）</strong>随时打开出现。<br>
           • <strong>简单</strong>：按自然日计算，<strong>4天后</strong>随时打开出现。<br>
           • <strong>✓ 无需复习</strong>：点击卡片右上角「无需复习」后，该词将不再自动弹出重复；如需恢复，可在「词库搜索」中点击恢复。<br>
+          • <strong>🧩 语块模式 & 跨单元锚点</strong>：开启「🧩 语块」可在完整例句中自动挖空目标意群并高亮答案；筛选栏支持按跨单元语法/场景锚点聚合复习。<br>
           • <strong>25+3+2 计时器 & 🎧 盲听模式</strong>：点击顶部按钮随时切换。</p>
         </div>
 
@@ -1129,6 +1214,34 @@
       rest:   { seconds: 2 * 60,  label: "2m 休息",  next: "focus",  color: "#059669", msg: "☕ 2分钟休息结束！准备好开始新一轮 25 分钟专注" }
     };
 
+    const ANCHOR_FILTERS = [
+      {
+        val: "ANCHOR_GOV",
+        label: "⚡ 变格与支配",
+        match: (c) => /\+\s*(G|P|ILL|MIHIN|MISTÄ|MISSÄ|S-MIHIN|STA\/STÄ|sta\/stä|lta\/ltä|lle|na\/nä|maan\/mään|ksi)\b|\b(G|P|ILL|STA\/STÄ)\s*\+/.test(c.finnish || "")
+      },
+      {
+        val: "ANCHOR_SPOKEN",
+        label: "🗣️ 口语高频",
+        match: (c) => /口语|！|\?/.test((c.chinese || "") + (c.finnish || "")) || /^(Hei|Moi|Terve|Kiitos|Anteeksi|Ole hyvä|Mitä kuuluu|Mä |Sori|Käyks|sopiiks|Eiks)/i.test(c.finnish || "")
+      },
+      {
+        val: "ANCHOR_WORK",
+        label: "🏢 职场与融入",
+        match: (c) => ["SM1 K9", "SM2 K7", "SM3 K4"].includes(c.tag) || /työ|palkka|sopimus|koulutus|haastattelu|hakemus|kotoutu|oleskelulupa/.test((c.finnish || "").toLowerCase())
+      },
+      {
+        val: "ANCHOR_LIFE",
+        label: "🏥 医疗与政务",
+        match: (c) => ["SM2 K2", "SM2 K5", "SM3 K5", "SM3 K6"].includes(c.tag) || /lääkäri|sairaala|terveys|vakuutus|poliisi|neuvola|kela|liikenne/.test((c.finnish || "").toLowerCase())
+      },
+      {
+        val: "ANCHOR_CULTURE",
+        label: "🌲 自然与文化",
+        match: (c) => ["SM2 K3", "SM2 K6", "SM3 K1", "SM3 K2", "SM3 K3", "SM3 K8"].includes(c.tag) || /mökki|sauna|luonto|juhannus|joulu|kalevala|sisu|historia/.test((c.finnish || "").toLowerCase())
+      }
+    ];
+
     let state = {
       cards: [],
       studyTag: "ALL",
@@ -1137,6 +1250,8 @@
       rate: 1.0,
       autoSpeak: true,
       blindMode: false,
+      chunkMode: false,
+      chunkHintStep: 0,
       flipped: false,
       currentCardId: null,
       practiceAhead: false,
@@ -1198,6 +1313,7 @@
           rate: state.rate,
           autoSpeak: state.autoSpeak,
           blindMode: state.blindMode,
+          chunkMode: state.chunkMode,
           timerVisible: state.timerVisible
         }));
       } catch (e) {}
@@ -1214,11 +1330,17 @@
         if (typeof s.rate === "number") state.rate = s.rate;
         if (typeof s.autoSpeak === "boolean") state.autoSpeak = s.autoSpeak;
         if (typeof s.blindMode === "boolean") state.blindMode = s.blindMode;
+        if (typeof s.chunkMode === "boolean") state.chunkMode = s.chunkMode;
         if (typeof s.timerVisible === "boolean") state.timerVisible = s.timerVisible;
       } catch (e) {}
     }
 
     function syncControlButtonsUI() {
+      const chunkBtn = document.getElementById("chunk-btn");
+      if (chunkBtn) {
+        chunkBtn.classList.toggle("chunk-active", state.chunkMode);
+        chunkBtn.textContent = state.chunkMode ? "🧩 语块开" : "🧩 语块";
+      }
       const blindBtn = document.getElementById("blind-btn");
       if (blindBtn) {
         blindBtn.classList.toggle("blind-active", state.blindMode);
@@ -1392,7 +1514,76 @@
       if (tagVal === "BOOK_SM1") return cards.filter(c => (c.tag || "").startsWith("SM1 "));
       if (tagVal === "BOOK_SM2") return cards.filter(c => (c.tag || "").startsWith("SM2 "));
       if (tagVal === "BOOK_SM3") return cards.filter(c => (c.tag || "").startsWith("SM3 "));
+      const anchor = ANCHOR_FILTERS.find(a => a.val === tagVal);
+      if (anchor) return cards.filter(anchor.match);
       return cards.filter(c => (c.tag || "自定义") === tagVal);
+    }
+
+    // Extract target sense-group tokens from card.finnish and locate/highlight them inside card.example
+    function buildChunkDisplay(card, mode, hintStep) {
+      const example = String(card.example || "").trim();
+      if (!example) return null;
+
+      // Clean grammar annotations to obtain candidate lexical lemmas/phrases
+      const cleanedHead = String(card.finnish || "")
+        .replace(/\(\d\)/g, "")
+        .replace(/\+\s*(G|P|ILL|MIHIN|MISTÄ|MISSÄ|S-MIHIN|STA\/STÄ|sta\/stä|lta\/ltä|lle|na\/nä|maan\/mään|ksi)\b/g, "")
+        .replace(/\b(G|P|ILL|STA\/STÄ)\s*\+/g, "")
+        .replace(/[!?.,]/g, "")
+        .trim();
+
+      const variants = cleanedHead.split("/").map(s => s.trim()).filter(Boolean);
+      const stems = [];
+      variants.forEach(v => {
+        v.split(/\s+/).forEach(tok => {
+          const low = tok.toLowerCase();
+          if (low.length >= 3 && !["olla", "mennä", "tulla", "tehdä", "käydä", "pitää", "ja", "tai", "mutta"].includes(low)) {
+            stems.push(low.slice(0, Math.max(3, low.length - 2)));
+          } else if (low.length >= 2) {
+            stems.push(low);
+          }
+        });
+      });
+
+      // Split example into whitespace-preserving tokens and mark matching sense-group words
+      const parts = example.split(/(\s+)/);
+      let matchedAny = false;
+      const renderedParts = parts.map(part => {
+        if (/^\s+$/.test(part)) return part;
+        const wordOnly = part.replace(/^[^\wäöåÄÖÅ-]+|[^\wäöåÄÖÅ-]+$/g, "");
+        const trailing = part.slice(part.indexOf(wordOnly) + wordOnly.length);
+        const leading = part.slice(0, Math.max(0, part.indexOf(wordOnly)));
+        const lowWord = wordOnly.toLowerCase();
+
+        const isHit = wordOnly.length >= 2 && stems.some(st => lowWord.startsWith(st));
+        if (!isHit) return escapeHtml(part);
+
+        matchedAny = true;
+        if (mode === "highlight") {
+          return `${escapeHtml(leading)}<span class="chunk-hl">${escapeHtml(wordOnly)}</span>${escapeHtml(trailing)}`;
+        }
+        // Cloze mode with progressive letter hint
+        let mask = "______";
+        if (hintStep === 1) {
+          mask = wordOnly.slice(0, 1) + "_____" + ` (${wordOnly.length}字母)`;
+        } else if (hintStep >= 2) {
+          mask = wordOnly.slice(0, Math.min(3, wordOnly.length)) + "___";
+        }
+        return `${escapeHtml(leading)}<span class="chunk-blank" onclick="advanceChunkHint(event)" title="点击获取首字母线索">[ ${escapeHtml(mask)} ]</span>${escapeHtml(trailing)}`;
+      });
+
+      if (!matchedAny) return null;
+      return renderedParts.join("");
+    }
+
+    function advanceChunkHint(e) {
+      if (e) e.stopPropagation();
+      state.chunkHintStep = (state.chunkHintStep + 1) % 3;
+      renderStudy();
+    }
+
+    function getAnchorBadgesForCard(card) {
+      return ANCHOR_FILTERS.filter(a => a.match(card)).map(a => a.label);
     }
 
     // Core due check:
@@ -1523,7 +1714,14 @@
       if (!text || !("speechSynthesis" in window)) return;
       try {
         speechSynthesis.cancel();
-        const clean = text.replace(/\(\d\)/g, "").replace(/\s*\/\s*/g, ", ").trim();
+        // Clean verb type numbers (1)-(6) and case government placeholders for natural pronunciation
+        const clean = text
+          .replace(/\(\d\)/g, "")
+          .replace(/\+\s*(G|P|ILL|MIHIN|MISTÄ|MISSÄ|S-MIHIN|STA\/STÄ|sta\/stä|lta\/ltä|lle|na\/nä|maan\/mään|ksi)\b/g, "")
+          .replace(/\b(G|P|ILL|STA\/STÄ)\s*\+/g, "")
+          .replace(/\s*\/\s*/g, ", ")
+          .replace(/\s+/g, " ")
+          .trim();
         const u = new SpeechSynthesisUtterance(clean);
         u.lang = "fi-FI";
         if (fiVoice) u.voice = fiVoice;
@@ -1650,6 +1848,10 @@
         { val: "BOOK_SM2", label: "SM2 全部", cls: "book-pill sm2-pill" },
         { val: "BOOK_SM3", label: "SM3 全部", cls: "book-pill sm3-pill" }
       ];
+      ANCHOR_FILTERS.forEach(a => {
+        const cnt = state.cards.filter(a.match).length;
+        specials.push({ val: a.val, label: `${a.label} (${cnt})`, cls: "anchor-pill" });
+      });
       if (containerId === "browse-pills") {
         const ignoredCount = state.cards.filter(c => c.ignored).length;
         specials.push({ val: "IGNORED", label: `无需复习 (${ignoredCount})`, cls: "" });
@@ -1668,6 +1870,7 @@
     function setStudyTag(tag) {
       state.studyTag = tag;
       state.flipped = false;
+      state.chunkHintStep = 0;
       state.currentCardId = null;
       state.practiceAhead = false;
       state.unlockSameDayAgain = false;
@@ -1713,7 +1916,7 @@
       const ctrl = document.getElementById("controls-area");
 
       if (pool.length === 0) {
-        const laterTodayCards = filtered.filter(c => c.dueDateStr === today && (c.dueOpenCount || 1) > state.todayOpenCount);
+        const laterTodayCards = filtered.filter(c => !c.ignored && c.dueDateStr === today && (c.dueOpenCount || 1) > state.todayOpenCount);
         const nextOpenHint = laterTodayCards.length > 0
           ? `今日第 <strong>${state.todayOpenCount + 1}</strong> 次打开时，还有 <strong>${laterTodayCards.length}</strong> 张「重来」卡片会弹出复习。`
           : `今天计划的词已经全部背完啦！点击「困难」的词会在<strong>明天</strong>出现，「良好」会在<strong>后天</strong>出现。`;
@@ -1739,7 +1942,8 @@
         card = pool[0];
         state.currentCardId = card.id;
         state.flipped = false;
-        if (state.autoSpeak && (state.blindMode || state.direction === "fi-cn")) {
+        state.chunkHintStep = 0;
+        if (state.autoSpeak && !state.chunkMode && (state.blindMode || state.direction === "fi-cn")) {
           setTimeout(() => speak(card.finnish), 180);
         }
       }
@@ -1749,6 +1953,13 @@
       const badgeLabel = isSameDayRepeat
         ? `${escapeHtml(card.tag || "SM1")} · 🔁今日重来`
         : escapeHtml(card.tag || "SM1");
+
+      const chunkClozeHtml = (state.chunkMode && !state.flipped)
+        ? buildChunkDisplay(card, "cloze", state.chunkHintStep)
+        : null;
+      const chunkHighlightHtml = (state.chunkMode && state.flipped)
+        ? buildChunkDisplay(card, "highlight", 0)
+        : null;
 
       let frontHtml = "";
       if (state.blindMode && !state.flipped) {
@@ -1761,6 +1972,19 @@
               ${card.example ? `<button class="blind-play-btn" onclick="speakCurrentExample(event)">💬 听例句线索</button>` : ""}
             </div>
           </div>`;
+      } else if (state.chunkMode && !state.flipped && chunkClozeHtml) {
+        const grammarCue = (card.finnish.match(/\+\s*(?:G|P|ILL|MIHIN|MISTÄ|MISSÄ|S-MIHIN|STA\/STÄ|sta\/stä|lta\/ltä|lle|na\/nä|maan\/mään|ksi)\b|\b(?:G|P|ILL|STA\/STÄ)\s*\+/) || [])[0];
+        frontHtml = `
+          <div class="chunk-stage">
+            <div class="chunk-badge-label">🧩 语块意群完形 · 补全高频搭配</div>
+            <div class="chunk-sentence">${chunkClozeHtml}</div>
+            <div class="chunk-cue-box">
+              <strong>目标释义：</strong>${escapeHtml(card.chinese)}
+              ${grammarCue ? `<span style="margin-left:6px;color:#047857;font-weight:700;">[${escapeHtml(grammarCue)}]</span>` : ""}
+              ${card.example_cn ? `<div style="margin-top:3px;font-size:12.5px;">语境提示：${escapeHtml(card.example_cn)}</div>` : ""}
+            </div>
+            <button class="chunk-hint-btn" onclick="advanceChunkHint(event)">💡 提示字母 (${state.chunkHintStep}/2)</button>
+          </div>`;
       } else {
         const frontText = (state.flipped || state.direction === "fi-cn") ? card.finnish : card.chinese;
         const frontSub = (state.flipped || state.direction === "fi-cn") ? "" : (card.english || "");
@@ -1771,18 +1995,25 @@
 
       let backHtml = "";
       if (state.flipped) {
+        const anchors = getAnchorBadgesForCard(card);
+        const anchorHtml = anchors.length > 0
+          ? `<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:10px;">${anchors.map(a => `<span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fffbeb;color:#92400e;border:1px solid #fde68a;">${escapeHtml(a)}</span>`).join("")}</div>`
+          : "";
+        const exBodyHtml = chunkHighlightHtml || escapeHtml(card.example);
+
         backHtml = `
           <div class="divider"></div>
           <div class="answer-box">
             <div class="meaning-cn">${escapeHtml(card.chinese)}</div>
             <div class="meaning-en">${escapeHtml(card.english || "")}</div>
+            ${anchorHtml}
             ${card.example ? `
               <div class="example-card">
                 <div class="ex-header">
-                  <span class="ex-label">Esimerkki 例句</span>
+                  <span class="ex-label">${state.chunkMode ? "🧩 语块高亮例句" : "Esimerkki 例句"}</span>
                   <button class="ex-speak" onclick="speakCurrentExample(event)">🔊 朗读例句</button>
                 </div>
-                <div class="ex-fi">${escapeHtml(card.example)}</div>
+                <div class="ex-fi">${exBodyHtml}</div>
                 <div class="ex-cn">${escapeHtml(card.example_cn || "")}</div>
               </div>` : ""}
           </div>`;
@@ -1826,8 +2057,8 @@
       if (!card) return;
       state.flipped = !state.flipped;
       renderStudy();
-      if (state.flipped && state.autoSpeak && (state.blindMode || state.direction === "cn-fi")) {
-        speak(card.finnish);
+      if (state.flipped && state.autoSpeak && (state.blindMode || state.chunkMode || state.direction === "cn-fi")) {
+        speak(state.chunkMode && card.example ? card.example : card.finnish);
       }
     }
 
@@ -1844,6 +2075,7 @@
       });
       saveData();
       state.flipped = false;
+      state.chunkHintStep = 0;
       state.currentCardId = null;
       renderStudy();
     }
@@ -1884,6 +2116,15 @@
       syncControlButtonsUI();
       renderStudy();
       showToast(state.blindMode ? "🎧 盲听模式已开启：先听音辨词" : "盲听模式已关闭");
+    }
+
+    function toggleChunkMode() {
+      state.chunkMode = !state.chunkMode;
+      state.chunkHintStep = 0;
+      saveSettings();
+      syncControlButtonsUI();
+      renderStudy();
+      showToast(state.chunkMode ? "🧩 语块模式已开启：例句意群挖空与高亮" : "语块模式已关闭");
     }
 
     function toggleDirection() {
@@ -1927,6 +2168,9 @@
 
       container.innerHTML = list.map(c => {
         const tagCls = getTagBadgeClass(c.tag);
+        const exRendered = state.chunkMode
+          ? (buildChunkDisplay(c, "highlight", 0) || escapeHtml(c.example))
+          : escapeHtml(c.example);
         return `
           <div class="word-item ${c.ignored ? 'is-ignored' : ''}" onclick="this.classList.toggle('open')">
             <div class="word-item-top">
@@ -1942,9 +2186,16 @@
                 <button class="speak-btn" style="width:32px;height:32px;font-size:14px;" onclick="speakCardById('${escapeAttr(c.id)}', event)">🔊</button>
               </div>
             </div>
-            ${c.example ? `<div class="wi-ex"><strong>例句：</strong>${escapeHtml(c.example)}<br>${escapeHtml(c.example_cn || "")}</div>` : ""}
+            ${c.example ? `<div class="wi-ex"><strong>例句：</strong>${exRendered}<br>${escapeHtml(c.example_cn || "")}</div>` : ""}
           </div>`;
       }).join("");
+    }
+
+    function renderManageSummary() {
+      const titleEl = document.getElementById("manage-deck-title");
+      if (titleEl) {
+        titleEl.textContent = `📚 已内置三册全书核心词库（当前共 ${state.cards.length} 词）`;
+      }
     }
 
     function escapeHtml(str) {
@@ -1966,6 +2217,7 @@
       document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add("active");
       if (tab === "study") renderStudy();
       if (tab === "browse") renderBrowse();
+      if (tab === "manage") renderManageSummary();
     }
 
     // Add Word Modal
@@ -2003,6 +2255,7 @@
       ["new-fi", "new-cn", "new-en", "new-ex", "new-excn"].forEach(id => document.getElementById(id).value = "");
       closeAddModal();
       renderBrowse();
+      renderManageSummary();
       showToast("已成功添加新词！");
     }
 
@@ -2095,6 +2348,7 @@
         added++;
       }
       saveData();
+      renderManageSummary();
       showToast(`导入完成：新增 ${added} 个单词`);
       document.getElementById("csv-paste").value = "";
     }
@@ -2145,6 +2399,7 @@
           state.currentCardId = null;
           renderStudy();
           renderBrowse();
+          renderManageSummary();
           showToast(`已恢复 ${state.cards.length} 条词库与复习进度`);
         } catch (err) {
           showToast("解析 JSON 文件失败");
@@ -2255,6 +2510,7 @@
     loadData();
     syncControlButtonsUI();
     updateTimerUI();
+    renderManageSummary();
     renderStudy();
   </script>
 </body>
