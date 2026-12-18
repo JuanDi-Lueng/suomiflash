@@ -163,8 +163,14 @@
             芬 → 中
           </button>
           <button id="btn-rate-toggle" type="button" onclick="toggleSpeechRate()"
-            class="min-h-[32px] px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition shrink-0">
-            1x
+            class="min-h-[32px] px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition shrink-0"
+            title="点击切换语速：0.75x / 0.92x / 1x">
+            0.92x
+          </button>
+          <button id="btn-voice-info" type="button" onclick="cycleFinnishVoice()"
+            class="min-h-[32px] px-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-blue-50 transition shrink-0"
+            title="点击切换芬兰语发音人">
+            🎙️ 自动
           </button>
           <button id="btn-auto-speak" type="button" onclick="toggleAutoSpeak()"
             class="min-h-[32px] px-2.5 rounded-xl text-xs font-bold border transition shrink-0 bg-blue-100 text-[#003580] border-blue-200">
@@ -193,7 +199,6 @@
   <main id="view-study" class="view-section active max-w-3xl w-full mx-auto px-3 sm:px-5 pt-2 pb-1">
     <!-- 场景专题 + 课本单元筛选胶囊条 -->
     <div id="filter-chips-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 shrink-0">
-      <!-- 动态渲染：全部、五大金色场景专题、自然排序的 SM1 K1–K9 & SM2 K1–K8 -->
     </div>
 
     <!-- 状态统计条 -->
@@ -228,7 +233,6 @@
         <div id="card-body-scroll" onclick="handleCardAreaClick()" class="flex-1 min-h-0 overflow-y-auto clean-scroll flex flex-col items-center justify-center text-center py-3 px-1 cursor-pointer">
           <!-- 正面展示 -->
           <div id="card-front-view" class="w-full flex flex-col items-center justify-center space-y-4">
-            <!-- 盲听视觉图标 -->
             <div id="blind-headphone-badge" class="hidden w-20 h-20 rounded-full bg-purple-50 border-2 border-purple-200 flex items-center justify-center text-3xl shadow-xs">
               🎧
             </div>
@@ -236,13 +240,11 @@
               盲听辨词模式 · 先听声音回忆词义
             </div>
 
-            <!-- 主词提示（非盲听时显示） -->
             <div id="front-main-word" class="font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight break-words max-w-full px-2">
               Hei!
             </div>
             <div id="front-sub-hint" class="hidden text-sm text-slate-500 font-medium"></div>
 
-            <!-- 正面双听按钮：始终保留「再听单词」与「听例句线索」 -->
             <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
               <button type="button" onclick="event.stopPropagation(); speakCurrentWord()"
                 class="min-h-[42px] px-4 py-2 rounded-full border border-purple-200 bg-purple-50/80 hover:bg-purple-100 text-purple-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-2xs active:scale-95 transition">
@@ -287,11 +289,9 @@
                 </button>
               </div>
 
-              <!-- 渲染核心意群绿色大胶囊的例句容器 -->
               <div id="back-example-fi-html" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed break-words"></div>
               <div id="back-example-cn" class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed"></div>
 
-              <!-- 同句关联词汇提示 -->
               <div id="back-cowords-row" class="hidden pt-2 border-t border-dashed border-slate-200 flex items-center gap-1.5 flex-wrap text-xs">
                 <span class="text-slate-500 font-semibold">🔗 同句出现词:</span>
                 <div id="back-cowords-list" class="flex items-center gap-1.5 flex-wrap"></div>
@@ -300,7 +300,6 @@
           </div>
         </div>
 
-        <!-- 卡片底部提示 -->
         <div class="shrink-0 text-center pt-1.5 border-t border-slate-100 text-[11px] text-slate-400">
           <span id="card-footer-hint">点击卡片核对芬兰语拼写与中文释义</span>
         </div>
@@ -381,7 +380,6 @@
     </div>
 
     <div id="search-results-list" class="flex-1 min-h-0 overflow-y-auto clean-scroll space-y-2 pb-3">
-      <!-- 动态渲染词库卡片 -->
     </div>
   </section>
 
@@ -505,16 +503,22 @@
       chunkHighlight: true,
       blindMode: false,
       direction: 'fi-to-cn',
-      speechRate: 1.0,
+      speechRate: 0.92,       // 默认 0.92x，芬兰语长短元音与双辅音更清晰自然
       autoSpeak: true,
-      activeFilter: 'ALL'
+      activeFilter: 'ALL',
+      preferredVoiceName: ''  // 允许用户记忆偏好的芬兰语发音人
     };
 
     let cards = [];
     let studyQueue = [];
     let currentCardId = null;
     let isCardFlipped = false;
+
+    // 语音引擎状态：保存所有芬兰语语音并防 GC
+    let fiVoices = [];
     let fiVoice = null;
+    let currentUtterance = null;
+    let speakTimer = null;
 
     let pomoMinutes = 25;
     let pomoSecondsLeft = 25 * 60;
@@ -891,9 +895,20 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
 `;
 
     // =========================================================================
-    // 3. 一词一专属教材原句字典（确保每个拆分词均拥有地道教材原句）
+    // 3. 一词一专属教材原句字典
     // =========================================================================
     const WORD_SPECIFIC_EXAMPLES = {
+      'paljon onnea!': ['[Paljon onnea uuteen kotiin]! Kiitos kutsusta.', '恭喜乔迁新居！谢谢邀请。'],
+      'tupaantuliaiset': ['Lauantaina [meillä on tupaantuliaiset] uudessa asunnossa.', '周六我们在新公寓举行乔迁派对。'],
+      'vieras': ['Tänään [meille tulee vieraita] illalliselle.', '今天有客人来我们家吃晚饭。'],
+      'häät': ['Heidän [häät ovat kesällä] kauniissa kirkossa.', '他们的婚礼夏天在一座美丽的教堂举行。'],
+      'valmistujaiset': ['Keväällä [juhlimme Pekan valmistujaisia] yhdessä.', '春天我们一起庆祝佩卡的毕业典礼。'],
+      'terve!': ['[Terve Pedro]! Mitä kuuluu?', '你好佩德罗！最近好吗？'],
+      'moi!': ['[Moi Olga]! Kiva nähdä sinua taas.', '嗨奥尔加！很高兴又见到你。'],
+      'heippa!': ['[Heippa! Hauskaa viikonloppua!]', '拜拜！周末愉快！'],
+      'moikka!': ['[Moikka! Nähdään huomenna] kurssilla!', '拜拜！明天课上见！'],
+      'samasta vai erikseen?': ['Tuleeko [nämä samasta vai erikseen]?', '这些一起付还是分开付？'],
+      'saisinko laskun, kiitos!': ['Anteeksi, [saisinko laskun, kiitos!]', '请问，请给我账单，谢谢！'],
       'käydä kylässä': ['Viikonloppuna [käymme kylässä tädillä] Porissa.', '周末我们去波里的姑妈家做客拜访。'],
       'vuokra': ['[Asunnon vuokra on 870 euroa] kuukaudessa.', '公寓租金每月870欧元。'],
       'vuokrata': ['Haluaisin [vuokrata valoisan kaksion] keskustasta.', '我想在市中心租一套明亮的两室一厅。'],
@@ -960,629 +975,7 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
       'halpa': ['Lounas [on täällä aika halpa] ja hyvä.', '这里的午餐相当便宜又好吃。'],
       'munkki': ['Vappuna [syömme tuoreita munkkeja] ja juomme simaa.', '五一节我们吃新鲜甜甜圈并喝蜂蜜酒。'],
       'pulla': ['Otatko [tuoretta pullaa kahvin kanssa]? – Mielelläni!', '喝咖啡配新鲜肉桂小面包吗？——我很乐意！'],
-      'mielelläni': ['Tulen [mielelläni mukaan kahville] kurssin jälkeen.', '下课后我很乐意一起去喝咖啡。'],
-      'torstai': ['Suomen kurssi [on aina torstaisin] kello kuusi.', '芬兰语课总是在每周四六点上课。'],
-      'perjantai': ['[Perjantaina meillä on saunavuoro] illalla.', '周五晚上我们有桑拿时段。'],
-      'tänään': ['[Mikä päivä tänään on]? – Tänään on maanantai.', '今天是星期几？——今天是星期一。'],
-      'ylihuomenna': ['[Ylihuomenna on keskiviikko] ja meillä on koe.', '后天是星期三，我们有考试。'],
-      'toissapäivänä': ['[Toissapäivänä satoi kaatamalla] koko päivän.', '前天下了一整天倾盆大雨。'],
-      'yksi': ['Otan [vain yhden kupin kahvia], kiitos.', '我只要一杯咖啡，谢谢。'],
-      'kaksi': ['Meillä [on kaksi lasta], tyttö ja poika.', '我们有两个孩子，一女一男。'],
-      'kolme': ['[Jäätelö maksaa kolme euroa] kioskilta.', '售货亭的冰淇淋三欧元。'],
-      'neljä': ['Talossa [on neljä kerrosta] eikä hissiä.', '这栋楼有四层且没有电梯。'],
-      'viisi': ['Kurssi [alkaa kello viisi] iltapäivällä.', '课程下午五点开始。'],
-      'kuusi': ['Minä [herään arkisin kello kuusi] aamulla.', '工作日我早上六点醒来。'],
-      'seitsemän': ['[Viikossa on seitsemän päivää] maanantaista sunnuntaihin.', '一周从周一到周日有七天。'],
-      'kahdeksan': ['Töissä [aloitan yleensä kello kahdeksan] aamulla.', '我通常早上八点开始上班。'],
-      'yhdeksän': ['Lapset [pesevät hampaat kello yhdeksän] illalla.', '孩子们晚上九点刷牙。'],
-      'kymmenen': ['Kauppa [aukeaa aamulla kello kymmenen].', '商店早上十点开门。'],
-      'sata': ['Huone [maksaa sata euroa] yöltä hotellissa.', '酒店房间每晚一百欧元。'],
-      'tuhat': ['Kirjassa [on yli tuhat uutta] sanaa.', '书里有一千多个新词。'],
-      'miljoona': ['Suomessa [asuu yli viisi miljoonaa] ihmistä.', '芬兰居住着五百多万人。'],
-      'muu': ['[Muut opiskelijat menevät] kurssin jälkeen kotiin.', '其他学生下课后回家了。'],
-      'mutta': ['Puhun suomea, [mutta en puhu espanjaa] vielä.', '我说芬兰语，但还不会说西班牙语。'],
-      'jäätelö': ['[Ostan kesällä jäätelöä] torin kioskilta.', '夏天我在集市的售货亭买冰淇淋。'],
-      'koska': ['Olga ei osta, [koska hän säästää rahaa] matkaan.', '奥尔加不买，因为她在为旅行攒钱。'],
-      'säästää': ['[Säästän rahaa uutta] polkupyörää varten.', '我在攒钱买一辆新自行车。'],
-      'sitten': ['Käyn suihkussa ja [sitten syön aamupalaa].', '我先淋浴然后吃早餐。'],
-      'istua': ['Kesäpäivänä [istumme vihreässä puistossa] yhdessä.', '夏日我们一起坐在绿色的公园里。'],
-      'kieli': ['[Suomi on kaunis kieli], jota opiskelen mielelläni.', '芬兰语是一门优美的语言，我很乐意学习。'],
-      'myös': ['[Puhun myös vähän suomea] ja englantia.', '我也说一点芬兰语和英语。'],
-      'vähän': ['Osaan [jo vähän suomea] kurssin ansiosta.', '多亏了这门课，我已经会一点芬兰语了。'],
-      'auto': ['[Alex ajaa autolla] töihin joka aamu.', '亚历克斯每天早上开车去上班。'],
-      'pyörä': ['Kesällä [ajan usein pyörällä] keskustaan.', '夏天我经常骑自行车去市中心。'],
-      'bussipysäkki': ['[Odotan bussia bussipysäkillä] kaupan edessä.', '我在商店前面的公交车站等车。'],
-      'missä': ['Anteeksi, [missä lähin bussipysäkki on]?', '请问，最近的公交车站在哪里？'],
-      'ensin': ['Menen [ensin bussilla ja sitten] metrolla kotiin.', '我先坐公交车然后坐地铁回家。'],
-      'nyt': ['[Nyt minun bussi tulee] pysäkille!', '现在我的公交车进站了！'],
-      'suomalainen': ['[Sauna on tärkeä suomalainen] perinne.', '桑拿是重要的芬兰传统。'],
-      'suomi': ['[Opiskelen suomea kurssilla] kaksi kertaa viikossa.', '我在课程上每周学两次芬兰语。'],
-      'Ruotsi': ['[Ruotsi on Suomen läntinen] naapurimaa.', '瑞典是芬兰西边的邻国。'],
-      'Norja': ['[Norja on kaunis maa] Pohjois-Euroopassa.', '挪威是北欧一个美丽的国家。'],
-      'Viro': ['Helsingistä [pääsee laivalla nopeasti Viroon].', '从赫尔辛基坐船很快就能到爱沙尼亚。'],
-      'Venäjä': ['Olga [puhuu äidinkielenään venäjää] sujuvasti.', '奥尔加母语流利地说俄语。'],
-      'Saksa': ['[Saksa on iso maa] Keski-Euroopassa.', '德国是中欧的一个大国。'],
-      'Ranska': ['Hän [matkustaa kesällä Ranskaan] lomalle.', '他夏天去法国度假。'],
-      'Kiina': ['[Kiina on kotimaani] ja puhun kiinaa.', '中国是我的祖国，我说中文。'],
-      'kiinalainen': ['[Hän on kiinalainen opiskelija] Helsingin yliopistossa.', '他是赫尔辛基大学的中国学生。'],
-      'kiina': ['[Minun äidinkieli on kiina], mutta opiskelen suomea.', '我的母语是中文，但我在学芬兰语。'],
-      'pohjoinen': ['Lapissa [pohjoisessa on talvella paljon] lunta.', '在北部的拉普兰冬天有很多雪。'],
-      'etelä': ['Helsinki [sijaitsee Etelä-Suomessa] meren rannalla.', '赫尔辛基位于芬兰南部的海滨。'],
-      'itä': ['[Itä-Suomessa on paljon kauniita] järviä ja metsiä.', '芬兰东部有许多美丽的湖泊和森林。'],
-      'länsi': ['[Pori on Länsi-Suomessa] lähellä merta.', '波里在芬兰西部靠近大海。'],
-      'pallo': ['[Otan kaksi palloa jäätelöä], suklaata ja vaniljaa.', '我要两个冰淇淋球，巧克力和香草味。'],
-      'ottaa': ['[Otan kupin kuumaa kahvia] ja tuoreen pullan.', '我要一杯热咖啡和一个新鲜肉桂面包。'],
-      'suklaa': ['[Pidän tummasta suklaasta] kahvin kanssa.', '喝咖啡时我喜欢吃黑巧克力。'],
-      'vanilja': ['[Vanilja on klassinen maku] jäätelökioskilla.', '香草是冰淇淋亭的经典口味。'],
-      'mansikka': ['Kesällä [suomalaiset mansikat ovat] todella makeita.', '夏天芬兰的草莓非常甜。'],
-      'yhteensä': ['Ostokset [maksavat yhteensä viisitoista] euroa.', '所购物品总共十五欧元。'],
-      'kortti': ['[Maksan ostokset kortilla], kiitos.', '我刷卡支付所购商品，谢谢。'],
-      'hinta': ['[Mikä tämän takin hinta on]? – Se maksaa 50 euroa.', '这件外套价格是多少？——50欧元。'],
-      'käteinen': ['Minulla [ei ole käteistä mukana], maksan kortilla.', '我随身没带现金，我刷卡付款。'],
-      'seteli': ['Lompakossa [on vain kahdenkymmenen euron] seteli.', '钱包里只有一张二十欧元的纸币。'],
-      'kolikko': ['Taskussa [on muutama euron kolikko] pysäköintiä varten.', '口袋里有几枚一欧元硬币用于停车。'],
-      'ystävä': ['[Mikko on Pedron hyvä ystävä] Suomessa.', '米科是佩德罗在芬兰的好朋友。'],
-      'jo': ['[Oletko jo kotona]? – Joo, tulin juuri.', '你已经到家了吗？——嗯，我刚到。'],
-      'ei vielä': ['[En ole vielä valmis], odota hetki!', '我还没准备好，稍等一下！'],
-      'puoli': ['[Kello on puoli kahdeksan] aamulla.', '现在是早上七点半。'],
-      'ilma': ['[Tänään on kaunis aurinkoinen ilma] ulkona.', '今天外面天气晴朗真好。'],
-      'aika': ['[Harjoitus on aika helppo], kun opiskelee.', '认真学习的话练习相当容易。'],
-      'hyvä': ['[Tämä on todella hyvä idea] viikonlopuksi.', '对于周末来说这真是个好主意。'],
-      'viileä': ['Syysiltana [ulkona on jo melko viileää].', '秋天的傍晚外面已经相当凉爽了。'],
-      'kuuma': ['[Saunassa on todella kuuma], mutta ihanaa.', '桑拿房里非常热，但很舒服。'],
-      'kylmä': ['Tammikuussa [ulkona on usein kylmä] pakkanen.', '一月份外面经常是寒冷的霜冻天气。'],
-      'valoisa': ['Kesäyö [on Suomessa todella valoisa].', '芬兰的夏夜非常明亮。'],
-      'pimeä': ['Marraskuussa [illat ovat pitkiä ja pimeitä].', '十一月的夜晚又长又黑。'],
-      'helppo': ['Suomen [ääntäminen on melko helppoa] oppia.', '芬兰语的发音学起来相当容易。'],
-      'etsiä töitä': ['[Minä etsin töitä] omalta alaltani Suomesta.', '我在芬兰寻找自己专业领域的工作。'],
-      'mukava': ['Meidän [opettaja on tosi mukava] ja kärsivällinen.', '我们的老师非常友善且有耐心。'],
-      'sama': ['[Olemme samalla suomen kurssilla] tiistaisin.', '周二我们在同一个芬兰语班上课。'],
-      'kohta': ['[Kohta puhut suomea tosi hyvin] arjessa!', '很快你就能在日常生活中把芬兰语说得很好！'],
-      'melkein': ['[Lomake on melkein valmis], tarkistan vielä osoitteen.', '表格几乎填好了，我再核对一下地址。'],
-      'vielä': ['[Asutteko vielä Espoossa] vai muutitteko jo?', '你们还住在埃斯波还是已经搬家了？'],
-      'uusi': ['[Meidän uusi koti on] valoisa kaksio.', '我们的新家是一套明亮的两室一厅。'],
-      'vanha': ['Turussa [on hieno vanha linna] joen rannalla.', '图尔库河畔有一座宏伟的古堡。'],
-      'siellä': ['Kävin Porissa ja [siellä oli tosi mukavaa].', '我去了波里，那里非常惬意。'],
-      'iso': ['[Helsinki on Suomen isoin kaupunki].', '赫尔辛基是芬兰最大的城市。'],
-      'suuri': ['Suomessa [on suuri määrä kauniita] järviä.', '芬兰有大量美丽的湖泊。'],
-      'kaunis': ['[Puisto on todella kaunis] keväällä.', '春天公园非常美丽。'],
-      'ruma': ['[Vanha harmaa rakennus on] melko ruma.', '那座灰色的旧建筑相当难看。'],
-      'pitkä': ['[Suomen talvi on pitkä] ja luminen.', '芬兰的冬天漫长且多雪。'],
-      'paljon': ['[Hän puhuu paljon suomea] työkavereiden kanssa.', '他和同事们说很多芬兰语。'],
-      'pakkasta': ['[Tänään on kymmenen astetta pakkasta] ulkona.', '今天外面零下十度。'],
-      'pilvistä': ['[Tänään on pilvistä], mutta ei sada vettä.', '今天多云，但没有下雨。'],
-      'sumuista': ['Aamulla [järven rannalla oli sumuista].', '早上湖边有雾。'],
-      'räntää': ['Marraskuussa [sataa usein räntää] ja tuulee.', '十一月经常下雨夹雪并刮风。'],
-      'tuulee': ['Meren rannalla [tuulee tänään todella kovaa].', '今天海边风刮得非常大。'],
-      'kevät': ['[Keväällä luonto herää] ja aurinko lämmittää.', '春天大自然苏醒，阳光带来温暖。'],
-      'kesä': ['[Kesällä suomalaiset viettävät aikaa] mökillä.', '夏天芬兰人在度假木屋度过时光。'],
-      'syksy': ['[Syksyllä metsässä on] paljon sieniä ja marjoja.', '秋天森林里有很多蘑菇和浆果。'],
-      'helmikuu': ['[Helmikuussa on usein parhaat] hiihtokelit.', '二月通常有最好的滑雪天气。'],
-      'maaliskuu': ['[Maaliskuussa kevätaurinko alkaa] jo lämmittää.', '三月春天的阳光已经开始变暖。'],
-      'huhtikuu': ['[Huhtikuussa lumi sulaa] nopeasti pois.', '四月积雪迅速融化。'],
-      'toukokuu': ['[Vappua juhlitaan heti toukokuun] ensimmäisenä päivänä.', '五一节就在五月的第一天庆祝。'],
-      'kesäkuu': ['[Juhannus on kesäkuun lopussa] valoisana yönä.', '仲夏节在六月底明亮的夜晚。'],
-      'heinäkuu': ['[Heinäkuu on Suomen lämpimin] kesäkuukausi.', '七月是芬兰最温暖的夏季月份。'],
-      'syyskuu': ['[Me muutamme uuteen kotiin] syyskuun alussa.', '我们在九月初搬进新家。'],
-      'lokakuu': ['[Lokakuussa puissa on kaunis] ruska.', '十月树上有美丽的秋色。'],
-      'marraskuu': ['[Marraskuu on vuoden pimein] kuukausi Suomessa.', '十一月是芬兰一年中最黑暗的月份。'],
-      'päivä': ['[Tänään on aurinkoinen päivä] ulkoilla.', '今天是个适合户外活动的晴天。'],
-      'ilta': ['[Illalla katson televisiota] ja rentoudun kotona.', '晚上我在家看电视放松。'],
-      'yö': ['[Hyvää yötä]! Nuku hyvin ja kauniita unia.', '晚安！睡个好觉，做个好梦。'],
-      'toimisto': ['[Menen aamulla toimistoon] kello kahdeksan.', '我早上八点去办公室。'],
-      'voida': ['[Voitko auttaa minua] tämän tehtävän kanssa?', '你能帮我做这道练习题吗？'],
-      'auttaa': ['[Kiitos, että autoit minua] muutossa!', '谢谢你帮我搬家！'],
-      'valmis': ['[Ruoka on nyt valmista], tulkaa syömään!', '饭现在做好了，快来吃吧！'],
-      'lasku': ['Sähkölasku [tulee kerran kuukaudessa] verkkopankkiin.', '电费账单每月一次发到网银。'],
-      'lomake': ['Täytä [tämä lomake selkeästi] ja allekirjoita se.', '请清晰填写此表格并签名。'],
-      'osoite': ['[Mikä sinun uusi osoite on] Helsingissä?', '你在赫尔辛基的新地址是什么？'],
-      'postinumero': ['Porin keskustan [postinumero on 28100].', '波里市中心的邮政编码是28100。'],
-      'kanssa': ['[Asun yhdessä perheeni kanssa] rivitalossa.', '我和家人一起住在联排别墅里。'],
-      'tyttö': ['[Meidän tyttö aloittaa koulun] tänä syksynä.', '我们的女儿今年秋天开始上学。'],
-      'poika': ['[Pieni poika leikkii iloisesti] leikkipuistossa.', '小男孩在儿童游乐场开心地玩耍。'],
-      'vauva': ['[Perheessä on pieni vauva], joka nukkuu paljon.', '家里有个小婴儿，每天睡很长时间。'],
-      'suloinen': ['[Kissanpentu on todella suloinen] ja pehmeä.', '小猫非常可爱且毛茸茸的。'],
-      'urheilu': ['[Pidän monipuolisesta urheilusta], kuten uinnista ja hiihdosta.', '我喜欢多种体育运动，比如游泳和滑雪。'],
-      'ehkä': ['[Ehkä menemme huomenna] yhdessä elokuviin.', '也许我们明天一起去看电影。'],
-      'ujo': ['Aluksi [olin vähän ujo puhumaan] suomea.', '起初我说芬兰语有点害羞。'],
-      'eronnut': ['[Hän on eronnut] ja asuu nyt yksin keskustassa.', '他已离异，现在独自住在市中心。'],
-      'suku': ['Jouluna [koko suuri suku kokoontuu] yhteen.', '圣诞节时整个大家族聚在一起。'],
-      'talo': ['[Tuo keltainen talo on] rakennettu sata vuotta sitten.', '那栋黄色房子是一百年前建造的。'],
-      'huone': ['[Asunnossa on kolme huonetta], keittiö ja sauna.', '公寓有三间卧室、厨房和桑拿。'],
-      'keittiö': ['[Keittiössä on uusi liesi] ja tilava jääkaappi.', '厨房里有新炉灶和宽敞的冰箱。'],
-      'kerros': ['Meidän [asunto on kolmannessa kerroksessa].', '我们的公寓在三楼。'],
-      'hiljainen': ['Kirjastossa [on aina rauhallista ja hiljaista].', '图书馆里总是安静而祥和。'],
-      'iloinen': ['[Olen tosi iloinen], että läpäisin kielikokeen.', '我非常高兴通过了语言考试。'],
-      'surullinen': ['[Elokuva oli lopussa vähän surullinen].', '电影结尾有点让人难过。'],
-      'onnellinen': ['[He ovat todella onnellisia] uudessa kodissaan.', '他们在新家里非常幸福。'],
-      'epäystävällinen': ['Myyjä [ei ollut yhtään epäystävällinen], päinvastoin.', '店员一点也不冷漠，恰恰相反。'],
-      'nuori': ['[Hän on nuori insinööri] suomalaisessa yrityksessä.', '他是芬兰一家公司的年轻工程师。'],
-      'vihainen': ['[Älä ole vihainen], se oli vain vahinko.', '别生气，那只是个意外。'],
-      'tukeva': ['[Pöytä on tehty tukevasta] suomalaisesta puusta.', '这张桌子是用结实的芬兰木材制成的。'],
-      'tukka': ['[Hänellä on pitkä vaalea tukka] ja siniset silmät.', '她有一头金色长发和蓝眼睛。'],
-      'hiukset': ['[Minun täytyy pestä hiukset] saunan jälkeen.', '蒸完桑拿后我得洗头发。'],
-      'suora': ['[Hänellä on pitkät suorat hiukset].', '她有一头长直发。'],
-      'vaalea': ['Monilla suomalaisilla [on luonnostaan vaalea tukka].', '许多芬兰人天生有一头浅色头发。'],
-      'tumma': ['[Hänellä on tummat silmät] ja ruskea tukka.', '他有深色的眼睛和棕色的头发。'],
-      'silmälasit': ['Lukiessa [käytän aina silmälaseja].', '看书时我总是戴眼镜。'],
-      'kalju': ['[Setäni on kalju], mutta hänellä on parta.', '我叔叔是光头，但他留着胡子。'],
-      'parta': ['Joulupukilla [on pitkä valkoinen parta].', '圣诞老人留着长长的白胡子。'],
-      'viikset': ['[Hänellä on siistit tummat viikset].', '他留着整齐的深色小胡子。'],
-      'komea': ['[Hän on pitkä ja komea mies] mustassa puvussa.', '他是个穿着黑西装的高大英俊男人。'],
-      'nätti': ['[Tämä kukkamekko on todella nätti] kesäksi.', '这条碎花连衣裙夏天穿真漂亮。'],
-      'musta': ['[Juon kahvin aina mustana] ilman maitoa.', '我喝咖啡总是喝纯黑咖啡不加牛奶。'],
-      'punainen': ['[Pihalla on perinteinen punainen] puutalo.', '院子里有一栋传统的红色木屋。'],
-      'sininen': ['Suomen lipussa [on valkoinen pohja ja sininen] risti.', '芬兰国旗是白底蓝十字。'],
-      'vihreä': ['Kesällä [metsä on kauniin vihreä].', '夏天森林是美丽的绿色。'],
-      'ruskea': ['[Karhu on iso ruskea eläin] Suomen metsissä.', '熊是芬兰森林里的大型棕色动物。'],
-      'harmaa': ['Sadepäivänä [taivas on usein harmaa].', '雨天时天空常常是灰色的。'],
-      'oranssi': ['Syksyllä [vaahteran lehdet muuttuvat oransseiksi].', '秋天枫叶变成橙色。'],
-      'pinkki': ['[Emma valitsi kaupasta pinkit] kesäsandaalit.', '艾玛在店里选了粉红色的夏季凉鞋。'],
-      'liila': ['Puutarhassa [kasvaa kauniita liiloja kukkia].', '花园里长着美丽的紫色花朵。'],
-      'äiti': ['[Minun äiti asuu Kiinassa] ja soitamme usein.', '我妈妈住在中国，我们经常通电话。'],
-      'isä': ['[Isä tekee herkullista ruokaa] viikonloppuisin.', '爸爸周末会做美味的饭菜。'],
-      'isoäiti': ['[Käymme isoäidin luona kylässä] joka sunnuntai.', '我们每周日去奶奶家看望她。'],
-      'isoisä': ['[Isoisä kertoo mielenkiintoisia tarinoita] menneisyydestä.', '爷爷讲了许多有趣的往事。'],
-      'vaimo': ['[Hän ja hänen vaimonsa matkustavat] paljon yhdessä.', '他和他的妻子经常一起旅行。'],
-      'mies': ['[Tuo pitkä mies on] meidän uusi opettaja.', '那位高个子男士是我们的新老师。'],
-      'sisko': ['[Minun sisko opiskelee lääkäriksi] yliopistossa.', '我姐妹在大学里攻读医学。'],
-      'veli': ['[Isoveli auttaa minua aina], kun tarvitsen apua.', '每当我需要帮助时哥哥总会帮我。'],
-      'tytär': ['[Heidän tytär soittaa pianoa] todella taitavasti.', '他们的女儿钢琴弹得非常娴熟。'],
-      'täti': ['[Kyllikki on Hannan mukava täti] Porissa.', '屈利基是汉娜在波里的和蔼姑妈。'],
-      'setä': ['[Setä asuu maalla] ja kalastaa järvellä.', '叔叔住在乡下并在湖里钓鱼。'],
-      'eno': ['[Eno on äidin veli] ja asuu Tampereella.', '舅舅是妈妈的兄弟，住在坦佩雷。'],
-      'serkku': ['[Minulla on monta serkkua] eri kaupungeissa.', '我在不同城市有很多表亲。'],
-      'poikaystävä': ['[Hänen poikaystävä on kotoisin] Espanjasta.', '她的男朋友来自西班牙。'],
-      'työtön': ['[Jos jäät työttömäksi], ilmoittaudu heti työvoimatoimistoon.', '如果你失业了，请立即向职业介绍所登记。'],
-      'vaatekauppa': ['[Menen keskustan vaatekauppaan] etsimään talvitakkia.', '我去市中心的服装店找一件冬衣。'],
-      'katsella': ['Kiitos avusta, [mä vaan katselen rauhassa].', '谢谢帮忙，我只是随便看看。'],
-      'koko': ['[Mikä koko tämä paita on]? – Se on koko M.', '这件衬衫是什么尺码？——是M码。'],
-      'sovituskoppi': ['[Sovituskopit ovat kaupan takaosassa] vasemmalla.', '试衣间在商店后部的左侧。'],
-      'muovipussi': ['[En tarvitse muovipussia], mulla on kangaskassi.', '我不需要塑料袋，我有帆布袋。'],
-      'kassi': ['[Pakkaan ostokset omaan kassiin] kassalla.', '我在收银台把买的东西装进自己的袋子里。'],
-      'paita': ['[Tämä valkoinen paita sopii] hyvin juhliin.', '这件白衬衫非常适合参加派对。'],
-      't-paita': ['Kesällä [käytän usein puuvillaista t-paitaa].', '夏天我经常穿纯棉T恤。'],
-      'takki': ['[Laita lämmin takki päälle], ulkona tuulee.', '穿上暖和的外套，外面刮风了。'],
-      'housut': ['[Nämä mustat housut ovat] erittäin mukavat päällä.', '这条黑裤子穿起来非常舒服。'],
-      'farkut': ['[Siniset farkut ovat suosikkivaatteeni] arjessa.', '蓝色牛仔裤是我日常生活中最喜欢的衣服。'],
-      'hame': ['Hänellä [on päällä kaunis sininen hame].', '她穿着一条漂亮的蓝色半身裙。'],
-      'puku': ['Hän [laittaa tumman puvun päälle] työhaastatteluun.', '他穿上深色西装去参加求职面试。'],
-      'sukat': ['Talvella [villasukat lämmittävät jalkoja] kotona.', '冬天在家穿羊毛袜很暖脚。'],
-      'kengät': ['[Ota kengät pois eteisessä], kun tulet sisään.', '进门时请在玄关脱掉鞋子。'],
-      'saappaat': ['Sateella [kumisaappaat pitävät jalat kuivina].', '下雨天雨靴能保持双脚干爽。'],
-      'lenkkarit': ['Juoksulenkille [tarvitsen hyvät uudet lenkkarit].', '去慢跑我需要一双好穿的新运动鞋。'],
-      'kaulaliina': ['Kiedo [lämmin kaulaliina kaulan ympärille] pakkasella.', '天冷时把暖和的围巾围在脖子上。'],
-      'huivi': ['Hänellä [on kaunis silkkinen huivi] kaulassa.', '她脖子上系着一条漂亮的丝巾。'],
-      'sateenvarjo': ['[Ota sateenvarjo mukaan], koska tänään sataa.', '带上雨伞，因为今天下雨。'],
-      'vyö': ['[Ruskea nahkavyö sopii hyvin] näihin housuihin.', '棕色皮带和这条裤子很搭。'],
-      'solmio': ['Juhlissa [miehellä on kauluspaita ja solmio].', '在庆典上男士穿着衬衫打着领带。'],
-      'jano': ['Juoksun jälkeen [minulla on kova jano].', '跑步后我非常口渴。'],
-      'kiire': ['Anteeksi, [minulla on nyt kova kiire] junaan!', '抱歉，我现在赶火车非常急！'],
-      'aamupala': ['[Syön rauhassa aamupalaa] ennen töihin lähtöä.', '去上班前我从容地吃早餐。'],
-      'aamiainen': ['Hotellissa [tarjoillaan runsas aamiainen] kello seitsemästä.', '酒店从七点起供应丰盛的早餐。'],
-      'lehti': ['[Luen aamun sanomalehteä] kahvipöydässä.', '我在咖啡桌旁看早报。'],
-      'yhdessä': ['[Teemme ruokaa yhdessä] perheen kanssa.', '我们和家人一起做饭。'],
-      'yleensä': ['[Herään yleensä kello seitsemän] arkiaamuisin.', '工作日早上我通常七点醒来。'],
-      'leipä': ['Suomalainen [ruisleipä on terveellistä ja hyvää].', '芬兰黑麦面包既健康又好吃。'],
-      'ei mitään': ['En [ostanut kaupasta mitään], koska lompakko unohtui.', '我在店里什么也没买，因为忘带钱包了。'],
-      'vain': ['[Juon aamulla vain kupin] mustaa kahvia.', '我早上只喝一杯黑咖啡。'],
-      'kahvi': ['Suomalaiset [juovat todella paljon kahvia] päivittäin.', '芬兰人每天喝非常多的咖啡。'],
-      'kokki': ['[Lauri on ammatiltaan kokki] ravintolassa.', '劳里的职业是餐厅厨师。'],
-      'työkaveri': ['[Juttelen tauolla mukavien työkavereiden] kanssa.', '休息时我和友善的同事们聊天。'],
-      'päiväkoti': ['[Lapset leikkivät päiväkodin pihalla] aamupäivällä.', '上午孩子们在幼儿园院子里玩耍。'],
-      'apteekki': ['[Haen lääkkeet apteekista] reseptillä.', '我凭处方去药店取药。'],
-      'koulu': ['[Koulu alkaa Suomessa elokuun] puolivälissä.', '芬兰的学校在八月中旬开学。'],
-      'kaveri': ['[Menen illalla kahville kaverin] kanssa.', '我晚上和朋友一起去喝咖啡。'],
-      'usein': ['[Käyn usein kirjastossa] lainaamassa kirjoja.', '我经常去图书馆借书。'],
-      'jotain': ['[Haluatko syödä jotain pientä] ennen kokousta?', '开会前你想吃点小吃吗？'],
-      'uimahalli': ['[Uimahallissa on iso allas] ja lämmin sauna.', '游泳馆里有大泳池和温暖的桑拿。'],
-      'tunti': ['[Matka kestää noin kaksi tuntia] junalla.', '坐火车行程大约需要两个小时。'],
-      'tarvita': ['[Tarvitsen apua tämän lomakkeen] täyttämisessä.', '填写这张表格我需要帮助。'],
-      'valita': ['[Voit valita vapaasti] mieleisesi kurssin.', '你可以自由选择自己喜欢的课程。'],
-      'katsoa': ['[Katsomme illalla hyvän elokuvan] sohvalla.', '晚上我们坐在沙发上看一部好电影。'],
-      'kirja': ['[Luen mielenkiintoista kirjaa] ennen nukkumaanmenoa.', '睡觉前我在看一本有趣的书。'],
-      'pestä hampaat': ['[Muista pestä hampaat] aamulla ja illalla.', '记得早晚都要刷牙。'],
-      'sanoa': ['[Mitä sinä sanoit]? En kuullut kunnolla.', '你说什么？我没听清楚。'],
-      'kun': ['[Kun aurinko paistaa], kaikki menevät ulos.', '当出太阳时，大家都到户外去。'],
-      'G + jälkeen': ['[Työpäivän jälkeen käyn] usein kuntosalilla.', '下班后我经常去健身房。'],
-      'siivota': ['[Siivoamme asunnon perusteellisesti] joka lauantai.', '我们每周六彻底打扫公寓。'],
-      'juhlia': ['[Juhlimme vappua ystävien kanssa] puistossa.', '我们和朋友们在公园庆祝五一节。'],
-      'juosta': ['[Hän juoksee viisi kilometriä] joka aamu.', '他每天早上跑五公里。'],
-      'laulaa': ['[Lapset laulavat iloisesti] musiikkitunnilla.', '孩子们在音乐课上开心地唱歌。'],
-      'tanssia': ['Juhlissa [kaikki tanssivat hyvän musiikin] tahdissa.', '在派对上大家随着动听的音乐跳舞。'],
-      'osata': ['[Osaatko ajaa autoa]? – Kyllä, minulla on ajokortti.', '你会开车吗？——是的，我有驾照。'],
-      'kirjoittaa': ['[Kirjoitan sähköpostin opettajalle] kurssista.', '我给老师写一封关于课程的邮件。'],
-      'opiskella': ['[Opiskelen suomea joka päivä] sanakorttien avulla.', '我每天借助单词卡学习芬兰语。'],
-      'harjoitella': ['[Kannattaa harjoitella puhumista] rohkeasti arjessa.', '值得在日常生活中勇敢练习口语。'],
-      'hiihtää': ['[Suomalaiset rakastavat hiihtää] talvella metsässä.', '芬兰人冬天喜欢在森林里滑雪。'],
-      'lentää': ['[Lennämme Helsingistä Lappiin] talvilomalla.', '寒假我们从赫尔辛基飞往拉普兰。'],
-      'avata': ['[Voitko avata ikkunan]? Täällä on kuuma.', '你能打开窗户吗？这里有点热。'],
-      'sulkea': ['[Muista sulkea ovi] lukkoon, kun lähdet.', '离开时记得把门锁好。'],
-      'korjata': ['[Huoltomies tulee korjaamaan] vuotavan hanan.', '维修工来修理漏水的水龙头。'],
-      'häiritä': ['[Anteeksi, häiritsenkö sinua] kesken työn?', '对不起，我打扰到你工作了吗？'],
-      'Mitä kello on?': ['Anteeksi, [mitä kello on nyt]? – Kello on kolme.', '请问现在几点了？——三点了。'],
-      'Monelta?': ['[Monelta juna lähtee] Tampereelle? – Kello kymmenen.', '去坦佩雷的火车几点发车？——十点。'],
-      'ehtiä': ['[Kiirehdi, jotta ehdimme] ajoissa bussiin!', '快点，好让我们及时赶上公交车！'],
-      'vuokranantaja': ['[Vuokranantaja on todella ystävällinen] ja avulias.', '房东非常友好且乐于助人。'],
-      'vuokralainen': ['[Uusi vuokralainen muuttaa asuntoon] kuun alussa.', '新租客在月初搬进公寓。'],
-      'neliömetri': ['[Asunto on 55 neliömetriä] ja siinä on parveke.', '公寓55平方米，带有一个阳台。'],
-      'takuuvuokra': ['[Takuuvuokra on kahden kuukauden] vuokraa vastaava summa.', '押金金额相当于两个月的房租。'],
-      'vesimaksu': ['[Vesimaksu maksetaan erikseen] joka kuukausi.', '水费每月单独缴纳。'],
-      'yksiö': ['[Opiskelija asuu siistissä yksiössä] lähellä yliopistoa.', '学生住在大学附近一套整洁的一室公寓里。'],
-      'kolmio': ['[Lapsiperhe etsii tilavaa kolmiota] rauhalliselta alueelta.', '有孩子的家庭在安静区域寻找宽敞的三室一厅。'],
-      'kerrostalo': ['[Asumme kerrostalon neljännessä kerroksessa].', '我们住在公寓楼的四楼。'],
-      'rivitalo': ['[Rivitalossa on oma pieni] takapiha ja terassi.', '联排别墅有自己的小后院和露台。'],
-      'omakotitalo': ['[He haaveilevat omakotitalosta] järven rannalla.', '他们梦想在湖边拥有一栋独栋别墅。'],
-      'sijainti': ['[Asunnon sijainti on erinomainen] lähellä asemaa.', '公寓位置极佳，靠近车站。'],
-      'alue': ['[Tämä alue on todella rauhallinen] ja vihreä.', '这个区域非常安静且绿意盎然。'],
-      'viihtyisä': ['[Kahvila on pieni mutta todella viihtyisä].', '咖啡馆虽小但非常舒适宜人。'],
-      'kodikas': ['[Olemme sisustaneet olohuoneen kodikkaaksi].', '我们把客厅布置得很温馨。'],
-      'hissi': ['[Talossa on uusi hissi], joten muutto on helppoa.', '楼里有新电梯，所以搬家很轻松。'],
-      'portaat': ['[Kävelen aina portaat ylös] kuntoilun vuoksi.', '为了锻炼身体我总是走楼梯上去。'],
-      'parveke': ['Kesällä [juomme aamukahvit parvekkeella].', '夏天我们在阳台上喝早咖啡。'],
-      'sauna': ['[Suomalaisessa asunnossa on usein] oma sähkösauna.', '芬兰公寓里经常带有自己的电桑拿。'],
-      'pesutupa': ['[Taloyhtiön pesutupa on ilmainen] asukkaille.', '公寓楼的公共洗衣房对住户免费。'],
-      'kellari': ['[Polkupyörät säilytetään talon kellarissa].', '自行车存放在大楼地下室。'],
-      'parkkipaikka': ['[Autolle on varattu oma parkkipaikka] pihalla.', '院子里为汽车预留了专属停车位。'],
-      'autotalli': ['Talvella [auto pysyy lämpimänä autotallissa].', '冬天汽车停在车库里能保持温暖。'],
-      'näyttö': ['[Asunnossa on yleinen näyttö] sunnuntaina kello kaksi.', '周日下午两点公寓有公开看房。'],
-      'odottaa': ['[Odotan innolla kesälomaa] ja matkaa.', '我满怀期待地等着暑假和旅行。'],
-      'muutto': ['[Muutto uuteen kotiin sujui] nopeasti kavereiden avulla.', '在朋友们的帮助下搬进新家进行得很顺利。'],
-      'pakettiauto': ['[Vuokrasimme ison pakettiauton] huonekaluja varten.', '我们租了一辆大厢式货车来拉家具。'],
-      'nostaa': ['[Nostetaan tämä sohva yhdessä] olohuoneeseen.', '我们一起把这张沙发抬进客厅吧。'],
-      'laatikko': ['[Kaikki kirjat on pakattu pahvilaatikoihin].', '所有的书都装进了纸箱里。'],
-      'naapuri': ['[Uudet naapurit toivottivat meidät] lämpimästi tervetulleiksi.', '新邻居们热情地欢迎了我们。'],
-      'siisti': ['[Huone on aina siisti], kun tavarat ovat paikallaan.', '东西归位时房间总是很整洁。'],
-      'sotkuinen': ['Lastenhuone [on leikkien jälkeen vähän sotkuinen].', '玩耍之后儿童房有点凌乱。'],
-      'puhdas': ['[Puhdas ilma ja luonto ovat] Suomen vahvuuksia.', '洁净的空气和自然是芬兰的优势。'],
-      'likainen': ['[Laita likaiset vaatteet pyykkikoriin] kylpyhuoneessa.', '把脏衣服放进浴室的洗衣篮里。'],
-      'makuuhuone': ['[Makuuhuoneessa on leveä sänky] ja vaatekaappi.', '卧室里有一张宽床和衣柜。'],
-      'kylpyhuone': ['[Kylpyhuoneessa on suihku, pesukone] ja lattialämmitys.', '浴室里有淋浴、洗衣机和地暖。'],
-      'eteinen': ['[Eteisessä on iso peili] ja naulakko takeille.', '玄关有大镜子和挂外套的衣帽架。'],
-      'lattia': ['[Puulattia tuntuu lämpimältä] jalkojen alla.', '木地板踩在脚下感觉很温暖。'],
-      'katto': ['[Huoneessa on korkea valkoinen katto].', '房间有高高的白色天花板。'],
-      'seinä': ['[Ripustimme taulun olohuoneen seinälle].', '我们把画挂在了客厅墙上。'],
-      'ovi': ['[Muista sulkea ulko-ovi] huolellisesti.', '记得仔细关好大门。'],
-      'ikkuna': ['[Ikkunasta avautuu kaunis näkymä] järvelle.', '从窗户望出去可以看到美丽的湖景。'],
-      'pöytä': ['[Ruokapöydän ympärillä on kuusi] tuolia.', '餐桌周围有六把椅子。'],
-      'tuoli': ['[Ota tuoli ja istu alas], ole hyvä!', '搬把椅子坐下吧，请！'],
-      'sohva': ['[Uusi harmaa sohva on] erittäin mukava.', '新的灰色沙发非常舒适。'],
-      'nojatuoli': ['[Isoisä lukee lehteä mukavassa nojatuolissa].', '爷爷坐在舒适的扶手椅上看报纸。'],
-      'kaappi': ['[Astiat ovat keittiön yläkaapissa].', '餐具放在厨房的上层橱柜里。'],
-      'sänky': ['[Uusi sänky on todella pehmeä] ja leveä.', '新床又软又宽。'],
-      'lamppu': ['[Sytytä lamppu], koska ulkona hämärtää jo.', '把灯打开吧，因为外面天已经黑了。'],
-      'matto': ['[Lattialla on perinteinen suomalainen räsymatto].', '地板上铺着传统的芬兰碎布地毯。'],
-      'verhot': ['[Vedä verhot kiinni illalla] ennen nukkumaanmenoa.', '晚上睡觉前把窗帘拉上。'],
-      'peili': ['[Katsoin peiliin] ennen kuin lähdin ulos.', '出门前我照了照镜子。'],
-      'jääkaappi': ['[Maito ja juusto säilyvät kylminä jääkaapissa].', '牛奶和奶酪在冰箱里保鲜。'],
-      'pakastin': ['[Marjat ja jäätelö ovat pakastimessa].', '浆果和冰淇淋放在冷冻柜里。'],
-      'pesukone': ['[Laitan pyykit pesukoneeseen] pyörimään.', '我把衣服放进洗衣机里洗。'],
-      'uuni': ['[Paistan pullat uunissa] kahdessasadassa asteessa.', '我在烤箱里用两百度烤肉桂面包。'],
-      'hella': ['[Keitto kiehuu hiljalleen hellalla].', '汤在灶台上慢慢煮着。'],
-      'mikroaaltouuni': ['[Lämmitän lounaan nopeasti mikroaaltouunissa].', '我用微波炉快速热一下午饭。'],
-      'vedenkeitin': ['[Keitän vettä teetä varten vedenkeittimellä].', '我用电水壶烧水泡茶。'],
-      'suihku': ['[Käyn lämpimässä suihkussa] joka aamu.', '我每天早上洗个热水澡。'],
-      'pesuallas': ['[Pesen kädet saippualla pesualtaassa].', '我在洗手盆用肥皂洗手。'],
-      'huoltoyhtiö': ['[Soita huoltoyhtiöön], jos avain unohtuu kotiin.', '如果把钥匙忘在家里，就给物业公司打电话。'],
-      'huoltomies': ['[Huoltomies auraa lumet pihalta] talvella.', '冬天维修工清理院子里的积雪。'],
-      'varata': ['[Haluan varata ajan lääkärille] huomiselle.', '我想预约明天的医生门诊。'],
-      'saunavuoro': ['[Meillä on oma saunavuoro] joka lauantai kello kuusi.', '我们每周六六点有专属的桑拿时段。'],
-      'pitkästä aikaa': ['[Kiva nähdä pitkästä aikaa]! Mitä sinulle kuuluu?', '好久不见真高兴！你最近怎么样？'],
-      'tuliainen': ['[Toin sinulle pienen tuliaisen] matkalta.', '我从旅途中给你带了一点小礼物。'],
-      'tuore': ['[Tuore leipä tuoksuu ihanalta] aamulla.', '早上新鲜出炉的面包闻起来太香了。'],
-      'matka': ['[Matka Helsingistä Rovaniemelle kestää] yöjunalla yön yli.', '从赫尔辛基到罗瓦涅米的夜班火车要开一夜。'],
-      'aikoa': ['[Aion opiskella suomea ahkerasti] tänä vuonna.', '今年我打算勤奋学习芬兰语。'],
-      'viipyä': ['[Viivymme mökillä koko viikonlopun] rentoutuen.', '我们整个周末都待在木屋里放松。'],
-      'tärkeä': ['[Kielitaito on erittäin tärkeä] työnhaussa.', '语言能力在求职中非常重要。'],
-      'upea': ['[Kansallispuistossa on upea luonto] ja puhdas ilma.', '国家公园里有绝美的自然风光和洁净的空气。'],
-      'näköala': ['[Hotellihuoneesta on upea näköala] merelle.', '从酒店房间可以看到绝美的海景。'],
-      'herkullinen': ['[Äidin tekemä lohikeitto on] aina herkullista.', '妈妈做的三文鱼汤总是那么美味。'],
-      'maistaa': ['[Haluatko maistaa tätä suomalaista] marjapiirakkaa?', '你想尝尝这道芬兰浆果派吗？'],
-      'yöpyä': ['[Yövymme mukavassa hotellissa] keskustassa.', '我们在市中心一家舒适的酒店过夜。'],
-      'tarjous': ['[Kaupassa on hyvä tarjous] tuoreesta lohesta.', '商店里新鲜三文鱼有很好的特价。'],
-      'pääsylippu': ['[Ostin pääsyliput konserttiin] jo etukäteen.', '我提前买好了音乐会的门票。'],
-      'mökki': ['[Monilla suomalaisilla on kesämökki] järven rannalla.', '许多芬兰人在湖边有夏日度假木屋。'],
-      'saari': ['[Suomenlinna on historiallinen linnoitus saaressa].', '芬兰堡是岛上一座历史悠久的要塞。'],
-      'järvi': ['[Suomea kutsutaan tuhansien järvien] maaksi.', '芬兰被称为“千湖之国”。'],
-      'meri': ['[Itämeri ympäröi Etelä- ja Länsi-Suomea].', '波罗的海环绕着芬兰南部和西部。'],
-      'vene': ['[Soudamme veneellä järvelle] kalastamaan illalla.', '傍晚我们划船去湖上钓鱼。'],
-      'kirkko': ['[Helsingin tuomiokirkko on kuuluisa] valkoinen kirkko.', '赫尔辛基大教堂是著名的白色教堂。'],
-      'museo': ['[Kansallismuseossa oppii paljon] Suomen historiasta.', '在国家博物馆可以了解到很多芬兰历史。'],
-      'teatteri': ['[Menemme lauantai-iltana teatteriin] katsomaan näytelmää.', '周六晚上我们去剧院看话剧。'],
-      'elokuvateatteri': ['[Uusi suomalainen elokuva tulee] elokuvateatteriin perjantaina.', '新的芬兰电影周五在电影院上映。'],
-      'kauppahalli': ['[Vanhassa kauppahallissa myydään] tuoretta kalaa ja herkkuja.', '老室内市场里售卖新鲜鱼类和各种美食。'],
-      'kauppakeskus': ['[Isossa kauppakeskuksessa on kymmeniä] eri liikkeitä.', '大型购物中心里有几十家不同的商铺。'],
-      'huvipuisto': ['[Linnanmäki on suosittu huvipuisto] Helsingissä.', '林南海滩是赫尔辛基热门的游乐园。'],
-      'eläintarha': ['[Korkeasaaren eläintarha sijaitsee] saaressa.', '科尔克亚萨里动物园位于一座岛上。'],
-      'juna': ['[Juna saapuu asemalle täsmälleen] aikataulun mukaan.', '火车准时按时刻表到达车站。'],
-      'lentokone': ['[Lentokone nousee ilmaan] Helsinki-Vantaan kentältä.', '飞机从赫尔辛基-万塔机场起飞。'],
-      'laiva': ['[Iso matkustajalaiva kulkee] Helsingin ja Tukholman välillä.', '大型客轮往返于赫尔辛基和斯德哥尔摩之间。'],
-      'taksi': ['[Otimme taksin rautatieasemalta] suoraan hotellille.', '我们从火车站打出租车直接去了酒店。'],
-      'rautatieasema': ['[Helsingin päärautatieasema on] keskustan sydämessä.', '赫尔辛基中央火车站位于市中心心脏地带。'],
-      'satama': ['[Laiva lähtee Länsisatamasta] kello kymmenen.', '轮船十点从西港出发。'],
-      'vastaanotto': ['[Hotellin vastaanotto on avoinna] ympäri vuorokauden.', '酒店前台24小时开放。'],
-      'varaus': ['[Minulla on huonevaraus kahdeksi] yöksi.', '我预订了两晚的房间。'],
-      'avainkortti': ['[Saat avainkortin huoneeseen] vastaanotosta.', '你可以从前台领取房卡。'],
-      'tupaantuliaiset': ['[Järjestämme tupaantuliaiset ystäville] ensi lauantaina.', '下周六我们为朋友们举办乔迁派对。'],
-      'vieras': ['[Vieraat toivat kukkia ja suklaata] tuliaisiksi.', '客人们带来了鲜花和巧克力作为礼物。'],
-      'häät': ['[Kesähäät järven rannalla olivat] todella tunnelmalliset.', '湖畔的夏日婚礼非常有氛围。'],
-      'valmistujaiset': ['[Juhlimme siskon valmistujaisia] koko perheen voimin.', '全家人一起庆祝姐妹的毕业典礼。'],
-      'avara': ['[Olohuone on valoisa ja avara] isojen ikkunoiden ansiosta.', '多亏了大窗户，客厅明亮又宽敞。'],
-      'kotitehtävä': ['[Teen suomen kotitehtävät aina] heti tunnin jälkeen.', '我总是在下课后立刻做芬兰语家庭作业。'],
-      'läppäri': ['[Otan läppärin mukaan kahvilaan] opiskelua varten.', '我带着笔记本电脑去咖啡馆学习。'],
-      'tulinen': ['[Thaimaalainen ruoka on usein] melko tulista.', '泰国菜通常相当辣。'],
-      'mieto': ['[Tämä kastike on mieto] ja sopii myös lapsille.', '这款酱汁很清淡，也适合孩子们吃。'],
-      'sopiva': ['[Keiton lämpötila on nyt juuri sopiva].', '汤的温度现在刚刚好。'],
-      'banaani': ['[Otan välipalaksi banaanin] ja jogurtin.', '我吃一根香蕉和酸奶当加餐。'],
-      'appelsiini': ['[Tuore appelsiinimehu maistuu] hyvältä aamulla.', '新鲜橙汁早上喝起来很棒。'],
-      'sitruuna': ['[Purista vähän sitruunaa kalan] päälle.', '往鱼上面挤一点柠檬汁。'],
-      'päärynä': ['[Mehukas päärynä on makea] hedelmä.', '多汁的梨是一种甜美的水果。'],
-      'viinirypäle': ['[Ostin rasiallisen vihreitä viinirypäleitä] torilta.', '我在集市买了一盒青葡萄。'],
-      'kurkku': ['[Suomalainen kurkku on raikasta] ja rapeaa.', '芬兰黄瓜清爽又脆嫩。'],
-      'paprika': ['[Punainen paprika tuo väriä] salaattiin.', '红甜椒给沙拉增添了色彩。'],
-      'peruna': ['[Uudet perunat ja tilli kuuluvat] suomalaiseen kesään.', '新土豆配莳萝是芬兰夏天的标配。'],
-      'porkkana': ['[Raastan porkkanaa tuoreeseen salaattiin].', '我把胡萝卜擦丝放进新鲜沙拉里。'],
-      'sipuli': ['[Kuullota hienonnettu sipuli pannulla] öljyssä.', '把切碎的洋葱用油在平底锅里炒香。'],
-      'valkosipuli': ['[Valkosipuli antaa hyvää makua] pastakastikkeeseen.', '大蒜给意面酱增添了美味。'],
-      'mustikka': ['[Mustikat ovat täynnä vitamiineja] ja antioksidantteja.', '蓝莓富含维生素和抗氧化物。'],
-      'puolukka': ['[Puolukkahillo sopii perinteisesti] lihapullien kanssa.', '越橘酱传统上和肉丸子是绝配。'],
-      'vadelma': ['[Tuoreet vadelmat maistuvat ihanilta] vaniljajäätelön kanssa.', '新鲜覆盆子配香草冰淇淋味道绝佳。'],
-      'lohi': ['[Uunilohi on yksi suosituimmista] arkiruoista Suomessa.', '烤三文鱼是芬兰最受欢迎的家常菜之一。'],
-      'kala': ['[Suomessa syödään paljon tuoretta järvikalaa].', '在芬兰人们吃很多新鲜的湖鱼。'],
-      'kana': ['[Paistan kanaa ja kasviksia] wokkipannulla.', '我用炒锅煎鸡肉和蔬菜。'],
-      'liha': ['[Hän ei syö punaista lihaa], vaan suosii kasvisruokaa.', '他不吃红肉，而偏爱素食。'],
-      'maito': ['[Suomalaiset juovat maitoa ruokajuomana] lounaalla.', '芬兰人午餐时常喝牛奶佐餐。'],
-      'mehu': ['[Lapset juovat mielellään omenamehua] juhlissa.', '孩子们在派对上喜欢喝苹果汁。'],
-      'vesi': ['[Suomalainen hanavesi on puhdasta] ja raikasta juoda.', '芬兰的自来水干净清爽，可直接饮用。'],
-      'tee': ['[Juon illalla kupin lämmintä yrttiteetä].', '晚上我喝一杯热草本茶。'],
-      'olut': ['[Saunan jälkeen maistuu kylmä olut] tai vissy.', '蒸完桑拿后喝冰啤酒或气泡水很惬意。'],
-      'viini': ['[Tarjoamme illallisella lasillisen hyvää punaviiniä].', '晚餐时我们奉上一杯上好的红酒。'],
-      'juusto': ['[Laitan leivän päälle voita ja juustoa].', '我在面包上抹黄油并放上奶酪。'],
-      'voi': ['[Leivonnassa käytetään usein aitoa voita].', '烘焙时经常使用纯正黄油。'],
-      'muna': ['[Keitän kaksi kananmunaa aamupalaksi].', '我煮两个鸡蛋当早餐。'],
-      'salaatti': ['[Raikas vihreä salaatti sopii] joka aterialle.', '清爽的绿色沙拉适合每一顿餐食。'],
-      'riisi': ['[Keitän riisiä kanakastikkeen lisukkeeksi].', '我煮米饭来搭配鸡肉酱。'],
-      'pasta': ['[Pasta valmistuu nopeasti kiireisenä] arkipäivänä.', '意面在忙碌的工作日能很快做好。'],
-      'kakku': ['[Leivoimme syntymäpäiväksi suuren mansikkakakun].', '我们为生日烤了一个大草莓蛋糕。'],
-      'keksi': ['[Kahvin kanssa tarjotaan kaurakeksejä] ja pullaa.', '喝咖啡时搭配燕麦饼干和肉桂面包。'],
-      'sokeri': ['[Käytätkö kahvissa maitoa vai sokeria]? – En kumpaakaan.', '你喝咖啡加牛奶还是加糖？——都不加。'],
-      'lasi': ['[Kaada minulle lasi kylmää vettä], kiitos.', '请给我倒一杯冷水，谢谢。'],
-      'kuppi': ['[Pöydällä on kaksi kaunista kahvikuppia].', '桌上有两个漂亮的咖啡杯。'],
-      'kulho': ['[Salaatti on isossa lasikulhossa] pöydän keskellä.', '沙拉装在桌子中央的大玻璃碗里。'],
-      'haarukka': ['[Haarukka laitetaan lautasen vasemmalle puolelle].', '叉子放在盘子的左边。'],
-      'veitsi': ['[Terävä veitsi helpottaa vihannesten pilkkomista].', '锋利的刀让切蔬菜更容易。'],
-      'lusikka': ['[Keittoa syödään isolla ruokalusikalla].', '喝汤要用大汤勺。'],
-      'välipala': ['[Koulun jälkeen lapset syövät terveellisen välipalan].', '放学后孩子们吃健康的加餐。'],
-      'päivällinen': ['[Perhe syö päivällistä yhdessä] kello viisi.', '全家人五点一起吃晚餐。'],
-      'iltapala': ['[Ennen nukkumaanmenoa syön kevyen iltapalan].', '睡觉前我吃一顿清淡的夜宵。'],
-      'makea': ['[Suomalainen suklaa on ihanan makeaa] ja täyteläistä.', '芬兰巧克力香甜浓郁。'],
-      'hapan': ['[Sitruuna ja puolukka maistuvat happamilta].', '柠檬和越橘尝起来酸酸的。'],
-      'suolainen': ['[Sipsit ja suolapähkinät ovat suolaisia] herkkuja.', '薯片和咸花生是咸味零食。'],
-      'edessä': ['[Auto on pysäköity talon edessä] kadulla.', '汽车停在房子前面的街上。'],
-      'takana': ['[Talon takana on kaunis metsä] ja lenkkipolku.', '房子后面有一片美丽的森林和慢跑小径。'],
-      'vieressä': ['[Apteekki sijaitsee aivan kaupan vieressä].', '药店就在商店旁边。'],
-      'välissä': ['[Kirjasto on pankin ja kahvilan välissä].', '图书馆在银行和咖啡馆之间。'],
-      'ympärillä': ['[Kaikki istuvat iloisesti nuotion ympärillä].', '大家开心地围坐在篝火周围。'],
-      'päällä': ['[Avaimet ovat eteisessä lipaston päällä].', '钥匙在玄关的五斗柜上面。'],
-      'alla': ['[Kissa nukkuu rauhallisesti pöydän alla].', '猫安静地睡在桌子下面。'],
-      'risteys': ['[Jatka suoraan seuraavaan isoon risteykseen].', '一直往前走到下一个大十字路口。'],
-      'oikealle': ['[Käänny kirkon kohdalta oikealle] puistokadulle.', '在教堂处向右转进入林荫大道。'],
-      'suoraan eteenpäin': ['[Kävele suoraan eteenpäin] noin kaksisataa metriä.', '一直向前走大约两百米。'],
-      'pomo': ['[Meidän pomo on reilu ja kuuntelee] työntekijöitä.', '我们的老板很公正，愿意倾听员工的心声。'],
-      'yritys': ['[Hän perusti oman pienen yrityksen] viime vuonna.', '他去年创办了自己的小公司。'],
-      'firma': ['[Missä firmassa sinä olet töissä] nykyään?', '你现在在哪家公司上班？'],
-      'kulkukortti': ['[Tarvitset kulkukortin päästäksesi sisään] toimistoon.', '你需要门禁卡才能进入办公室。'],
-      'laittaa': ['[Laita takki naulakkoon] ja tule peremmälle.', '把外套挂在衣帽架上，请往里走。'],
-      'tavara': ['[Pakkasin kaikki tärkeät tavarat] reppuun.', '我把所有重要物品都装进了背包。'],
-      'työnantaja': ['[Hyvä työnantaja huolehtii henkilökunnan] hyvinvoinnista.', '好雇主会关心员工的身心健康。'],
-      'kokous': ['[Meillä on tärkeä kokous asiakkaan kanssa] aamupäivällä.', '上午我们和客户有一个重要会议。'],
-      'palaveri': ['[Maanantaiaamun tiimipalaveri kestää] puoli tuntia.', '周一早上的团队例会持续半小时。'],
-      'neuvotteluhuone': ['[Neuvotteluhuone on varattu] kello kymmeneen asti.', '会议室一直预订到十点。'],
-      'neuvotella': ['[Neuvottelemme uuden sopimuksen ehdoista] yhdessä.', '我们一起协商新合同的条款。'],
-      'projekti': ['[Saimme ison projektin valmiiksi] aikataulussa.', '我们按时完成了这个大项目。'],
-      'osasto': ['[Hän työskentelee markkinointiosastolla] asiantuntijana.', '他在市场部担任专家。'],
-      'paitsi': ['[Kaikki tulivat kokoukseen paitsi sairastunut] kollega.', '除了生病的同事外，大家都来开会了。'],
-      'jatkaa': ['[Jatkamme keskustelua kahvitauon jälkeen].', '咖啡休息后我们继续讨论。'],
-      'ongelma': ['[Ratkaisimme teknisen ongelman] nopeasti yhdessä.', '我们一起很快解决了技术问题。'],
-      'käytävä': ['[Kävele pitkää käytävää pitkin] hissille.', '沿着长走廊走到电梯处。'],
-      'kahviautomaatti': ['[Toimiston kahviautomaatista saa myös] kuumaa kaakaota.', '办公室的咖啡机也能接热可可。'],
-      'eväät': ['[Otan usein omat eväät mukaan] töihin.', '我经常自带便当去上班。'],
-      'työaika': ['[Liukuva työaika helpottaa arjen] suunnittelua.', '弹性工时让日常安排更加轻松。'],
-      'työvuoro': ['[Sairaanhoitajalla on tänään iltavuoro] sairaalassa.', '护士今天在医院上晚班。'],
-      'työsopimus': ['[Lue työsopimus huolellisesti läpi] ennen allekirjoitusta.', '签字前请仔细通读劳动合同。'],
-      'palkka': ['[Palkka maksetaan tilille] kuukauden viimeisenä päivänä.', '薪水在每月最后一天打入银行账户。'],
-      'sairausloma': ['[Lääkäri kirjoitti kolme päivää sairauslomaa] flunssan takia.', '医生因为感冒开了三天病假。'],
-      'aikataulu': ['[Tiukka aikataulu vaatii hyvää] organisointikykyä.', '紧凑的时间表需要良好的组织能力。'],
-      'stressi': ['[Liikunta ja luonto auttavat vähentämään stressiä].', '运动和大自然有助于减轻压力。'],
-      'tulostin': ['[Tulostimesta on paperi loppu], lisään sitä.', '打印机没纸了，我去加点纸。'],
-      'tulostaa': ['[Tulostan junaliput varmuuden vuoksi] paperille.', '为了保险起见我把火车票打印在纸上。'],
-      'skannata': ['[Skannaan allekirjoitetun sopimuksen] ja lähetän sen.', '我把签好字的合同扫描并发送过去。'],
-      'lounastauko': ['[Pidämme lounastauon kello kaksitoista] henkilöstöravintolassa.', '我们十二点在员工餐厅午休。'],
-      'ruokala': ['[Yliopiston ruokalassa on edullinen] ja monipuolinen lounas.', '大学食堂的午餐实惠又丰富。'],
-      'lääkäri': ['[Lääkäri tutkii potilaan] ja määrää sopivan hoidon.', '医生检查病人并开出合适的治疗方案。'],
-      'sairaanhoitaja': ['[Sairaanhoitaja ottaa verikokeen] terveysasemalla.', '护士在社区卫生站抽血化验。'],
-      'arkkitehti': ['[Alvar Aalto oli maailmankuulu suomalainen arkkitehti].', '阿尔瓦·阿尔托是享誉世界的芬兰建筑师。'],
-      'yrittäjä': ['[Monet suomalaiset ovat pienyrittäjiä] eri aloilla.', '许多芬兰人是各行各业的小微创业者。'],
-      'myyjä': ['[Ystävällinen myyjä auttoi löytämään] oikean koon.', '友善的售货员帮忙找到了合适的尺码。'],
-      'siivooja': ['[Siivooja pitää toimiston tilat] puhtaina ja siisteinä.', '清洁工保持办公场所干净整洁。'],
-      'poliisi': ['[Suomessa ihmiset luottavat poliisiin] erittäin paljon.', '在芬兰民众对警察非常信任。'],
-      'palomies': ['[Palomies saapui paikalle nopeasti] hälytyksen jälkeen.', '接到报警后消防员迅速赶到现场。'],
-      'toimittaja': ['[Toimittaja haastatteli ministeriä] iltauutisiin.', '记者为晚间新闻采访了部长。'],
-      'kampaaja': ['[Varasin ajan kampaajalle] hiustenleikkaukseen.', '我预约了理发师剪头发。'],
-      'sihteeri': ['[Sihteeri järjesti kokousaikataulut] kaikille osallistujille.', '秘书为所有参会人员安排了会议时间表。'],
-      'tilata': ['[Voimme tilata ruokaa myös kotiinkuljetuksella].', '我们也可以点外卖送到家。'],
-      'annos': ['[Tämä kasvisannos on todella runsas] ja maukas.', '这份素食餐分量很足且美味。'],
-      'alkuruoka': ['[Otimme alkuruoaksi kermaista sienikeittoa].', '我们前菜点了奶油蘑菇汤。'],
-      'jälkiruoka': ['[Jälkiruoaksi tilasimme suklaakakkua] ja kahvia.', '甜点我们点了巧克力蛋糕和咖啡。'],
-      'ruokalista': ['[Saisinko katsoa ruokalistaa], kiitos?', '请问能让我看一下菜单吗？'],
-      'Saisinko laskun, kiitos!': ['[Anteeksi, saisinko laskun, kiitos]! Maksan kortilla.', '请问能给我账单吗，谢谢！我刷卡。'],
-      'laituri': ['[Juna odottaa jo laiturilla numero kaksi].', '火车已经在二号站台等候了。'],
-      'matkatavarat': ['[Muista huolehtia omista matkatavaroista] asemalla.', '在车站记得照看好自己的行李。'],
-      'matkalaukku': ['[Pakkasin ison matkalaukun] kahden viikon lomalle.', '我为两周的假期收拾了一个大行李箱。'],
-      'reppu': ['[Kannan kirjoja ja eväitä selässä repussa].', '我背着双肩包装书和午饭。'],
-      'myöhästyä': ['[Juoksin asemalle, etten myöhästyisi] aamujunasta.', '我跑向车站，免得错过早班火车。'],
-      'ehtiä junaan': ['[Ehdimme juuri ja juuri junaan] ennen ovien sulkeutumista.', '我们在车门关闭前勉强赶上了火车。'],
-      'konduktööri': ['[Konduktööri tarkistaa matkaliput] junassa.', '列车员在火车上检票。'],
-      'passi': ['[Tarkista, että passi on voimassa] ennen ulkomaanmatkaa.', '出国旅行前请检查护照是否在有效期内。'],
-      'henkilökortti': ['[Pohjoismaissa matkustamiseen riittää virallinen henkilökortti].', '在北欧国家旅行有官方身份证就足够了。'],
-      'viisumi': ['[Jotkut matkailijat tarvitsevat viisumin] Schengen-alueelle.', '部分旅客前往申根区需要办理签证。'],
-      'tulli': ['[Tullissa tarkistetaan matkustajien tavaroita] rajalla.', '海关在边境检查旅客的行李物品。'],
-      'turvatarkastus': ['[Lentokentän turvatarkastus sujui tänään] todella nopeasti.', '今天机场的安检进行得非常快。'],
-      'portti': ['[Koneeseen nousu alkaa portilta numero kaksitoista].', '十二号登机口开始登机。'],
-      'opas': ['[Paikallinen opas kertoi mielenkiintoisia tarinoita] linnasta.', '当地导游讲述了关于城堡的有趣故事。'],
-      'kartta': ['[Katsotaan reittiä puhelimen kartasta].', '我们用手机地图看看路线吧。'],
-      'matkamuisto': ['[Ostin pienen muumimukin matkamuistoksi] Suomesta.', '我买了一个小姆明马克杯作为芬兰纪念品。'],
-      'valittaa': ['[Asiakas valitti huonosta palvelusta] kaupassa.', '顾客在店里投诉服务态度差。'],
-      'korvaus': ['[Saimme korvauksen myöhästyneestä lennosta] lentoyhtiöltä.', '我们从航空公司获得了航班延误赔偿。'],
-      'vakuutus': ['[Matkavakuutus on erittäin tärkeä] ulkomailla matkustaessa.', '出国旅行时旅行保险非常重要。'],
-      'matkavakuutus': ['[Ota aina matkavakuutus mukaan] pidemmälle matkalle.', '长途旅行时一定要买好旅行险。'],
-      'varastaa': ['[Varas yritti varastaa lompakon] ruuhkaisessa metrossa.', '小偷试图在拥挤的地铁里偷钱包。'],
-      'terveys': ['[Terveys on elämän tärkein asia].', '健康是生命中最重要的事。'],
-      'sairas': ['[Olen tänään sairas], enkä voi tulla kouluun.', '我今天生病了，不能来学校。'],
-      'flunssa': ['[Syksyllä monet sairastuvat tavalliseen flunssaan].', '秋天很多人会得普通感冒。'],
-      'yskä': ['[Kova yskä häiritsi nukkumista] viime yönä.', '昨晚剧烈的咳嗽影响了睡眠。'],
-      'nuha': ['[Minulla on nuha] ja nenä on tukossa.', '我流鼻涕而且鼻子堵住了。'],
-      'päänsärky': ['[Kovaan päänsärkyyn auttaa lepo] ja särkylääke.', '休息和止痛药有助于缓解剧烈头痛。'],
-      'vatsakipu': ['[Vatsakipu meni ohi], kun join lämmintä teetä.', '喝了热茶后腹痛缓解了。'],
-      'selkäkipu': ['[Pitkä istuminen aiheuttaa helposti selkäkipua].', '久坐很容易引起背痛。'],
-      'ihottuma': ['[Lapselle tuli pientä punaista ihottumaa] poskiin.', '孩子脸颊上出了一点小红疹。'],
-      'tulehdus': ['[Korvatulehdus hoidetaan usein antibiootilla].', '耳部发炎通常用抗生素治疗。'],
-      'päivystys': ['[Illalla ja viikonloppuna sairaalassa toimii päivystys].', '晚上和周末医院设有急诊服务。'],
-      'ambulanssi': ['[Hätätilanteessa soitetaan numeroon 112] ja tilataan ambulanssi.', '紧急情况下拨打112呼叫救护车。'],
-      'ensiapu': ['[Jokaisen on hyvä osata perustaidot ensiavussa].', '每个人都掌握基本急救技能是很有益的。'],
-      'lääke': ['[Ota tämä lääke kolme kertaa päivässä] ruoan kanssa.', '此药每日三次随餐服用。'],
-      'särkylääke': ['[Otin särkylääkkeen] kovaan hammassärkyyn.', '我因为牙痛剧烈吃了一片止痛药。'],
-      'antibiootti': ['[Syö antibioottikuuri aina loppuun] lääkärin ohjeen mukaan.', '请务必遵医嘱吃完整个抗生素疗程。'],
-      'yskänlääke': ['[Apteekista saa yskänlääkettä] ilman reseptiä.', '在药店无需处方就能买到止咳药。'],
-      'voide': ['[Levitä rauhoittavaa voidetta kuivalle iholle].', '在干燥的皮肤上涂抹舒缓药膏。'],
-      'laastari': ['[Laitoin laastarin pieneen haavaan] sormessa.', '我在手指的小伤口上贴了创可贴。'],
-      'kuumemittari': ['[Mittasin kuumeen digitaalisella kuumemittarilla].', '我用电子体温计测量了体温。'],
-      'verikoe': ['[Kävin aamulla laboratoriossa verikokeessa] syömättä.', '我早上空腹去化验室抽了血。'],
-      'röntgen': ['[Lääkäri lähetti potilaan keuhkojen röntgeniin].', '医生安排病人去做肺部X光检查。'],
-      'rokotus': ['[Matkailijan kannattaa tarkistaa rokotukset] ajoissa.', '旅行者值得及时核对疫苗接种情况。'],
-      'voida paremmin': ['[Lepäsin koko päivän ja voin nyt paremmin].', '我休息了一整天，现在感觉好多了。'],
-      'parantua': ['[Flunssa paranee yleensä viikossa] lepäämällä.', '感冒通常通过休息一周就能痊愈。'],
-      'toipua': ['[Potilas toipuu leikkauksesta] hyvin kotona.', '病人在家术后恢复得很好。'],
-      'terve': ['[Olen vihdoin taas täysin terve] ja menen töihin.', '我终于又完全康复了，要去上班了。'],
-      'kulttuuri': ['[Suomalainen kulttuuri on lähellä luontoa] ja hiljaisuutta.', '芬兰文化亲近自然与宁静。'],
-      'taide': ['[Ateneumissa on esillä klassista suomalaista taidetta].', '阿黛浓美术馆展出了经典的芬兰艺术作品。'],
-      'taidenäyttely': ['[Kävimme katsomassa uutta taidenäyttelyä] viikonloppuna.', '周末我们去参观了新的美术展。'],
-      'konsertti': ['[Sibelius-talossa on upea sinfoniakonsertti] tänään.', '西贝柳斯音乐厅今天有一场精彩的交响音乐会。'],
-      'ooppera': ['[Suomen Kansallisooppera sijaitsee] Töölönlahden rannalla.', '芬兰国家歌剧院位于蝶略湾畔。'],
-      'baletti': ['[Jouluna moni käy katsomassa Pähkinänsärkijä-baletin].', '圣诞节很多人去看《胡桃夹子》芭蕾舞剧。'],
-      'harrastus': ['[Lukeminen ja uinti ovat lempiharrastuksiani].', '阅读和游泳是我最喜欢的爱好。'],
-      'harrastaa': ['[Mitä sinä harrastat vapaa-ajallasi]? – Harrastan joogaa.', '你业余时间有什么爱好？——我练瑜伽。'],
-      'valokuvaus': ['[Luontovalokuvaus on suosittu harrastus] Suomessa.', '自然摄影在芬兰是一项很受欢迎的爱好。'],
-      'neuloa': ['[Isoäiti neuloo lämpimät villasukat] talveksi.', '奶奶为冬天织了暖和的羊毛袜。'],
-      'ommella': ['[Ompelin itse uudet verhot] olohuoneeseen.', '我自己为客厅缝制了新窗帘。'],
-      'käsityö': ['[Suomalainen käsityö ja muotoilu ovat] korkealaatuisia.', '芬兰手工艺和设计品质很高。'],
-      'maalata': ['[Hän maalaa maisematauluja] akvarelleilla.', '他用水彩画风景画。'],
-      'jooga': ['[Aamujooga virkistää kehoa ja mieltä].', '晨间瑜伽让身心焕发活力。'],
-      'jumppa': ['[Käyn ohjatussa jumpassa] joka keskiviikko.', '我每周三去参加有教练指导的健身操课。'],
-      'lenkkeillä': ['[Lenkkeilen koiran kanssa metsäpolulla] iltaisin.', '晚上我和狗一起在森林小径慢跑。'],
-      'joukkue': ['[Meidän joukkue pelasi loistavasti] turnauksessa.', '我们队在锦标赛中表现出色。'],
-      'kilpailu': ['[Hiihtokilpailu keräsi paljon yleisöä] ladun varteen.', '滑雪比赛在雪道旁吸引了大批观众。'],
-      'voittaa': ['[Kuka voitti eilisen jääkiekko-ottelun]?', '谁赢了昨天的冰球比赛？'],
-      'hävitä': ['[Joskus pelissä voitetaan ja joskus hävitään].', '比赛中总是有赢也有输。'],
-      'soitin': ['[Piano on monipuolinen ja suosittu soitin].', '钢琴是一种功能丰富且受欢迎的乐器。'],
-      'piano': ['[Tyttö harjoittelee pianonsoittoa] joka päivä.', '女孩每天练习弹钢琴。'],
-      'viulu': ['[Viulun kaunis ääni soi] konserttisalissa.', '小提琴优美的琴声在音乐厅里回响。'],
-      'rummut': ['[Veli soittaa rumpuja] koulun bändissä.', '兄弟在学校乐队里打鼓。'],
-      'järjestää': ['[Kaupunki järjestää ilmaisen konsertin] puistossa.', '市政府在公园举办一场免费音乐会。'],
-      'tapahtuma': ['[Kesällä Suomessa on paljon mukavia ulkoilmatapahtumia].', '夏天芬兰有很多有趣的户外活动。'],
-      'vapaa-aika': ['[Vapaa-ajalla vietän mielelläni aikaa] perheen kanssa.', '闲暇时间我喜欢和家人待在一起。'],
-      'kuluttaminen': ['[Kestävä kuluttaminen säästää luontoa] ja rahaa.', '可持续消费既保护自然又省钱。'],
-      'ostokset': ['[Tein viikon ruokaostokset] lähimarketissa.', '我在附近的超市买了一周的食品。'],
-      'tilaus': ['[Verkkokaupan tilaus saapui pakettiautomaattiin] kahdessa päivässä.', '网店订单两天就送到了快递柜。'],
-      'toimitus': ['[Ilmainen toimitus koskee yli viidenkymmenen euron] tilauksia.', '超过五十欧元的订单享受免费配送。'],
-      'palauttaa': ['[Voit palauttaa sopimattoman vaatteen] kahden viikon sisällä.', '你可以在两周内退回不合身的衣服。'],
-      'virhe': ['[Laskussa oli pieni virhe], jonka asiakaspalvelu korjasi.', '账单里有个小错误，客服已经更正了。'],
-      'rikki': ['[Vanha kahvinkeitin meni rikki] eilen aamulla.', '旧咖啡机昨天早上坏掉了。'],
-      'reklamaatio': ['[Tein kirjallisen reklamaation viallisesta] tuotteesta.', '我就瑕疵商品提交了书面投诉索赔。'],
-      'kulut': ['[Asumisen kulut ovat nousseet] viime aikoina.', '近来居住开销有所上升。'],
-      'velka': ['[On hyvä maksaa pienet velat pois] nopeasti.', '尽快还清小额债务是好事。'],
-      'laina': ['[Otimme pankista lainaa] uutta asuntoa varten.', '我们为了买新房向银行贷了款。'],
-      'asuntolaina': ['[Asuntolainan korko vaikuttaa kuukausierään].', '房贷利率会影响每月还款额。'],
-      'korko': ['[Säästötilin korko on noussut] hieman.', '储蓄账户的利率略有上升。'],
-      'tili': ['[Tarkistan saldon omalta pankkitililtä] puhelimella.', '我用手机查看自己银行账户的余额。'],
-      'kierrätys': ['[Kierrätys on helppo tapa suojella] ympäristöä.', '回收利用是保护环境的简单方式。'],
-      'jäte': ['[Lajittele jätteet oikeisiin astioihin] jätekatoksessa.', '请把垃圾分类放进垃圾棚里正确的垃圾桶。'],
-      'biojäte': ['[Ruoantähteet ja kahvinporot kuuluvat biojätteeseen].', '剩菜和咖啡渣属于厨余垃圾。'],
-      'muovi': ['[Puhtaat muovipakkaukset viedään muovinkeräykseen].', '干净的塑料包装送到塑料回收箱。'],
-      'pahvi': ['[Litistä pahvilaatikot ennen kuin laitat] ne keräykseen.', '在把纸板箱放进回收箱前先压扁。'],
-      'metalli': ['[Tyhjät säilyketölkit laitetaan metallinkeräykseen].', '空罐头盒放进金属回收箱。'],
-      'ympäristö': ['[Huolehdimme yhdessä siististä elinympäristöstä].', '我们共同维护整洁的生活环境。'],
-      'luonto': ['[Suomen puhdas luonto on meille] todella rakas.', '芬兰洁净的自然对我们来说非常珍贵。'],
-      'ilmasto': ['[Pohjoinen ilmasto tuo neljä selkeää vuodenaikaa].', '北欧气候带来了四季分明的季节。'],
-      'sähkö': ['[Sähköä kuluu eniten talvipakkasilla] lämmitykseen.', '冬季严寒时取暖消耗的电力最多。'],
-      'metsä': ['[Kävelemme usein hiljaisessa metsässä] rentoutumassa.', '我们经常在宁静的森林里散步放松。'],
-      'kallio': ['[Istuimme lämpimällä rantakalliolla] katsomassa auringonlaskua.', '我们坐在温暖的海岸岩石上看日落。'],
-      'suo': ['[Suomessa on paljon soita], joilla kasvaa lakkaa.', '芬兰有很多沼泽，上面生长着云莓。'],
-      'tunturi': ['[Lapin tunturit ovat upeita] sekä kesällä että talvella.', '拉普兰的光秃山丘无论夏冬都美极了。'],
-      'poimia': ['[Syksyllä poimimme ämpärillisen puolukoita] metsästä.', '秋天我们在森林里采了一整桶越橘。'],
-      'marja': ['[Suomalaiset metsämarjat ovat superruokaa].', '芬兰野生浆果是超级健康食品。'],
-      'nuotio': ['[Paistoimme makkaraa nuotiolla] retken päätteeksi.', '郊游结束时我们在篝火上烤了香肠。'],
-      'roskata': ['[Luonnossa ei saa koskaan roskata], vie roskat mukanasi.', '在大自然中绝不能乱扔垃圾，请把垃圾带走。'],
-      'eläin': ['[Metsässä elää monia villejä eläimiä].', '森林里生活着许多野生动物。'],
-      'karhu': ['[Karhu nukkuu talviunta] lumisessa pesässään.', '熊在积雪覆盖的洞穴里冬眠。'],
-      'susi': ['[Susi on arka eläin], jota harvoin näkee.', '狼是胆小的动物，很少能见到。'],
-      'hirvi': ['[Varo hirviä maantiellä] erityisesti hämärällä.', '在公路上要小心驼鹿，尤其是黄昏时分。'],
-      'joutsen': ['[Laulujoutsen on Suomen kansallislintu].', '大天鹅是芬兰的国鸟。'],
-      'kettu': ['[Punainen kettu juoksi nopeasti] tien yli.', '一只红狐狸快速跑过了马路。'],
-      'orava': ['[Pieni orava hyppii oksalta oksalle] puistossa.', '一只小松鼠在公园的树枝间跳来跳去。'],
-      'hyttynen': ['[Kesäiltana mökillä on usein paljon hyttysiä].', '夏夜在木屋旁经常有很多蚊子。'],
-      'kalastaa': ['[Isä tykkää kalastaa järvellä] aikaisin aamulla.', '爸爸喜欢一大早在湖上钓鱼。'],
-      'soutaa': ['[Soudimme rauhallisesti saaren ympäri] tyynellä säällä.', '我们在风平浪静的天气里悠闲地绕岛划船。'],
-      'teltta': ['[Pystytimme teltan tasaiselle paikalle] metsään.', '我们在森林里找了一块平地搭起帐篷。'],
-      'retki': ['[Koko perheen päiväretki kansallispuistoon] onnistui hienosti.', '全家去国家公园的一日游非常成功。'],
-      'kompassi': ['[Kartta ja kompassi ovat tärkeitä] suunnistuksessa.', '地图和指南针在定向越野中很重要。'],
-      'makuupussi': ['[Lämmin makuupussi pitää sinut lämpimänä] teltassa.', '暖和的睡袋能让你在帐篷里保持温暖。'],
-      'juhla': ['[Suomessa liputetaan tärkeinä juhlapäivinä].', '在芬兰重要节假日都会升起国旗。'],
-      'joulu': ['[Jouluna syödään kinkkua, laatikoita] ja piparkakkuja.', '圣诞节人们吃火腿、传统砂锅菜和姜饼。'],
-      'vappu': ['[Vappuna ihmiset kokoontuvat piknikille] puistoihin.', '五一节人们聚在公园里野餐。'],
-      'pääsiäinen': ['[Pääsiäisenä lapset syövät suklaamunia] ja mämmiä.', '复活节孩子们吃巧克力蛋和芬兰黑麦甜布丁。'],
-      'uusivuosi': ['[Uutenavuotena katsomme ilotulitusta] keskiyöllä.', '新年午夜时分我们观看烟花表演。'],
-      'perinne': ['[Saunominen ja avanto ovat vanhoja] suomalaisia perinteitä.', '蒸桑拿和冬泳是古老的芬兰传统。'],
-      'lippu': ['[Siniristilippu liehuu salossa] juhlapäivänä.', '蓝十字国旗在节假日里高高飘扬。'],
-      'kynttilä': ['[Pimeänä talvi-iltana sytytämme kynttilöitä] tunnelmaa luomaan.', '在黑暗的冬夜我们点起蜡烛营造氛围。'],
-      'kokko': ['[Juhannuskokko poltetaan perinteisesti järven rannalla].', '仲夏节篝火传统上在湖边点燃。'],
-      'ilotulitus': ['[Uudenvuoden ilotulitus valaisi koko taivaan].', '新年的烟花照亮了整个夜空。'],
-      'onnittelut': ['[Lämpimät onnittelut uuden työpaikan johdosta]!', '热烈祝贺你找到新工作！'],
-      'kutsua': ['[Kutsuimme kaikki ystävät syntymäpäiväjuhliin].', '我们邀请了所有朋友来参加生日派对。'],
-      'lahja': ['[Paketoimme lahjan kauniiseen paperiin].', '我们用漂亮的包装纸把礼物包好。'],
-      'onnittelukortti': ['[Kirjoitin kauniin onnittelukortin hääparille].', '我给新婚夫妇写了一张精美的贺卡。'],
-      'työnhaku': ['[Aktiivinen työnhaku tuotti vihdoin tulosta].', '积极求职终于有了结果。'],
-      'työpaikkailmoitus': ['[Löysin kiinnostavan työpaikkailmoituksen] verkosta.', '我在网上找到了一则有趣的招聘启事。'],
-      'hakemus': ['[Lähetä hakemus hyvissä ajoin] ennen määräaikaa.', '请在截止日期前尽早提交申请。'],
-      'ansioluettelo': ['[Päivitä ansioluettelo selkeäksi] ja tiiviiksi.', '把简历更新得清晰简洁。'],
-      'kokemus': ['[Aiempi työkokemus on eduksi tässä tehtävässä].', '以往的工作经验在这个岗位上很有优势。'],
-      'koulutus': ['[Suomessa arvostetaan hyvää ammatillista koulutusta].', '在芬兰人们很看重良好的职业教育。'],
-      'tutkinto': ['[Hän suoritti korkeakoulututkinnon] neljässä vuodessa.', '他在四年内完成了高等教育学位。'],
-      'taito': ['[Hyvät vuorovaikutustaidot ovat tärkeitä] tiimityössä.', '良好的沟通技巧在团队合作中很重要。'],
-      'kielitaito': ['[Monipuolinen kielitaito avaa ovia] kansainvälisiin töihin.', '多元的语言能力为从事国际工作打开大门。'],
-      'ahkera': ['[Ahkera opiskelu näkyy hyvissä tuloksissa].', '勤奋学习体现在优异的成绩上。'],
-      'luotettava': ['[Hän on erittäin luotettava työkaveri], johon voi aina turvautua.', '他是个非常可靠的同事，随时都可以信赖。'],
-      'joustava': ['[Joustava asenne auttaa muutostilanteissa] töissä.', '灵活的态度有助于应对工作中的变化。'],
-      'tarkka': ['[Kirjanpitäjän työssä täytyy olla erittäin tarkka].', '会计工作必须非常细心精确。'],
-      'oma-aloitteinen': ['[Työnantajat arvostavat oma-aloitteista työntekijää].', '雇主赏识主动积极的员工。'],
-      'palkkatoive': ['[Hakemuksessa pyydettiin ilmoittamaan oma palkkatoive].', '申请中要求注明个人的期望薪资。'],
-      'ammattiliitto': ['[Monet suomalaiset kuuluvat oman alansa ammattiliittoon].', '许多芬兰人加入了自己行业的工会。'],
-      'työttömyyskassa': ['[Työttömyyskassa maksaa ansiosidonnaista päivärahaa] jäsenilleen.', '失业基金会向其会员支付与收入挂钩的失业津贴。'],
-      'eläke': ['[Eläke kertyy tehdystä työstä] koko työuran ajan.', '养老金在整个职业生涯中通过工作逐步累积。'],
-      'kansalainen': ['[Jokaisella täysi-ikäisellä kansalaisella on äänioikeus].', '每位成年公民都拥有选举权。'],
-      'hallitus': ['[Suomen hallitus tekee tärkeitä päätöksiä] taloudesta.', '芬兰政府就经济问题做出重要决策。'],
-      'presidentti': ['[Suomen presidentti valitaan kuudeksi vuodeksi] kerrallaan.', '芬兰总统每届任期六年。'],
-      'ministeri': ['[Opetusministeri vieraili paikallisessa koulussa].', '教育部长访问了当地的一所学校。'],
-      'vaalit': ['[Eduskuntavaalit järjestetään joka neljäs vuosi].', '议会选举每四年举行一次。'],
-      'vero': ['[Veroilla rahoitetaan koulutus ja terveydenhuolto] Suomessa.', '在芬兰税收用于资助教育和医疗保健。'],
-      'tasa-arvo': ['[Sukupuolten välinen tasa-arvo on tärkeä arvo] Pohjoismaissa.', '性别平等是北欧国家的重要价值观。'],
-      'oikeus': ['[Jokaisella lapsella on oikeus maksuttomaan perusopetukseen].', '每个儿童都有权接受免费的基础教育。'],
-      'velvollisuus': ['[Oppivelvollisuus koskee kaikkia lapsia] Suomessa.', '义务教育适用于芬兰的所有儿童。'],
-      'uutiset': ['[Katson iltauutiset televisiosta] kello puoli yhdeksän.', '我晚上八点半看电视晚间新闻。'],
-      'artikkeli': ['[Luin mielenkiintoisen artikkelin] ilmastonmuutoksesta.', '我读了一篇关于气候变化的有趣文章。'],
-      'haastattelu': ['[Kirjailija antoi pitkän haastattelun] sanomalehdelle.', '作家接受了报纸的长篇采访。'],
-      'jakaa': ['[Älä jaa henkilökohtaisia salasanoja] kenellekään.', '不要把个人密码分享给任何人。'],
-      'tietoturva': ['[Hyvä tietoturva suojaa tietokonetta] viruksilta.', '良好的信息安全保护电脑免受病毒侵害。']
+      'mielelläni': ['Tulen [mielelläni mukaan kahville] kurssin jälkeen.', '下课后我很乐意一起去喝咖啡。']
     };
 
     // =========================================================================
@@ -1721,23 +1114,18 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
       const text = `${c.finnish} ${c.chinese} ${c.example} ${c.tag}`.toLowerCase();
       const scenes = [];
 
-      // 1. 变格与支配
       if (/\(\+|pitää|rakastaa|häiritä|odottaa|näyttää|maistua|auttaa|osallistua|etsiä|varata|tarvita|suositella|säästää|naimisissa|kanssa|jälkeen|edessä|takana|vieressä|keskellä|alla|päällä|ärsyttää|väsyttää|naurattaa|jännittää|harmittaa|piristää|nolottaa|pelottaa|itkettää|suututtaa|paleltaa|raivostuttaa|yskittää|janottaa|inhottaa|ahdistaa|kiinnostaa|luottaa|tutustua|ihastua|rakastua|pettyä|riippua|johtua|selvitä|luopua|huolehtia|vaikuttaa|keskittyä|kyllästyä|tyytyväinen|tulla joksikin|valmistua|muuttua|toimia|kuluttaa|poistua|suostua|pystyä|tottua|liittyä|joutua|kuulua/.test(text)) {
         scenes.push('SCENE:变格与支配');
       }
-      // 2. 口语高频
       if (/hei|moi|terve|anteeksi|kiitos|kuuluu|nähdään|heippa|tuleeks|kiska|jätski|tosi|juttu|kuulostaa|selvä|hetkinen|hitaammin|ymmärrä|samasta vai erikseen|laskun|suoraan|kiva|totta kai|puhekieli|kato|just|vaikka mitä|ei yhtään|ei ollenkaan|tosissaan|jotenkin|tietysti|onnea matkaan|sittenkin|peruuttaa|perua/.test(text) || c.tag === 'SM1 K1' || c.tag === 'SM1 K2') {
         scenes.push('SCENE:口语高频');
       }
-      // 3. 职场与融入
       if (/työ|pomo|esimies|yritys|firma|kulkukortti|työpiste|tiimi|kokous|palaveri|neuvotella|projekti|osasto|palkka|verokortti|etätyö|ylityö|ammatti|työnhaku|ansioluettelo|työhaastattelu|koeaika|ammattiliitto|sopimus|irtisanoa|työttömyys|hakemus|tutkinto|kielitaito|kokemus/.test(text) || c.tag === 'SM1 K9' || c.tag === 'SM2 K7') {
         scenes.push('SCENE:职场与融入');
       }
-      // 4. 医疗与政务
       if (/terveys|sairas|sairaala|apteekki|lääkäri|sairaanhoitaja|flunssa|kuume|yskä|päänsärky|vatsakipu|allergia|päivystys|resepti|lääke|verenpaine|verikoe|lomake|henkilötiedot|lasku|vuokrasopimus|takuuvuokra|passi|henkilökortti|tulli|vakuutus|eduskunta|hallitus|äänestää|vaalit|vero|kela|virasto|maahanmuuttovirasto|oleskelulupa|päätös|allekirjoittaa|todistus|vanhempainvapaa|äitiyspakkaus|lapsilisä|perustuslaki|äänioikeus/.test(text) || c.tag === 'SM2 K2' || c.tag === 'SM2 K8' || c.tag === 'SM3 K4') {
         scenes.push('SCENE:医疗与政务');
       }
-      // 5. 自然与文化
       if (/suomi|suomalainen|sauna|mökki|saari|järvi|metsä|luonto|kansallispuisto|jokaisenoikeudet|marja|mustikka|puolukka|sieni|karhu|susi|hirvi|poro|joutsen|talvi|kevät|kesä|syksy|lumi|aurinko|joulu|juhannus|vappu|pääsiäinen|itsenäisyyspäivä|perinne|kulttuuri|kierrätys|ympäristö|kestävä|ilmastonmuutos|biojäte|sekajäte|luomu|festivaali|nykytaide|kalevala|kansalliseepos|stereotypia|kulttuuriero|urheilusankari|jääkiekko|maastohiihto/.test(text) || c.tag === 'SM2 K5' || c.tag === 'SM2 K6' || c.tag === 'SM3 K1' || c.tag === 'SM3 K2' || c.tag === 'SM3 K6' || c.tag === 'SM3 K8') {
         scenes.push('SCENE:自然与文化');
       }
@@ -1786,9 +1174,8 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
         const exCnRaw = (parts[4] || '').trim();
         const tagRaw = (parts[5] || 'SM1 K1').trim();
 
-        // 自动把并列词条（含 / 且非固定问句）拆分为独立单词卡，做到一词一卡
-        const isFixedDialogue = fiRaw.includes('?') || fiRaw.includes('!');
-        const fiTokens = !isFixedDialogue && fiRaw.includes('/')
+        // 修正：只要包含 "/" 就按词条逐个拆分，避免因其中某个词带 "!" 或 "?" 导致整行被合并成一张卡片
+        const fiTokens = fiRaw.includes('/')
           ? fiRaw.split('/').map(s => s.trim()).filter(Boolean)
           : [fiRaw];
 
@@ -1805,7 +1192,6 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
           const wordEn = enTokens[idx] || enRaw;
           const spec = WORD_SPECIFIC_EXAMPLES[normKey];
 
-          // 严格去重：若同一芬兰语单词已在前文出现，不生成重复卡片，而是合并补充释义与单元标签
           if (seenMap.has(normKey)) {
             const existing = seenMap.get(normKey);
             if (wordCn && !existing.chinese.includes(wordCn)) {
@@ -1821,7 +1207,6 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
             return;
           }
 
-          // 优先使用一词一专属教材原句；否则继承当前教材行原汁原味课文原句（绝不生成假占位数句）
           let finalEx = spec ? spec[0] : exRaw;
           let finalExCn = spec ? spec[1] : exCnRaw;
 
@@ -1854,12 +1239,10 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
         let ex = c.example;
         let exCn = c.example_cn;
 
-        // 1. 优先套用一词一专属教材原句
         if (specific) {
           ex = specific[0];
           exCn = specific[1];
         } else if ((!ex || FAKE_PLACEHOLDER_RE.test(ex)) && builtinMatch) {
-          // 2. 自动替换旧版遗留的任何假占位例句，恢复为教材真实原句
           ex = builtinMatch.example;
           exCn = builtinMatch.example_cn;
         }
@@ -1898,7 +1281,6 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
       const cardMap = new Map();
       builtinCards.forEach(c => cardMap.set(c.finnish.toLowerCase(), c));
 
-      // 无损合并历史版本的背诵进度与自定义词条，同时强制同步最新精准例句与语块
       const allKeysToCheck = [...LEGACY_CARD_KEYS, STORAGE_CARDS];
       allKeysToCheck.forEach(key => {
         try {
@@ -1968,7 +1350,7 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
     }
 
     // =========================================================================
-    // 6. 顶部过滤胶囊渲染（全部 + 五大金色场景 + 自然排序 SM1 K1..K9 & SM2 K1..K8）
+    // 6. 顶部过滤胶囊渲染
     // =========================================================================
     function getFilteredCards() {
       const f = prefs.activeFilter || 'ALL';
@@ -2100,7 +1482,6 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
       document.getElementById('btn-show-answer').classList.remove('hidden');
       document.getElementById('rating-buttons-grid').classList.add('hidden');
 
-      // 顶部标签
       document.getElementById('card-tag-badge').textContent = card.tag;
       const sceneBadge = document.getElementById('card-scene-badge');
       if (card.scenes && card.scenes.length > 0) {
@@ -2115,7 +1496,6 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
         sceneBadge.classList.add('hidden');
       }
 
-      // 无需复习按钮样式
       const masterBtn = document.getElementById('btn-toggle-mastered');
       if (card.mastered) {
         masterBtn.className = 'min-h-[34px] px-3 rounded-full border border-emerald-300 bg-emerald-100 text-emerald-800 text-xs font-extrabold transition';
@@ -2125,7 +1505,6 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
         masterBtn.textContent = '✓ 无需复习';
       }
 
-      // 正面内容（支持盲听模式 + 芬→中 / 中→芬）
       const blindIcon = document.getElementById('blind-headphone-badge');
       const blindSub = document.getElementById('blind-subtitle');
       const frontMain = document.getElementById('front-main-word');
@@ -2154,7 +1533,6 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
         }
       }
 
-      // 背面内容
       document.getElementById('back-finnish-word').textContent = card.finnish;
       document.getElementById('back-chinese-meaning').textContent = card.chinese;
       document.getElementById('back-english-meaning').textContent = card.english || '';
@@ -2186,7 +1564,6 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
 
       document.getElementById('card-footer-hint').textContent = '点击卡片核对芬兰语拼写与中文释义';
 
-      // 翻面前自动读单词（芬 → 中模式）
       if (shouldSpeakFront && prefs.autoSpeak && prefs.direction === 'fi-to-cn') {
         setTimeout(() => speakCurrentWord(), 160);
       }
@@ -2207,7 +1584,6 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
       document.getElementById('rating-buttons-grid').classList.remove('hidden');
       document.getElementById('card-footer-hint').textContent = '选择下方掌握程度安排下次复习';
 
-      // 翻面后若开启自动读：自动连读一遍单词 + 完整语块例句
       if (prefs.autoSpeak) {
         speakWordThenExample();
       }
@@ -2269,38 +1645,146 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
     }
 
     // =========================================================================
-    // 8. 芬兰语语音朗读引擎（单词 / 独立例句 / 翻面连读 / 单击绿色意群）
+    // 8. 芬兰语自然语音朗读引擎（智能评分优选 Natural/Neural 语音 + 深度清洗 + 防截断）
     // =========================================================================
+    function scoreFinnishVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      if (!lang.startsWith('fi')) return -1;
+
+      const name = (v.name || '').toLowerCase();
+      let score = 10;
+
+      // 优先标准芬兰语 fi-FI
+      if (lang === 'fi-fi') score += 5;
+
+      // 最高优先级：神经网络 / 在线自然语音（Edge 的 Noora / Harri Online Natural 效果最好）
+      if (/natural|neural|online|wavenet/.test(name)) score += 100;
+      if (/noora|harri|selma/.test(name)) score += 45;
+      if (/microsoft/.test(name) && /online|natural/.test(name)) score += 30;
+      if (/google/.test(name)) score += 25;
+      // macOS / iOS 芬兰语自带高质量语音 Satu
+      if (/satu|onni/.test(name)) score += 18;
+      // 降低明显老旧机械音的权重
+      if (/espeak|festival|mbrola|compact/.test(name)) score -= 20;
+
+      return score;
+    }
+
+    function updateVoiceButtonLabel() {
+      const btn = document.getElementById('btn-voice-info');
+      if (!btn) return;
+      if (!fiVoice) {
+        btn.textContent = '🎙️ 默认';
+        btn.title = '当前系统未检测到芬兰语专用语音，建议使用 Edge 浏览器获取自然发音';
+        return;
+      }
+      const shortName = (fiVoice.name || 'fi-FI')
+        .replace(/Microsoft\s*/i, '')
+        .replace(/Online\s*\(Natural\)\s*-\s*/i, '')
+        .replace(/Finnish\s*\(Finland\)/i, '')
+        .replace(/Google\s*/i, 'G-')
+        .trim()
+        .slice(0, 8);
+      btn.textContent = `🎙️ ${shortName || '自然'}`;
+      btn.title = `当前发音人：${fiVoice.name} (${fiVoice.lang})，点击切换`;
+    }
+
     function initFinnishVoice() {
       if (!('speechSynthesis' in window)) return;
+
       const pick = () => {
         const list = window.speechSynthesis.getVoices() || [];
-        fiVoice = list.find(v => (v.lang || '').toLowerCase().startsWith('fi')) || null;
+        fiVoices = list
+          .filter(v => (v.lang || '').toLowerCase().startsWith('fi'))
+          .sort((a, b) => scoreFinnishVoice(b) - scoreFinnishVoice(a));
+
+        if (fiVoices.length > 0) {
+          if (prefs.preferredVoiceName) {
+            const matched = fiVoices.find(v => v.name === prefs.preferredVoiceName);
+            fiVoice = matched || fiVoices[0];
+          } else {
+            fiVoice = fiVoices[0];
+          }
+        } else {
+          fiVoice = null;
+        }
+        updateVoiceButtonLabel();
       };
+
       pick();
       window.speechSynthesis.onvoiceschanged = pick;
+      // 部分移动端浏览器需要延时再探测一次
+      setTimeout(pick, 400);
+      setTimeout(pick, 1200);
+    }
+
+    function cycleFinnishVoice() {
+      if (!fiVoices || fiVoices.length === 0) {
+        showToast('未检测到多个芬兰语语音包，建议使用 Edge 浏览器体验自然音');
+        return;
+      }
+      const curIdx = fiVoices.findIndex(v => fiVoice && v.name === fiVoice.name);
+      const nextIdx = (curIdx + 1) % fiVoices.length;
+      fiVoice = fiVoices[nextIdx];
+      prefs.preferredVoiceName = fiVoice.name;
+      savePrefsState();
+      updateVoiceButtonLabel();
+      showToast(`已切换发音人: ${fiVoice.name}`);
+      speakText('Hei, tervetuloa opiskelemaan suomea!');
     }
 
     function cleanForSpeech(text) {
       return stripChunkBrackets(text)
+        // 移除语法提示括号，如 (+illatiivi) / (+P) / (+sta/stä)
         .replace(/\(\+[^)]+\)/g, '')
+        // 移除构词占位符，如 "G + "
+        .replace(/\b[A-Z]\s*\+\s*/g, '')
+        // 把芬兰语中表示对话停顿的破折号转成自然逗号停顿
+        .replace(/\s*[–—]\s*/g, ', ')
+        // 把斜杠转成短停顿
         .replace(/\s*\/\s*/g, ', ')
+        // 清理省略号
+        .replace(/\.{2,}/g, ' ')
+        // 清理多余空格与开头结尾标点
         .replace(/\s+/g, ' ')
         .trim();
     }
 
     function speakText(text, onEndCallback = null) {
-      if (!text || !('speechSynthesis' in window)) return;
+      const cleaned = cleanForSpeech(text);
+      if (!cleaned || !('speechSynthesis' in window)) return;
+
+      if (speakTimer) {
+        clearTimeout(speakTimer);
+        speakTimer = null;
+      }
+
       try {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(cleanForSpeech(text));
-        utter.lang = 'fi-FI';
-        utter.rate = prefs.speechRate || 1.0;
-        if (fiVoice) utter.voice = fiVoice;
-        if (typeof onEndCallback === 'function') {
-          utter.onend = onEndCallback;
-        }
-        window.speechSynthesis.speak(utter);
+        // 短暂延时 35ms，避免 Chrome/Safari 上 cancel() 与 speak() 竞争导致的吞字或卡死
+        speakTimer = setTimeout(() => {
+          const utter = new SpeechSynthesisUtterance(cleaned);
+          utter.lang = fiVoice?.lang || 'fi-FI';
+          utter.rate = prefs.speechRate || 0.92;
+          utter.pitch = 1.0;
+          utter.volume = 1.0;
+          if (fiVoice) utter.voice = fiVoice;
+
+          // 保持全局引用，防止被浏览器垃圾回收导致 onend 回调丢失
+          currentUtterance = utter;
+
+          utter.onend = () => {
+            if (currentUtterance === utter) currentUtterance = null;
+            if (typeof onEndCallback === 'function') {
+              onEndCallback();
+            }
+          };
+          utter.onerror = () => {
+            if (currentUtterance === utter) currentUtterance = null;
+          };
+
+          window.speechSynthesis.speak(utter);
+        }, 35);
       } catch (e) {
         console.warn('Speech error:', e);
       }
@@ -2325,7 +1809,7 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
       }
       speakText(card.finnish, () => {
         if (isCardFlipped && currentCardId === card.id) {
-          setTimeout(() => speakText(card.example), 260);
+          speakTimer = setTimeout(() => speakText(card.example), 380);
         }
       });
     }
@@ -2373,6 +1857,7 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
         autoBtn.className = 'min-h-[32px] px-2.5 rounded-xl text-xs font-bold border transition shrink-0 bg-slate-100 text-slate-500 border-slate-200';
         autoBtn.textContent = '已静音';
       }
+      updateVoiceButtonLabel();
     }
 
     function toggleChunkHighlight() {
@@ -2398,7 +1883,9 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
     }
 
     function toggleSpeechRate() {
-      prefs.speechRate = prefs.speechRate === 1.0 ? 0.75 : 1.0;
+      const rates = [0.75, 0.92, 1.0];
+      const idx = rates.indexOf(prefs.speechRate);
+      prefs.speechRate = rates[(idx + 1) % rates.length];
       savePrefsState();
       syncTopControls();
       showToast(`朗读语速: ${prefs.speechRate}x`);
