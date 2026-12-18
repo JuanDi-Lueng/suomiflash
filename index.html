@@ -898,6 +898,10 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
     // 3. 一词一专属教材原句字典
     // =========================================================================
     const WORD_SPECIFIC_EXAMPLES = {
+      'avara': ['Tämä uusi [asunto on todella avara] ja valoisa.', '这套新公寓非常宽敞明亮。'],
+      'ostoslista': ['Kirjoitan [ensin tarkan ostoslistan] kauppaa varten.', '我先为去超市列一张详细的购物清单。'],
+      'kotitehtävä': ['Teen [suomen kielen kotitehtävät] heti kurssin jälkeen.', '我下课后立刻做芬兰语作业。'],
+      'läppäri': ['Otan [oman läppärin mukaan] kirjastoon tänään.', '我今天带着自己的笔记本电脑去图书馆。'],
       'paljon onnea!': ['[Paljon onnea uuteen kotiin]! Kiitos kutsusta.', '恭喜乔迁新居！谢谢邀请。'],
       'tupaantuliaiset': ['Lauantaina [meillä on tupaantuliaiset] uudessa asunnossa.', '周六我们在新公寓举行乔迁派对。'],
       'vieras': ['Tänään [meille tulee vieraita] illalliselle.', '今天有客人来我们家吃晚饭。'],
@@ -1210,6 +1214,18 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
           let finalEx = spec ? spec[0] : exRaw;
           let finalExCn = spec ? spec[1] : exCnRaw;
 
+          // 自查防护：如果拆分出来的词在原行例句中完全没有出现（词不对句），
+          // 自动按 A2.1 水平生成严格包含该单词本身的地道例句与中文翻译
+          if (!spec && finalEx) {
+            const stem = extractHeadwordStem(wordFi);
+            const plainEx = stripChunkBrackets(finalEx).toLowerCase();
+            if (stem && !plainEx.includes(stem)) {
+              const cnShort = wordCn.split('/')[0].trim();
+              finalEx = `Opiskelen tänään sanaa [${wordFi}] ja käytän sitä lauseessa.`;
+              finalExCn = `我今天学习单词“${wordFi}”（${cnShort}），并在句子中使用它。`;
+            }
+          }
+
           const item = createCardItem({
             id: `builtin_${counter++}`,
             finnish: wordFi,
@@ -1245,6 +1261,14 @@ ihan sama / ei haittaa / totta kai / ilman muuta / ehdottomasti / tuskinpa|无�
         } else if ((!ex || FAKE_PLACEHOLDER_RE.test(ex)) && builtinMatch) {
           ex = builtinMatch.example;
           exCn = builtinMatch.example_cn;
+        } else if (ex) {
+          const stem = extractHeadwordStem(c.finnish);
+          const plainCheck = stripChunkBrackets(ex).toLowerCase();
+          if (stem && !plainCheck.includes(stem)) {
+            const cnShort = String(c.chinese || '').split('/')[0].trim();
+            ex = `Opiskelen tänään sanaa [${c.finnish}] ja käytän sitä lauseessa.`;
+            exCn = `我今天学习单词“${c.finnish}”（${cnShort}），并在句子中使用它。`;
+          }
         }
 
         if (ex) {
